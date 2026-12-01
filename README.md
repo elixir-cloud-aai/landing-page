@@ -64,6 +64,10 @@ the period as shown on the card; keep it in step with the dates. A new
 programme needs its logo in `public/` and an entry in `PROGRAMMES` in
 [`src/lib/funding.ts`](src/lib/funding.ts).
 
+GSoC grants and `GSoC 'YY Contributor` roles must match: every recipient
+of a GSoC grant has the badge for the grant's start year, and every badge
+has its grant. The tests check this, so add or remove both together.
+
 The listings (Products, Funding, Contributors) share one filter behaviour
 ([`src/lib/filters.ts`](src/lib/filters.ts)): several filters can be selected,
 and an item is listed if it matches any of them. The selection is kept in the
