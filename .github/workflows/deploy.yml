@@ -2,8 +2,10 @@
 # (the workflow runs when CI for a push to main completed), or when run by
 # hand (`workflow_dispatch`, e.g., to roll back). The job `check` requires a
 # successful run of the CI workflow for a push of the commit to main, so a
-# commit whose CI failed or never ran is not deployed (see README). The host running https://elixir-on.cloud/ picks the image up
-# automatically through Watchtower (see docker-compose.yaml).
+# commit whose CI failed or never ran is not published (see README). The live
+# site at https://elixir-on.cloud/ doesn't use this image: its host builds the
+# site from main itself (README, "Deployment"). The image is for others who
+# run the site, e.g., with docker-compose.yaml.
 name: Deploy
 
 on:

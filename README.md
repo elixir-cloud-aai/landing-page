@@ -162,7 +162,7 @@ services, products and Nodes, and that every referenced image exists.
   `devDependencies` (a test checks this). The job checks npm's
   advisory database as it is when the job runs, so a newly published advisory
   fails every new run, without a change to the code, and also holds back
-  deployments of commits without a green run. Fix it by updating the package
+  image publishing for commits without a green run. Fix it by updating the package
   (`npm update <package>` within its version range, otherwise
   `npm install <package>@<fixed version>`, or the dependency that pulls it in).
   There is no list of accepted advisories: if no fix exists yet, a maintainer
@@ -177,32 +177,67 @@ services, products and Nodes, and that every referenced image exists.
 
 ## Deployment
 
-Pull requests go to `dev`, the default branch. `main` only moves forward to
-versions that should go live: maintainers fast-forward it to a commit of `dev`
-that passed CI, which deploys that commit:
+The live site, [elixir-on.cloud][website], runs on a virtual machine of a
+host operator. It is deployed from the `main` branch: a scheduled job on the
+host checks `main` for new commits, builds the image from it on the host and
+restarts the site. There is no other automation: nothing pushes to the host,
+and no update agent (such as Pubgrade or Watchtower) pulls images for the live
+site. The host deploys whatever `main` points to, so only commits that passed
+CI go to `main`. This is not full continuous deployment, but it is enough for the
+site for now.
 
-```bash
-git fetch origin
-git push origin <commit of dev that passed CI>:main
-```
+### How a change goes live
+
+1. Open a pull request against `dev`, the default branch, and merge it once
+   CI passed (see [Checks](#checks)). `dev` is not deployed; Vercel builds a
+   preview of it (below).
+2. When `dev` should go live, a maintainer fast-forwards `main` to a commit
+   of `dev` that passed CI. Only the maintainers that the rules for `main`
+   allow to update it can do this; `main` only ever moves forward (no merge
+   commits, no force pushes):
+
+   ```bash
+   git fetch origin
+   git push origin <commit of dev that passed CI>:main
+   ```
+
+   To deploy the head of `dev`, use `origin/dev` as the commit, once its CI
+   run passed.
+
+3. The host's scheduled job picks up the new commit of `main` on its next
+   run, builds the image and restarts the site.
+
+To check that a change is live, wait for the next run of the host's job,
+then reload the changed page on the site. Pages are revalidated on every
+request (see [Caching](#caching)), so they show the new version at once;
+changed files of `public/` (e.g. images) can take up to a day. If the change
+doesn't show after a few hours, ask the maintainers, who contact the host
+operator.
+
+To roll back, fast-forward `main` to a new commit that reverts the change
+(merged to `dev` like any other change): `main` can't be reset to an older
+commit.
+
+### Images and other ways to run the site
 
 Once CI has passed for a push to `main`, the [Deploy
-workflow](.github/workflows/deploy.yml) publishes the image to the GitHub
-Container Registry (`ghcr.io`, tagged `latest` and with the commit SHA). A
-commit whose CI failed is not deployed.
+workflow](.github/workflows/deploy.yml) also publishes the image to the GitHub
+Container Registry (`ghcr.io/elixir-cloud-aai/landing-page`, tagged `latest`
+and `sha-<commit>`). The live site doesn't use these images; they are there
+for anyone who wants to run the site from an image. A commit whose CI failed
+is not published.
 
 - Skipped commits: if a newer commit of `main` exists when CI for an older
   one completes, the older one is skipped, so that `latest` never moves
-  back; the newer one is deployed once its CI passed. If that CI fails, fix
-  forward, or deploy the older commit by hand (below).
-- Manual deploys (Actions, "Deploy", "Run workflow", on `main`): leave `sha`
-  empty to deploy the latest commit of `main`, or give the full SHA of a
-  commit of `main`, e.g., to roll back. They too require a successful CI run
-  for a push of that commit to `main` and otherwise fail, saying so (re-run
-  the workflow once CI has passed).
+  back; the newer one is published once its CI passed.
+- Manual runs (Actions, "Deploy", "Run workflow", on `main`): leave `sha`
+  empty to publish the latest commit of `main`, or give the full SHA of a
+  commit of `main`. They too require a successful CI run for a push of that
+  commit to `main` and otherwise fail, saying so (re-run the workflow once CI
+  has passed).
 
-On the host,
-[`docker-compose.yaml`](docker-compose.yaml) runs the site together with
+[`docker-compose.yaml`](docker-compose.yaml) is an example for running the
+site from that image, together with
 [Watchtower](https://containrrr.dev/watchtower/), which pulls new images every
 5 minutes and restarts the site:
 
@@ -213,7 +248,10 @@ docker compose up -d
 ```
 
 The site listens on port 80 (change it in `docker-compose.yaml`). TLS is
-expected to be terminated by a reverse proxy in front of it.
+expected to be terminated by a reverse proxy in front of it. To build locally
+instead of pulling, run `docker compose up -d --build`; to run an older
+version, pin the `site` image to its `sha-<commit>` tag and run
+`docker compose up -d`.
 
 Vercel builds preview deployments for pull requests and `dev`, which has a
 stable preview URL: `vercel.json` turns off deployments of `main`, as the
@@ -222,10 +260,6 @@ production site is served from the host above.
 The site used to be a PWA. `public/sw.js` is written by hand and only removes
 the old service worker from the browsers of past visitors. Keep it until at
 least November 2027.
-
-To roll back, pin the `site` image to a previous `sha-<commit>` tag and run
-`docker compose up -d`. To build locally instead of pulling, run
-`docker compose up -d --build`.
 
 ### Caching
 
