@@ -10,13 +10,23 @@
     "category": "ELIXIR"
   },
   {
-    "id": "2",
+    "id": "23",
     "funder": "Google Summer of Code",
-    "project": "Python Flask microservice for importing, storing, and sharing research artifacts",
-    "recipients": ["Rahul Jagwani"],
-    "startDate": "2024-05-27",
-    "endDate": "2024-08-26",
-    "formattedDuration": "27 May 2024 - 26 August 2024",
+    "project": "GA4GH ServiceInfo Sidecar",
+    "recipients": ["Gopi Kishan"],
+    "startDate": "2026-05-25",
+    "endDate": "2026-08-24",
+    "formattedDuration": "25 May 2026 - 24 August 2026",
+    "category": "Google Summer of Code"
+  },
+  {
+    "id": "24",
+    "funder": "Google Summer of Code",
+    "project": "Workflow Clinic",
+    "recipients": ["Revaa Rathore"],
+    "startDate": "2026-05-25",
+    "endDate": "2026-08-24",
+    "formattedDuration": "25 May 2026 - 24 August 2026",
     "category": "Google Summer of Code"
   },
   {
@@ -153,7 +163,7 @@
     "id": "16",
     "funder": "Google Summer of Code",
     "project": "Implement reusable GA4GH UI clients",
-    "recipients": ["Vipul Chhabra"],
+    "recipients": ["Anurag Gupta"],
     "startDate": "2021-06-07",
     "endDate": "2021-08-23",
     "formattedDuration": "7 June 2021 - 23 August 2021",
@@ -163,7 +173,7 @@
     "id": "17",
     "funder": "Google Summer of Code",
     "project": "Implement TES in Galaxy/Pulsar",
-    "recipients": ["Anurag Gupta"],
+    "recipients": ["Vipul Chhabra"],
     "startDate": "2021-06-07",
     "endDate": "2021-08-23",
     "formattedDuration": "7 June 2021 - 23 August 2021",

@@ -415,7 +415,7 @@
     "image": "/contributors/rahul_jagwani.jpg",
     "lat": 28.6139,
     "lng": 77.209,
-    "roles": ["OSS Contributor", "GSoC '24 Contributor"],
+    "roles": ["OSS Contributor"],
     "email": "[rahuljagwani1012@gmail.com](mailto:rahuljagwani1012@gmail.com)",
     "github": "https://github.com/Rahuljagwani",
     "linkedin": "https://www.linkedin.com/in/rahuljagwani/"
@@ -640,12 +640,7 @@
     "imageSource": "https://drive.google.com/open?id=10IWQ8IEqOedCF4x0I6fQ7oZ5GiDy4ApX",
     "lat": null,
     "lng": null,
-    "roles": [
-      "ELIXIR Switzerland",
-      "OSS Contributor",
-      "GSoC '24 Contributor",
-      "GSoC '26 Contributor"
-    ],
+    "roles": ["ELIXIR Switzerland", "OSS Contributor"],
     "email": "keshxvdayal@gmail.com",
     "orcid": "https://orcid.org/0009-0008-2594-0548",
     "linkedin": "https://www.linkedin.com/in/keshav-dayal/",

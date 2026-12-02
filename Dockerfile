@@ -40,6 +40,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
     /usr/local/bin/corepack /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 
+# Take OS security fixes that the base image doesn't have yet (e.g. OpenSSL
+# CVE-2026-124709, fixed in libcrypto3 3.5.9-r2).
+RUN apk upgrade --no-cache
+
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 

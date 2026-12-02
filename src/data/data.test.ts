@@ -219,6 +219,44 @@ describe('contributor.json', () => {
   });
 });
 
+// GSoC grants and GSoC badges describe the same projects, so they must agree
+describe('GSoC data', () => {
+  const GSOC = 'Google Summer of Code';
+  const gsocGrants = funding.filter((grant) => grant.category === GSOC);
+  // Badges name the year with two digits, e.g. "GSoC '24 Contributor"
+  const key = (name: string, yy: string) => `${name} '${yy}`;
+
+  it('lists every GSoC project we mentored', () => {
+    expect(gsocGrants).toHaveLength(18);
+  });
+
+  it('gives each GSoC badge a grant and each grant a badge', () => {
+    const fromGrants = gsocGrants.flatMap((grant) =>
+      grant.recipients.map((name) => key(name, grant.startDate.slice(2, 4))),
+    );
+    const fromBadges = contributors.flatMap((c) =>
+      (c.roles ?? [])
+        .map((role) => /^GSoC '(\d{2}) Contributor$/.exec(role))
+        .filter((match): match is RegExpExecArray => match !== null)
+        .map((match) => key(c.name, match[1])),
+    );
+    expect([...new Set(fromBadges)].sort()).toEqual(
+      [...new Set(fromGrants)].sort(),
+    );
+  });
+
+  it('assigns the 2021 GSoC projects to the right people', () => {
+    const recipients = (project: string) =>
+      gsocGrants.find((grant) => grant.project === project)?.recipients;
+    expect(recipients('Implement reusable GA4GH UI clients')).toEqual([
+      'Anurag Gupta',
+    ]);
+    expect(recipients('Implement TES in Galaxy/Pulsar')).toEqual([
+      'Vipul Chhabra',
+    ]);
+  });
+});
+
 describe('project.json', () => {
   // The home page links the same GA4GH Driver Project page
   it('links the GA4GH Driver Project the home page links', () => {
