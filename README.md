@@ -182,9 +182,9 @@ host operator. It is deployed from the `main` branch: a scheduled job on the
 host checks `main` for new commits, builds the image from it on the host and
 restarts the site. There is no other automation: nothing pushes to the host,
 and no update agent (such as Pubgrade or Watchtower) pulls images for the live
-site. The host deploys whatever `main` points to, so only commits that passed
-CI go to `main`. This is not full continuous deployment, but it is enough for the
-site for now.
+site. The host deploys whatever `main` points to, and the rules for `main`
+don't check CI: fast-forward it only to commits whose CI run passed. This is
+not full continuous deployment, but it is enough for the site for now.
 
 ### How a change goes live
 
@@ -210,13 +210,16 @@ site for now.
 To check that a change is live, wait for the next run of the host's job,
 then reload the changed page on the site. Pages are revalidated on every
 request (see [Caching](#caching)), so they show the new version at once;
-changed files of `public/` (e.g. images) can take up to a day. If the change
-doesn't show after a few hours, ask the maintainers, who contact the host
-operator.
+changed files of `public/` (e.g. images) can take up to a day, and a cache
+may serve the old file once more within the following week (give a file a
+new name to replace it at once). If a changed page doesn't show after a few
+hours, ask the maintainers, who contact the host operator.
 
-To roll back, fast-forward `main` to a new commit that reverts the change
-(merged to `dev` like any other change): `main` can't be reset to an older
-commit.
+To roll back, merge a revert of the change to `dev` like any other change and
+fast-forward `main` to it: `main` can't be reset to an older commit. This
+also deploys every commit of `dev` before the revert; if some of them
+shouldn't go live yet, revert them in the same pull request as well, and
+reapply them later.
 
 ### Images and other ways to run the site
 
