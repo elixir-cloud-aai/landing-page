@@ -1,4 +1,6 @@
-# Production deployment for https://elixir-on.cloud/
+# Example deployment of the site from its published image. The live site at
+# https://elixir-on.cloud/ is not deployed this way: its host builds the site
+# from main itself (see README, "Deployment").
 #
 # The Deploy workflow pushes a new image to GHCR once CI passed for a push to
 # main. Watchtower checks GHCR every 5 minutes and restarts the site when the
