@@ -60,9 +60,7 @@ export default function ProjectsPage() {
 
               <h1 className="max-w-2xl text-5xl font-bold tracking-[-0.045em] sm:text-6xl lg:text-7xl">
                 Explore the{' '}
-                <span className="bg-gradient-to-r from-brand-orange to-brand-teal bg-clip-text font-extrabold text-transparent">
-                  work.
-                </span>
+                <span className="headline-highlight font-extrabold">work.</span>
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
@@ -446,7 +444,7 @@ function ProjectCard({ project }: { project: any }) {
             <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
               {project.type}
             </p>
-            <h3 className="mt-2 text-xl font-semibold tracking-tight transition-colors group-hover:text-primary">
+            <h3 className="mt-2 text-xl font-semibold tracking-tight decoration-brand-teal decoration-2 underline-offset-4 transition-colors group-hover:text-link group-hover:underline">
               {project.name}
             </h3>
           </div>

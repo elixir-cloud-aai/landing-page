@@ -157,6 +157,30 @@ html #cc-main {
     }
   }
 
+  /*
+   * Highlighted words in page headlines. Orange and teal are too light for
+   * text on light backgrounds, so light mode shows royal blue with an orange
+   * underline, and dark mode the orange-to-teal gradient.
+   */
+  .headline-highlight {
+    color: rgb(var(--heading));
+    text-decoration-line: underline;
+    text-decoration-color: rgb(var(--highlight));
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.14em;
+  }
+  .dark .headline-highlight {
+    background-image: linear-gradient(
+      to right,
+      rgb(var(--highlight)),
+      rgb(var(--success))
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-decoration-line: none;
+  }
+
   .contributor-highlight {
     animation: contributor-highlight 1.2s ease-out 2;
   }

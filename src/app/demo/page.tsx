@@ -203,9 +203,7 @@ export default function DemoPage() {
         title={
           <>
             ELIXIR On-Cloud&apos;s{' '}
-            <span className="bg-gradient-to-r from-brand-orange to-brand-teal bg-clip-text text-transparent">
-              Federation Sandbox
-            </span>
+            <span className="headline-highlight">Federation Sandbox</span>
           </>
         }
       />

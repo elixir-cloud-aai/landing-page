@@ -150,7 +150,7 @@ export default function ContributorsPage() {
               {/* Heading */}
               <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
                 Meet the people
-                <span className="mt-1 block bg-gradient-to-r from-brand-orange to-brand-teal bg-clip-text font-extrabold text-transparent">
+                <span className="headline-highlight mt-1 block font-extrabold">
                   behind the work.
                 </span>
               </h1>
@@ -526,7 +526,7 @@ function ContributorCard({
 
           {/* Names wrap rather than being cut off */}
           <div className="min-w-0">
-            <h3 className="break-words text-lg font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary">
+            <h3 className="break-words text-lg font-bold leading-snug tracking-tight text-foreground decoration-brand-teal decoration-2 underline-offset-4 transition-colors group-hover:text-link group-hover:underline">
               {person.name}
             </h3>
             <div className="mt-0.5">

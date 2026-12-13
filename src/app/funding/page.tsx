@@ -95,7 +95,7 @@ export default function FundingPage() {
 
             <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-6xl">
               Gratitude to our
-              <span className="ml-2 bg-gradient-to-r from-brand-orange to-brand-teal bg-clip-text font-extrabold text-transparent">
+              <span className="headline-highlight ml-2 font-extrabold">
                 funders.
               </span>
             </h1>

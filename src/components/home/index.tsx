@@ -16,22 +16,22 @@ const TAG_LINES = [
 ];
 
 const texts = [
-  <span className="text-brand-orange" key="findable">
+  <span className="text-brand-royal dark:text-brand-orange" key="findable">
     Findable
   </span>,
-  <span className="text-brand-teal" key="accessible">
+  <span className="text-brand-royal dark:text-brand-teal" key="accessible">
     Accessible
   </span>,
-  <span className="text-brand-olive" key="interoperable">
+  <span className="text-brand-royal dark:text-brand-olive" key="interoperable">
     Interoperable
   </span>,
   <span className="text-brand-royal dark:text-white" key="reusable">
     Reusable
   </span>,
   <div className="flex" key="fair">
-    <span className="text-brand-orange">F</span>
-    <span className="text-brand-teal">A</span>
-    <span className="text-brand-olive">I</span>
+    <span className="text-brand-royal dark:text-brand-orange">F</span>
+    <span className="text-brand-royal dark:text-brand-teal">A</span>
+    <span className="text-brand-royal dark:text-brand-olive">I</span>
     <span className="text-brand-royal dark:text-white">R</span>
   </div>,
 ];

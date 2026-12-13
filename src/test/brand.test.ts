@@ -86,6 +86,20 @@ describe('Brand colours', () => {
     );
   });
 
+  // Orange, teal and olive are too light for text on light backgrounds
+  // (below 3:1): headline highlights use the .headline-highlight class,
+  // which shows them in dark mode only
+  it('keeps the bright colours out of gradient text', () => {
+    sources(src).forEach((file) =>
+      expect(readFileSync(file, 'utf8'), relative(root, file)).not.toMatch(
+        /bg-clip-text/,
+      ),
+    );
+    const css = read('src/styles/globals.css');
+    expect(css).toMatch(/\.headline-highlight\s*{/);
+    expect(css).toMatch(/\.dark \.headline-highlight\s*{/);
+  });
+
   it('uses no other colours in the source files', () => {
     const files = sources(src);
     expect(files.length).toBeGreaterThan(20);

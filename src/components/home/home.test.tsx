@@ -7,6 +7,21 @@ import Home from '.';
 vi.mock('../ui/globe-lazy', () => ({ default: () => null }));
 
 describe('Home page', () => {
+  it('shows the FAIR words in royal blue, and bright only in dark mode', () => {
+    render(<Home />);
+    const words = ['Findable', 'Accessible', 'Interoperable', 'Reusable']
+      .map((word) => screen.queryAllByText(word))
+      .flat();
+    expect(words.length).toBeGreaterThan(0);
+    words.forEach((word) => {
+      expect(word).toHaveClass('text-brand-royal');
+      expect(word.className).toMatch(/\bdark:text-(?:brand-\w+|white)\b/);
+      expect(word.className).not.toMatch(
+        /(?:^|\s)text-brand-(?:orange|teal|olive)\b/,
+      );
+    });
+  });
+
   it('shows the subtitle', () => {
     render(<Home />);
     expect(

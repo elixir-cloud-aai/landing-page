@@ -69,7 +69,7 @@ export default function ProductsPage() {
         title={
           <>
             Software for{' '}
-            <span className="bg-gradient-to-r from-brand-orange to-brand-teal bg-clip-text text-transparent">
+            <span className="headline-highlight">
               infrastructure federation
             </span>
           </>
