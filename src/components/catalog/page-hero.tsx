@@ -51,11 +51,16 @@ export function PageHero({
           )}
         </div>
 
-        {/* Three stats share one row; four take two rows on small screens */}
+        {/* Two or three stats share one row; four take two rows on small
+            screens */}
         <dl
           className={
-            'mx-auto mt-12 grid max-w-3xl overflow-hidden rounded-2xl border bg-card shadow-sm ' +
-            (stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4')
+            'mx-auto mt-12 grid overflow-hidden rounded-2xl border bg-card shadow-sm ' +
+            (stats.length === 2
+              ? 'max-w-xl grid-cols-2'
+              : stats.length === 3
+                ? 'max-w-3xl grid-cols-3'
+                : 'max-w-3xl grid-cols-2 sm:grid-cols-4')
           }
         >
           {stats.map((stat, index) => (
@@ -63,7 +68,7 @@ export function PageHero({
               className={
                 'relative flex flex-col-reverse px-4 py-5 text-center ' +
                 (stat.href ? 'transition-colors hover:bg-muted ' : '') +
-                (stats.length === 3
+                (stats.length <= 3
                   ? index > 0
                     ? 'border-l'
                     : ''
