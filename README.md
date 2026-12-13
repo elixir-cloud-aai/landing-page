@@ -92,18 +92,20 @@ route has a title and description of its own; add new routes to its list.
 
 ## Brand
 
-The site follows the [ELIXIR Brand Guidelines (2025)][elixir-brand], which
-apply to ELIXIR Commissioned Services, and the brand kit of the ELIXIR
-On-Cloud promotion materials. `src/test/brand.test.ts` checks the colours,
-the font and the logos.
+The site follows the [ELIXIR On-Cloud brand kit, release v1.0.0][brand-kit]
+(brand guide and logo files of
+[elixir-cloud-aai/brand](https://github.com/elixir-cloud-aai/brand)), which
+builds on the [ELIXIR Brand Guidelines (2025)][elixir-brand].
+`src/test/brand.test.ts` checks the colours, their contrast, the font and the
+logos.
 
-**Font:** Lato, the ELIXIR font for websites (guidelines pp. 15-17):
-regular and bold, with italics, and black. The font files are in the
-repository ([`src/fonts/lato/`](src/fonts/lato/), from Fontsource, under the
-SIL Open Font License 1.1 in `OFL.txt`), so builds need no network and
-visitors' browsers don't contact Google. Tailwind's in-between weights map to
-the loaded ones: `font-medium` is regular, `font-semibold` bold and
-`font-extrabold` black (`fontWeight` in
+**Font:** Lato, the brand kit's font for the web and the ELIXIR font for
+websites (guidelines pp. 15-17): regular and bold, with italics, and black.
+The font files are in the repository ([`src/fonts/lato/`](src/fonts/lato/),
+from Fontsource, under the SIL Open Font License 1.1 in `OFL.txt`), so builds
+need no network and visitors' browsers don't contact Google. Tailwind's
+in-between weights map to the loaded ones: `font-medium` is regular,
+`font-semibold` bold and `font-extrabold` black (`fontWeight` in
 [`tailwind.config.ts`](tailwind.config.ts)).
 
 **Colours:** only the brand colours, defined in
@@ -112,34 +114,53 @@ is switched off (`theme.colors` in [`tailwind.config.ts`](tailwind.config.ts)):
 use the theme tokens (`bg-primary`, `text-muted-foreground`, ...) or the
 brand colours (`bg-brand-royal`, `text-brand-teal`, ...), with any opacity.
 The tokens in [`src/styles/globals.css`](src/styles/globals.css) are RGB
-channels of brand colours or of their 75, 50 and 25 % tints (guidelines
-p. 14). The tests check that no other colour is used and that the token
-pairs used together reach the WCAG contrast for text (4.5:1).
+channels of brand colours, of their 75, 50 and 25 % tints (guidelines
+p. 14), or white. The tests check that no other colour is used and that the
+token pairs used together reach the WCAG contrast for text (4.5:1).
 
-| Colour     | Hex       | Role (light mode / dark mode)                                                                        |
-| ---------- | --------- | ---------------------------------------------------------------------------------------------------- |
-| Royal blue | `#023452` | headings, text, primary buttons, links, focus ring / cards                                           |
-| Royal deep | `#012538` | page background and panels of dark areas (code blocks; dark mode: page)                              |
-| Grey       | `#4D4848` | body text (`text-muted-foreground`) / –                                                              |
-| Orange     | `#F47D20` | underline of headline highlights, warnings / highlight text, warnings                                |
-| Teal       | `#2AABBF` | "live" and success marks / primary buttons, links, focus ring, highlight text; 25 % tint: muted text |
-| Olive      | `#BEBF32` | sparingly / one of the FAIR words                                                                    |
-| Paper      | `#FAF9F6` | page background / –                                                                                  |
-| Tint       | `#EEF2F4` | muted areas and hover states / – (75 % tint of royal blue instead)                                   |
-| Muted      | `#8A9BA6` | decorative lines and marks; too light for text on paper                                              |
-| Muted dark | `#9FB6C6` | secondary text on royal blue and royal deep                                                          |
+| Colour     | Hex       | Brand kit role                                 | On the site (light mode / dark mode)                                          |
+| ---------- | --------- | ---------------------------------------------- | ----------------------------------------------------------------------------- |
+| Royal blue | `#023452` | headings, dark areas, Trust category           | headings, text, primary buttons, links, focus ring / cards                    |
+| Royal deep | `#012538` | gradient end on dark areas                     | code blocks / page background                                                 |
+| Grey       | `#4D4848` | body text                                      | body text (`text-muted-foreground`) / –                                       |
+| Orange     | `#F47D20` | action, highlights, figures; never small text  | underline of headline highlights, warnings / highlight text, warnings         |
+| Teal       | `#2AABBF` | federation, Compute category, links and arrows | "live" and success marks / primary buttons, links, focus ring, highlight text |
+| Olive      | `#BEBF32` | sparingly (ELIXIR accent)                      | sparingly / one of the FAIR words                                             |
+| Paper      | `#FAF9F6` | light content areas                            | page background / –                                                           |
+| Tint       | `#EEF2F4` | cards on paper                                 | cards and popovers / –                                                        |
+| Muted      | `#8A9BA6` | captions on paper                              | decorative lines and marks                                                    |
+| Muted dark | `#9FB6C6` | captions on royal blue                         | captions in the footer                                                        |
 
-The footer and the top banner are royal blue in both modes. Orange, teal and
-olive have less than 3:1 on light backgrounds, so they are text colours only
-on dark backgrounds: in light mode, links are royal blue, the FAIR words on
-the home page are royal blue, and highlighted headline words
-(`.headline-highlight`) are royal blue with an orange underline.
+Where the site differs from the kit's roles, contrast on screens is the
+reason:
 
-**Logos:** only the official logo pack in
-[`public/ELIXIR On-Cloud Logo Pack/`](<public/ELIXIR On-Cloud Logo Pack/>):
-the ELIXIR | On-Cloud lockup in the header and in link previews, the
-negative (white) logo on dark backgrounds (footer, header in dark mode) and
-the logomark as the favicon. Never recolour or convert the logo files.
+- Orange, teal and olive have less than 3:1 on light backgrounds, so they are
+  text colours only on dark backgrounds. In light mode, links, primary
+  buttons and the focus ring are royal blue, the FAIR words on the home page
+  are royal blue, and highlighted headline words (`.headline-highlight`) are
+  royal blue with an orange underline.
+- Muted (`#8A9BA6`) has 2.8:1 on paper, too little for captions; captions on
+  paper are grey.
+- Muted areas, chips and hover states are white in light mode, so that they
+  show on paper and on tint cards; in dark mode they are the 75 % tint of
+  royal blue, with muted text in the 25 % tint of teal (4.7:1).
+- Dark mode, which the kit doesn't cover, uses royal deep pages with royal
+  blue cards ("dark for attention"). The footer and the top banner are royal
+  blue in both modes.
+
+**Logos:** only files of the brand kit's release ZIP
+(`elixir-on-cloud-brand-kit.zip` of [v1.0.0][brand-kit]), unchanged and at
+their paths in the ZIP, in [`public/brand/`](public/brand/), with their
+licence (the logos are trademarks of ELIXIR, `LicenseRef-ELIXIR-Trademark.txt`):
+
+- the ELIXIR | On-Cloud lockup, day version on light backgrounds (header, this
+  README) and night version on dark ones (header in dark mode, footer);
+- the lockup with its clear space in link previews;
+- the logomark as the favicon (ICO, 16 to 256 px, also served as
+  `/favicon.ico`) and, night version, as the home screen icon.
+
+Never recolour, stretch or convert the logo files; take other variants or
+sizes from the release ZIP.
 
 ## Development
 
@@ -363,6 +384,7 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [badge-url-deploy]: https://github.com/elixir-cloud-aai/landing-page/actions/workflows/deploy.yml?query=branch%3Amain
 [badge-url-license]: https://www.apache.org/licenses/LICENSE-2.0
 [badge-website]: https://img.shields.io/website?url=https%3A%2F%2Felixir-on.cloud%2F
+[brand-kit]: https://github.com/elixir-cloud-aai/brand/releases/tag/v1.0.0
 [contributors]: https://elixir-on.cloud/contributors
 [elixir-brand]: https://elixir-europe.org/sites/default/files/documents/elixir-brand-guidelines-2025.pdf
 [ga4gh-driver-projects]: https://www.ga4gh.org/our-community/driver-projects/

@@ -1,6 +1,8 @@
 /**
- * The colours of the site: the ELIXIR brand colours and the helpers of the
- * ELIXIR On-Cloud brand kit. `tailwind.config.ts` takes them from here
+ * The colours of the site: the palette of the ELIXIR On-Cloud brand kit
+ * (release v1.0.0, https://github.com/elixir-cloud-aai/brand/releases/tag/v1.0.0),
+ * the ELIXIR brand colours and the kit's own additions. `tailwind.config.ts`
+ * takes them from here
  * (classes such as `bg-brand-royal`). The theme tokens in
  * `src/styles/globals.css` and a few literals (e.g. three.js colours, the
  * home page background) are written out separately;
@@ -8,28 +10,27 @@
  * of their tints. See "Brand" in the README for their roles.
  */
 export const BRAND = {
-  /** ELIXIR royal blue: headings, dark areas, primary buttons. */
+  // Each comment: the role in the brand kit, then the site's use where it
+  // differs (see "Brand" in the README)
+  /** Headings, dark areas, Trust category. */
   royal: '#023452',
-  /** Page background and panels of dark areas (brand kit). */
+  /** Gradient end on dark areas; on the site: code blocks, dark-mode pages. */
   'royal-deep': '#012538',
-  /** ELIXIR dark grey: body text. */
+  /** Body text. */
   grey: '#4D4848',
-  /** ELIXIR bright orange: highlights; as text only on dark backgrounds. */
+  /** Action, highlights, figures; text only on dark backgrounds. */
   orange: '#F47D20',
-  /**
-   * The teal of the ELIXIR On-Cloud logo: federation; as text (links) only
-   * on dark backgrounds.
-   */
+  /** Federation, Compute category, links; text only on dark backgrounds. */
   teal: '#2AABBF',
-  /** ELIXIR accent, used sparingly; as text only on dark backgrounds. */
+  /** Sparingly (ELIXIR accent); text only on dark backgrounds. */
   olive: '#BEBF32',
   /** Light content areas (ELIXIR template background). */
   paper: '#FAF9F6',
-  /** Cards and hover areas on paper. */
+  /** Cards on paper. */
   tint: '#EEF2F4',
-  /** Decorative lines and marks; too light for text on paper. */
+  /** Captions on paper; on the site: decorative lines (2.8:1 on paper). */
   muted: '#8A9BA6',
-  /** Secondary text on royal blue and royal deep. */
+  /** Captions on royal blue. */
   'muted-dark': '#9FB6C6',
 } as const;
 
