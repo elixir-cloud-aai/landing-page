@@ -53,7 +53,7 @@ const Home: FC = () => {
   );
 
   return (
-    <div className="relative isolate overflow-hidden bg-[radial-gradient(circle_at_top,rgba(42,171,191,0.09),transparent_35%),linear-gradient(180deg,#FFFFFF_0%,#FAF9F6_100%)] font-pop dark:bg-[radial-gradient(circle_at_top,rgba(42,171,191,0.16),transparent_36%),linear-gradient(180deg,#012538_0%,#023452_100%)] dark:text-white">
+    <div className="relative isolate overflow-hidden bg-[radial-gradient(circle_at_top,rgba(42,171,191,0.09),transparent_35%),linear-gradient(180deg,#FFFFFF_0%,#FAF9F6_100%)] dark:bg-[radial-gradient(circle_at_top,rgba(42,171,191,0.16),transparent_36%),linear-gradient(180deg,#012538_0%,#023452_100%)] dark:text-white">
       <AnimatedGridPattern
         className={cn(
           '[mask-image:radial-gradient(520px_circle_at_center,white,transparent)]',

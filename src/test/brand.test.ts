@@ -3,6 +3,7 @@ import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BRAND, tint, TINT_LEVELS } from '@/lib/brand';
 import baseSeo from '@/seo/base-seo';
+import defaultTheme from 'tailwindcss/defaultTheme';
 import tailwindConfig from '../../tailwind.config';
 
 // Checks that the site follows the ELIXIR brand (ELIXIR Brand Guidelines
@@ -118,20 +119,87 @@ describe('Brand colours', () => {
 });
 
 describe('Brand font', () => {
+  const css = read('src/fonts/lato/lato.css');
+  // The weights and styles of the @font-face rules
+  const faces = [...css.matchAll(/@font-face\s*{([^}]*)}/g)].map(
+    ([, body]) => ({
+      weight: /font-weight:\s*(\d+)/.exec(body)![1],
+      style: /font-style:\s*(\w+)/.exec(body)![1],
+      files: [...body.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)].map(
+        ([, file]) => file,
+      ),
+    }),
+  );
+
   it('sets Lato, the ELIXIR web font, as the sans-serif font', () => {
     const fonts = tailwindConfig.theme?.extend?.fontFamily as Record<
       string,
       string[]
     >;
-    expect(fonts.sans[0]).toBe('var(--font-lato)');
-    expect(fonts.sans).toContain('Lato');
+    expect(fonts.sans[0]).toBe('Lato');
+    // One family only: no aliases such as the old `font-pop`
+    expect(Object.keys(fonts)).toEqual(['sans']);
     expect(JSON.stringify(tailwindConfig)).not.toContain('Inter');
   });
 
-  it('loads Lato in the root layout', () => {
-    const layout = read('src/app/layout.tsx');
-    expect(layout).toMatch(/import \{ Lato \} from 'next\/font\/google'/);
-    expect(layout).toContain("variable: '--font-lato'");
+  it('serves Lato from the repository, without Google Fonts', () => {
+    expect(read('src/app/layout.tsx')).toContain(
+      "import '@/fonts/lato/lato.css';",
+    );
+    sources(src).forEach((file) =>
+      expect(readFileSync(file, 'utf8'), file).not.toMatch(
+        /next\/font\/google|fonts\.googleapis|fonts\.gstatic/,
+      ),
+    );
+    expect(faces.length).toBeGreaterThan(0);
+    faces.forEach(({ files }) => {
+      expect(files.length).toBeGreaterThan(0);
+      files.forEach((file) =>
+        expect(existsSync(join(src, 'fonts/lato', file)), file).toBe(true),
+      );
+    });
+  });
+
+  it('ships the licence of the font files', () => {
+    expect(read('src/fonts/lato/OFL.txt')).toContain(
+      'SIL OPEN FONT LICENSE Version 1.1',
+    );
+  });
+
+  it('loads regular and bold, with italics, for Latin and Latin Extended', () => {
+    const loaded = new Set(
+      faces.map(({ weight, style }) => `${weight} ${style}`),
+    );
+    [
+      '400 normal',
+      '400 italic',
+      '700 normal',
+      '700 italic',
+      '900 normal',
+    ].forEach((face) => expect(loaded).toContain(face));
+    // Each weight and style once per subset
+    expect(faces).toHaveLength(2 * loaded.size);
+  });
+
+  it('maps every font weight the site uses to a loaded one', () => {
+    const weights = {
+      ...defaultTheme.fontWeight,
+      ...(tailwindConfig.theme?.extend?.fontWeight as Record<string, string>),
+    } as Record<string, string>;
+    const loaded = new Set(faces.map(({ weight }) => weight));
+    const used = new Set(
+      sources(src).flatMap((file) =>
+        [
+          ...readFileSync(file, 'utf8').matchAll(
+            /\bfont-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)\b/g,
+          ),
+        ].map(([, name]) => name),
+      ),
+    );
+    expect(used.size).toBeGreaterThan(2);
+    used.forEach((name) =>
+      expect(loaded, `font-${name}`).toContain(weights[name]),
+    );
   });
 });
 

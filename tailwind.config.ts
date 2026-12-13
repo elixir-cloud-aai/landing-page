@@ -2,9 +2,8 @@ import type { Config } from 'tailwindcss';
 import { BRAND } from './src/lib/brand';
 
 // Lato is the ELIXIR font for websites (ELIXIR Brand Guidelines 2025,
-// pp. 15-17), loaded by next/font in src/app/layout.tsx as --font-lato
+// pp. 15-17), served from src/fonts/lato/
 const sans = [
-  'var(--font-lato)',
   'Lato',
   'ui-sans-serif',
   'system-ui',
@@ -72,7 +71,15 @@ const config = {
     extend: {
       fontFamily: {
         sans,
-        pop: sans,
+      },
+      // The site loads Lato in 400, 700 and 900 only (src/fonts/lato/), so
+      // the weights in between map to those, instead of letting browsers
+      // pick or fake one: medium is regular, semibold is bold, extrabold is
+      // black
+      fontWeight: {
+        medium: '400',
+        semibold: '700',
+        extrabold: '900',
       },
       borderRadius: {
         lg: 'var(--radius)',

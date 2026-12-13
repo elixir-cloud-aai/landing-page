@@ -92,7 +92,7 @@ const NavBar: FC<NavbarProps> = ({
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full font-pop">
+    <header className="sticky top-0 z-50 w-full">
       {showBanner && (
         <div className="relative bg-brand-royal px-10 py-2 text-center text-xs text-white md:text-sm">
           This website is currently under construction and may have missing,

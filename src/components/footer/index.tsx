@@ -35,7 +35,7 @@ const linkClass = 'transition-colors hover:text-white';
 
 const Footer: FC = () => {
   return (
-    <footer className="border-t border-white/10 bg-brand-royal font-pop text-sm text-brand-muted-dark">
+    <footer className="border-t border-white/10 bg-brand-royal text-sm text-brand-muted-dark">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
         <div className="space-y-4">
           <Link aria-label="ELIXIR On-Cloud home" href="/">

@@ -27,7 +27,7 @@ ion-icon {
 
 /* The cookie banner in the brand colours and font, light and dark */
 html #cc-main {
-  --cc-font-family: var(--font-lato), Lato, sans-serif;
+  --cc-font-family: Lato, sans-serif;
   --cc-bg: rgb(var(--card));
   --cc-primary-color: rgb(var(--foreground));
   --cc-secondary-color: rgb(var(--muted-foreground));
