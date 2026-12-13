@@ -67,7 +67,10 @@ In `standards.json`, list only standards that the services use today, not
 planned ones. `specUrl` is the specification ("Open standard"); `repoUrl` and
 `docsUrl` add the Code and Docs buttons where a code repository or official
 documentation exists. Set `logo` only for an official logo whose terms allow
-its use here, unchanged; the card shows the initials otherwise.
+its use here, unchanged; the card shows the initials otherwise. No standard
+has such a logo yet: the folder `public/standards/` is created with the
+first one, and the data test's check that the logo file exists applies from
+then on.
 
 In `funding.json`, `category` is the funding programme, `ELIXIR` or
 `Google Summer of Code`: it titles the grant's card, sets its logo and is
