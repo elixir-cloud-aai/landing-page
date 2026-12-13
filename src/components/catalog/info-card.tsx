@@ -30,9 +30,9 @@ interface InfoCardProps {
 
 /**
  * The card of the core services (Testbed) and the standards (Trust), with
- * their own wrappers (ServiceCard, StandardCard): name,
- * logo or initials, tagline, description, points and buttons, with optional
- * parts for what only some cards have.
+ * their own wrappers (ServiceCard, StandardCard): name, logo or initials,
+ * tagline, description, points and buttons, with optional parts for what
+ * only some cards have.
  */
 export function InfoCard({
   id,
@@ -106,7 +106,11 @@ export function InfoCard({
 
         {/* Pushes the footer down, in line across the cards of a row */}
         <div aria-hidden="true" className="min-h-5 flex-1" />
-        {footer && <div className="border-t pt-4">{footer}</div>}
+        {footer && (
+          <div className="border-t pt-4" data-testid="info-card-footer">
+            {footer}
+          </div>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center gap-2 border-t px-6 py-4">

@@ -25,10 +25,9 @@ describe('InfoCard', () => {
   });
 
   it('leaves out the optional parts by default', () => {
-    const { container } = render(<InfoCard {...base} />);
+    render(<InfoCard {...base} />);
     expect(card()).not.toHaveClass('border-dashed');
-    // No footer: only the bottom bar has a top border
-    expect(container.querySelectorAll('.border-t')).toHaveLength(1);
+    expect(screen.queryByTestId('info-card-footer')).toBeNull();
     expect(within(card()).getAllByRole('link')).toHaveLength(1);
     expect(within(card()).getByRole('link')).toHaveTextContent('Main action');
   });
@@ -45,7 +44,7 @@ describe('InfoCard', () => {
   });
 
   it('shows the related part after the points, and the footer below', () => {
-    const { container } = render(
+    render(
       <InfoCard
         {...base}
         footer={<p>Footer part</p>}
@@ -63,8 +62,7 @@ describe('InfoCard', () => {
       related.compareDocumentPosition(footer) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    // The footer sits in its own bordered part
-    expect(footer.parentElement).toHaveClass('border-t');
-    expect(container.querySelectorAll('.border-t')).toHaveLength(2);
+    // The footer sits in its own part
+    expect(screen.getByTestId('info-card-footer')).toContainElement(footer);
   });
 });
