@@ -18,7 +18,7 @@
 The source of the website of [ELIXIR On-Cloud][website]: a Toolkit of
 standards-based products and architecture patterns for federated analytics in
 biomedical research, healthcare and beyond, and a Testbed, a live federation
-across ELIXIR Nodes to try them on. ELIXIR On-Cloud is a [Driver
+across ELIXIR Nodes and partners to try them on. ELIXIR On-Cloud is a [Driver
 Project][ga4gh-driver-projects] of the Global Alliance for Genomics and Health
 (GA4GH), governed by the ELIXIR Compute Platform; the website presents its
 Toolkit and Testbed, projects, contributors and funders.

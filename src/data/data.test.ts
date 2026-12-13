@@ -109,6 +109,14 @@ describe('services.json', () => {
   );
 });
 
+// The federation spans ELIXIR Nodes and partners such as JAN DIGITRUST
+it('describes the TES Network as across ELIXIR Nodes and partners', () => {
+  const network = services.find((s) => s.id === 'tes-network')!;
+  expect(network.tagline).toContain('ELIXIR Nodes and partners');
+  expect(network.blurb).toContain('ELIXIR Nodes and partners');
+  expect(network.description).toContain('ELIXIR Node or partner');
+});
+
 // Removed products, which no text should still point to
 const REMOVED_PRODUCTS = ['TES Dashboard', 'GA4GH I/O Schema'];
 
@@ -160,7 +168,7 @@ describe('nodes.json', () => {
       status: 'live',
       institute: null,
       website: 'https://www.jandigitrust.org/',
-      logo: '/nodes/jan-digitrust.svg',
+      logo: '/nodes/jan-digitrust.png',
       liaison: {
         name: 'Pavel Nikonorov',
         email: null,

@@ -95,6 +95,7 @@ describe('Testbed page', () => {
   it('shows the title, description and stats of the Testbed', () => {
     const { container } = render(<TestbedPage />);
     expect(metadata.title).toBe('Testbed');
+    expect(metadata.description).toMatch(/ELIXIR Nodes and partners\.$/);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       "ELIXIR On-Cloud's Testbed",
     );
@@ -102,7 +103,7 @@ describe('Testbed page', () => {
     expect(container).not.toHaveTextContent(/\bdemo\b|sandbox/i);
     expect(
       screen.getByText(
-        'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes.',
+        'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes and partners.',
       ),
     ).toBeInTheDocument();
     // Each stat is a <dd> value after its <dt> label (shown in reverse)
@@ -248,7 +249,7 @@ describe('Testbed page: Nodes', () => {
     );
     expect(card.getByAltText('JAN DIGITRUST logo')).toHaveAttribute(
       'src',
-      expect.stringContaining('/nodes/jan-digitrust.svg'),
+      expect.stringContaining('jan-digitrust.png'),
     );
     expect(card.getByAltText('Flag of France')).toHaveAttribute(
       'src',

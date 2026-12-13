@@ -96,9 +96,9 @@
     {
       "id": "tes-network",
       "name": "TES Network",
-      "tagline": "Federated GA4GH TES compute across ELIXIR Nodes",
-      "blurb": "Independently operated GA4GH TES endpoints at ELIXIR Nodes, reachable together through the proTES Gateway.",
-      "description": "The TES network is the compute layer of ELIXIR On-Cloud. Each participating ELIXIR Node runs its own GA4GH TES endpoint, for example TESK on Kubernetes or Funnel on HPC, and joins the federation behind the proTES Gateway. Nodes can be onboarded by following the operators guide in the ELIXIR On-Cloud docs.",
+      "tagline": "Federated GA4GH TES compute across ELIXIR Nodes and partners",
+      "blurb": "Independently operated GA4GH TES endpoints at ELIXIR Nodes and partners, reachable together through the proTES Gateway.",
+      "description": "The TES network is the compute layer of ELIXIR On-Cloud. Each participating ELIXIR Node or partner runs its own GA4GH TES endpoint, for example TESK on Kubernetes or Funnel on HPC, and joins the federation behind the proTES Gateway. Nodes can be onboarded by following the operators guide in the ELIXIR On-Cloud docs.",
       "audience": [
         "Researchers running containerized tasks close to their data",
         "ELIXIR Nodes that want to contribute compute"

@@ -14,7 +14,7 @@ import { CONTACT_EMAIL, DOCS_OPERATORS_URL } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const DESCRIPTION =
-  'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes.';
+  'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes and partners.';
 
 export const metadata: Metadata = {
   title: 'Testbed',
