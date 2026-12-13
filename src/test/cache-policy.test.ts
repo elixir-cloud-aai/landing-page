@@ -54,7 +54,7 @@ describe('cache policy in next.config.js', () => {
     '/flags/eu.svg',
     '/flags/de.svg',
     '/contributors/alex_kanitz.jpg',
-    '/ELIXIR%20On-Cloud%20Logo%20Pack/On-Cloud_MONO.svg',
+    '/brand/logos/png/256/lockup-day-trimmed.png',
   ])('caches the file %s for a day', async (path) => {
     expect(await cacheControlFor(path)).toBe(ASSET);
   });

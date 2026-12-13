@@ -8,7 +8,7 @@ import tailwindConfig from '../../tailwind.config';
 
 // Checks that the site follows the ELIXIR brand (ELIXIR Brand Guidelines
 // 2025, which apply to ELIXIR Commissioned Services): the brand colours only,
-// Lato as the web font, and the official ELIXIR On-Cloud logo pack only.
+// Lato as the web font, and the ELIXIR On-Cloud brand kit's logos only.
 
 const root = resolve(__dirname, '../..');
 const src = join(root, 'src');
@@ -432,8 +432,6 @@ describe('Brand contrast', () => {
     );
   });
 
-  // The cookie banner takes the outline of its secondary buttons and
-  // category blocks from their background unless it gets a border colour
   // Brand kit v1.0.0: paper for light content areas, tint for cards on paper
   it('puts tint cards on paper in light mode', () => {
     expect(light.background).toEqual(hexRgb(BRAND.paper));
@@ -441,6 +439,8 @@ describe('Brand contrast', () => {
     expect(light.popover).toEqual(hexRgb(BRAND.tint));
   });
 
+  // The cookie banner takes the outline of its secondary buttons and
+  // category blocks from their background unless it gets a border colour
   it('outlines the cookie banner buttons and category blocks', () => {
     const banner = /html #cc-main\s*{([^}]*)}/.exec(css)![1];
     expect(banner).toMatch(
@@ -553,7 +553,7 @@ describe('Brand font', () => {
   });
 });
 
-// Noto Sans Mono, the brand kit's font for code (uniqueg, 13 Dec), served
+// Noto Sans Mono, the brand kit's font for code, served
 // from the repository like Lato
 describe('Brand code font', () => {
   const css = read('src/fonts/noto-sans-mono/noto-sans-mono.css');
@@ -599,7 +599,7 @@ describe('Brand logos', () => {
   const images = (baseSeo.openGraph?.images ?? []) as { url: string }[];
   const icons = baseSeo.icons as { url: string }[];
 
-  it('uses the logo pack for link previews and icons', () => {
+  it('uses the brand kit for link previews and icons', () => {
     [...images, ...icons].forEach(({ url }) => {
       const path = decodeURI(new URL(url, 'https://elixir-on.cloud').pathname);
       expect(path.startsWith(BRAND_KIT), url).toBe(true);

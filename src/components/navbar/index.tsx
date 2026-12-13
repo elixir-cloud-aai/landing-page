@@ -30,11 +30,9 @@ const links = [
   { name: 'Products', path: '/products' },
 ];
 
-// The colour lockup has dark grey text, so dark mode uses the white version.
-// The two files have different padding, hence separate sizes. The width and
-// height props give each file's aspect ratio at its largest size; the classes
-// set the shown height.
-// The ELIXIR | On-Cloud lockup of the brand kit: day on light, night on dark
+// The ELIXIR | On-Cloud lockup of the brand kit: day on light, night on dark.
+// The width and height props give the files' aspect ratio; the class sets the
+// shown height.
 const Logo: FC<{ className: string }> = ({ className }) => (
   <>
     <Image
