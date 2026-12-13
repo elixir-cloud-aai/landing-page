@@ -432,6 +432,13 @@ describe('Brand contrast', () => {
 
   // The cookie banner takes the outline of its secondary buttons and
   // category blocks from their background unless it gets a border colour
+  // Brand kit v1.0.0: paper for light content areas, tint for cards on paper
+  it('puts tint cards on paper in light mode', () => {
+    expect(light.background).toEqual(hexRgb(BRAND.paper));
+    expect(light.card).toEqual(hexRgb(BRAND.tint));
+    expect(light.popover).toEqual(hexRgb(BRAND.tint));
+  });
+
   it('outlines the cookie banner buttons and category blocks', () => {
     const banner = /html #cc-main\s*{([^}]*)}/.exec(css)![1];
     expect(banner).toMatch(
@@ -587,7 +594,6 @@ describe('Brand logos', () => {
       expect(existsSync(join(root, 'public', path)), path).toBe(true);
     });
   });
-});
 
   // Files as the release ZIP has them (logos/<format>/...), unchanged
   it('keeps the brand kit files with their licence', () => {
@@ -633,3 +639,4 @@ describe('Brand logos', () => {
     );
     expect(existsSync(join(root, 'public', favicon!.destination))).toBe(true);
   });
+});

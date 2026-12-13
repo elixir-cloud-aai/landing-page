@@ -63,17 +63,17 @@ html #cc-main {
     --background: 250 249 246; /* paper */
     --foreground: 2 52 82; /* royal blue */
     --heading: 2 52 82; /* royal blue */
-    --card: 255 255 255;
+    --card: 238 242 244; /* tint: cards on paper (brand kit) */
     --card-foreground: 2 52 82;
-    --popover: 255 255 255;
+    --popover: 238 242 244;
     --popover-foreground: 2 52 82;
     --primary: 2 52 82; /* royal blue */
     --primary-foreground: 255 255 255;
-    --secondary: 238 242 244; /* tint */
+    --secondary: 255 255 255; /* white: differs from paper and tint cards */
     --secondary-foreground: 2 52 82;
-    --muted: 238 242 244; /* tint */
+    --muted: 255 255 255;
     --muted-foreground: 77 72 72; /* grey: body text */
-    --accent: 238 242 244;
+    --accent: 255 255 255;
     --accent-foreground: 2 52 82;
     --link: 2 52 82; /* teal is too light for text on paper */
     --highlight: 244 125 32; /* orange */
