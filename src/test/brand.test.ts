@@ -46,6 +46,161 @@ const sources = (dir: string): string[] =>
 const TAILWIND_PALETTE =
   /\b(?:bg|text|from|via|to|border|ring|fill|stroke|shadow|outline|decoration|placeholder|caret|accent|divide)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d+|\belixir(?:blue|green|yellow|red)\b|\b(?:bg|text|from|via|to|border|ring|fill|stroke|outline|decoration)-black\b/g;
 
+// Named CSS colours (all but white and black) where a colour value goes: CSS
+// properties, style objects, JSX props and three.js colours
+const NAMED_COLOURS = [
+  'aliceblue',
+  'antiquewhite',
+  'aqua',
+  'aquamarine',
+  'azure',
+  'beige',
+  'bisque',
+  'blanchedalmond',
+  'blue',
+  'blueviolet',
+  'brown',
+  'burlywood',
+  'cadetblue',
+  'chartreuse',
+  'chocolate',
+  'coral',
+  'cornflowerblue',
+  'cornsilk',
+  'crimson',
+  'cyan',
+  'darkblue',
+  'darkcyan',
+  'darkgoldenrod',
+  'darkgray',
+  'darkgreen',
+  'darkgrey',
+  'darkkhaki',
+  'darkmagenta',
+  'darkolivegreen',
+  'darkorange',
+  'darkorchid',
+  'darkred',
+  'darksalmon',
+  'darkseagreen',
+  'darkslateblue',
+  'darkslategray',
+  'darkslategrey',
+  'darkturquoise',
+  'darkviolet',
+  'deeppink',
+  'deepskyblue',
+  'dimgray',
+  'dimgrey',
+  'dodgerblue',
+  'firebrick',
+  'floralwhite',
+  'forestgreen',
+  'fuchsia',
+  'gainsboro',
+  'ghostwhite',
+  'gold',
+  'goldenrod',
+  'gray',
+  'green',
+  'greenyellow',
+  'grey',
+  'honeydew',
+  'hotpink',
+  'indianred',
+  'indigo',
+  'ivory',
+  'khaki',
+  'lavender',
+  'lavenderblush',
+  'lawngreen',
+  'lemonchiffon',
+  'lightblue',
+  'lightcoral',
+  'lightcyan',
+  'lightgoldenrodyellow',
+  'lightgray',
+  'lightgreen',
+  'lightgrey',
+  'lightpink',
+  'lightsalmon',
+  'lightseagreen',
+  'lightskyblue',
+  'lightslategray',
+  'lightslategrey',
+  'lightsteelblue',
+  'lightyellow',
+  'lime',
+  'limegreen',
+  'linen',
+  'magenta',
+  'maroon',
+  'mediumaquamarine',
+  'mediumblue',
+  'mediumorchid',
+  'mediumpurple',
+  'mediumseagreen',
+  'mediumslateblue',
+  'mediumspringgreen',
+  'mediumturquoise',
+  'mediumvioletred',
+  'midnightblue',
+  'mintcream',
+  'mistyrose',
+  'moccasin',
+  'navajowhite',
+  'navy',
+  'oldlace',
+  'olive',
+  'olivedrab',
+  'orange',
+  'orangered',
+  'orchid',
+  'palegoldenrod',
+  'palegreen',
+  'paleturquoise',
+  'palevioletred',
+  'papayawhip',
+  'peachpuff',
+  'peru',
+  'pink',
+  'plum',
+  'powderblue',
+  'purple',
+  'rebeccapurple',
+  'red',
+  'rosybrown',
+  'royalblue',
+  'saddlebrown',
+  'salmon',
+  'sandybrown',
+  'seagreen',
+  'seashell',
+  'sienna',
+  'silver',
+  'skyblue',
+  'slateblue',
+  'slategray',
+  'slategrey',
+  'snow',
+  'springgreen',
+  'steelblue',
+  'tan',
+  'teal',
+  'thistle',
+  'tomato',
+  'turquoise',
+  'violet',
+  'wheat',
+  'whitesmoke',
+  'yellow',
+  'yellowgreen',
+].join('|');
+const NAMED_COLOUR = new RegExp(
+  `(?:\\b(?:color|fill|stroke|background(?:-color)?|border(?:-color)?)\\s*:\\s*|\\b[a-zA-Z]*[cC]olou?r\\s*[:=]\\s*\\{?\\s*['"\`]|new Color\\(\\s*['"\`])(?:${NAMED_COLOURS})\\b`,
+  'gi',
+);
+
 const toHex = (channels: string) =>
   `#${channels
     .trim()
@@ -60,6 +215,16 @@ describe('Brand colours', () => {
     expect(BRAND.grey).toBe('#4D4848');
     expect(BRAND.orange).toBe('#F47D20');
     expect(BRAND.teal).toBe('#2AABBF');
+  });
+
+  it('recognises named colours as colour values', () => {
+    const named = (text: string) => text.match(NAMED_COLOUR) ?? [];
+    expect(named('a { color: red; }')).toHaveLength(1);
+    expect(named('<Ring color="teal" />')).toHaveLength(1);
+    expect(named("{ backgroundColor: 'navy' }")).toHaveLength(1);
+    expect(named("new Color('orange')")).toHaveLength(1);
+    expect(named('a { color: white; fill: black }')).toEqual([]);
+    expect(named('Red, green and blue are named colours.')).toEqual([]);
   });
 
   it('mixes tints with white', () => {
@@ -128,6 +293,14 @@ describe('Brand colours', () => {
           ),
       );
       expect(text.match(/(?:hsla?|oklch)\(\s*[\d.]/g) ?? [], name).toEqual([]);
+      // 0xRRGGBB literals (e.g. three.js colours): brand colours only
+      [...text.matchAll(/\b0x([0-9a-fA-F]{6})\b/g)].forEach(([literal, hex]) =>
+        expect(allowed, `${name}: ${literal}`).toContain(
+          `#${hex.toUpperCase()}`,
+        ),
+      );
+      // Named CSS colours as colour values, except white and black
+      expect(text.match(NAMED_COLOUR) ?? [], name).toEqual([]);
     });
   });
 });
