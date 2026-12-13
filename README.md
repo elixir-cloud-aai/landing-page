@@ -116,18 +116,18 @@ channels of brand colours or of their 75, 50 and 25 % tints (guidelines
 p. 14). The tests check that no other colour is used and that the token
 pairs used together reach the WCAG contrast for text (4.5:1).
 
-| Colour     | Hex       | Role (light mode / dark mode)                                                 |
-| ---------- | --------- | ----------------------------------------------------------------------------- |
-| Royal blue | `#023452` | headings, text, primary buttons, links, focus ring / cards, muted areas       |
-| Royal deep | `#012538` | code blocks / page background                                                 |
-| Grey       | `#4D4848` | body text (`text-muted-foreground`) / –                                       |
-| Orange     | `#F47D20` | underline of headline highlights, warnings / highlight text, warnings         |
-| Teal       | `#2AABBF` | "live" and success marks / primary buttons, links, focus ring, highlight text |
-| Olive      | `#BEBF32` | sparingly / one of the FAIR words                                             |
-| Paper      | `#FAF9F6` | page background / –                                                           |
-| Tint       | `#EEF2F4` | muted areas and hover states / –                                              |
-| Muted      | `#8A9BA6` | decorative lines and marks; too light for text on paper                       |
-| Muted dark | `#9FB6C6` | secondary text on royal blue and royal deep                                   |
+| Colour     | Hex       | Role (light mode / dark mode)                                                                        |
+| ---------- | --------- | ---------------------------------------------------------------------------------------------------- |
+| Royal blue | `#023452` | headings, text, primary buttons, links, focus ring / cards                                           |
+| Royal deep | `#012538` | page background and panels of dark areas (code blocks; dark mode: page)                              |
+| Grey       | `#4D4848` | body text (`text-muted-foreground`) / –                                                              |
+| Orange     | `#F47D20` | underline of headline highlights, warnings / highlight text, warnings                                |
+| Teal       | `#2AABBF` | "live" and success marks / primary buttons, links, focus ring, highlight text; 25 % tint: muted text |
+| Olive      | `#BEBF32` | sparingly / one of the FAIR words                                                                    |
+| Paper      | `#FAF9F6` | page background / –                                                                                  |
+| Tint       | `#EEF2F4` | muted areas and hover states / – (75 % tint of royal blue instead)                                   |
+| Muted      | `#8A9BA6` | decorative lines and marks; too light for text on paper                                              |
+| Muted dark | `#9FB6C6` | secondary text on royal blue and royal deep                                                          |
 
 The footer and the top banner are royal blue in both modes. Orange, teal and
 olive have less than 3:1 on light backgrounds, so they are text colours only

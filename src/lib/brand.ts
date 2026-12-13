@@ -1,16 +1,16 @@
 /**
  * The colours of the site: the ELIXIR brand colours and the helpers of the
  * ELIXIR On-Cloud brand kit. `tailwind.config.ts` takes them from here
- * (classes such as `bg-brand-royal`); the theme tokens in
+ * (classes such as `bg-brand-royal`). The theme tokens in
  * `src/styles/globals.css` and a few literals (e.g. three.js colours, the
- * home page background) repeat their values, which
- * `src/test/brand.test.ts` checks. See "Brand" in the README for their
- * roles.
+ * home page background) are written out separately;
+ * `src/test/brand.test.ts` checks that each is one of these colours or one
+ * of their tints. See "Brand" in the README for their roles.
  */
 export const BRAND = {
   /** ELIXIR royal blue: headings, dark areas, primary buttons. */
   royal: '#023452',
-  /** Gradient end and page background of dark areas (brand kit). */
+  /** Page background and panels of dark areas (brand kit). */
   'royal-deep': '#012538',
   /** ELIXIR dark grey: body text. */
   grey: '#4D4848',
