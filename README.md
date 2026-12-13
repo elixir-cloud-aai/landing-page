@@ -90,6 +90,48 @@ appear as `<title> | ELIXIR On-Cloud` (the template in
 which sets its full title. `src/app/metadata.test.ts` checks that every
 route has a title and description of its own; add new routes to its list.
 
+## Brand
+
+The site follows the [ELIXIR Brand Guidelines (2025)][elixir-brand], which
+apply to ELIXIR Commissioned Services, and the brand kit of the ELIXIR
+On-Cloud promotion materials. `src/test/brand.test.ts` checks the colours,
+the font and the logos.
+
+**Font:** Lato, the ELIXIR font for websites (guidelines pp. 15-17), in
+regular and bold. [`next/font`][next-font] downloads it at build time and
+serves it from the site, so visitors' browsers don't contact Google.
+
+**Colours:** only the brand colours, defined once in
+[`src/lib/brand.ts`](src/lib/brand.ts). Tailwind's own palette is switched
+off (`theme.colors` in [`tailwind.config.ts`](tailwind.config.ts)): use the
+theme tokens (`bg-primary`, `text-muted-foreground`, ...) or the brand
+colours (`bg-brand-royal`, `text-brand-teal`, ...), with any opacity. The
+tokens in [`src/styles/globals.css`](src/styles/globals.css) are RGB
+channels of brand colours or of their 75, 50 and 25 % tints (guidelines
+p. 14).
+
+| Colour     | Hex       | Role (light / dark mode)                                       |
+| ---------- | --------- | -------------------------------------------------------------- |
+| Royal blue | `#023452` | headings, text, primary buttons, links / cards, footer, banner |
+| Royal deep | `#012538` | code blocks / page background                                  |
+| Grey       | `#4D4848` | body text (`text-muted-foreground`)                            |
+| Orange     | `#F47D20` | highlighted headline words, warnings; never small text         |
+| Teal       | `#2AABBF` | federation, "live", focus rings / primary buttons, links       |
+| Olive      | `#BEBF32` | sparingly, e.g. one of the FAIR letters                        |
+| Paper      | `#FAF9F6` | page background                                                |
+| Tint       | `#EEF2F4` | muted areas and hover states                                   |
+| Muted      | `#8A9BA6` | decorative lines                                               |
+| Muted dark | `#9FB6C6` | secondary text on royal blue                                   |
+
+Teal and orange are too light for small text on light backgrounds (contrast
+below 3:1), so links there are royal blue.
+
+**Logos:** only the official logo pack in
+[`public/ELIXIR On-Cloud Logo Pack/`](<public/ELIXIR On-Cloud Logo Pack/>):
+the ELIXIR | On-Cloud lockup in the header and in link previews, the
+negative (white) logo on dark backgrounds (footer, header in dark mode) and
+the logomark as the favicon. Never recolour or convert the logo files.
+
 ## Development
 
 With [Node.js](https://nodejs.org/) 22 and npm installed, install the
@@ -270,14 +312,14 @@ The site sets its own `Cache-Control` headers, in the `headers` of
 [`next.config.js`](next.config.js), so they are the same in the Docker image
 and on Vercel:
 
-| Paths                                                    | `Cache-Control`                                        |
-| -------------------------------------------------------- | ------------------------------------------------------ |
-| `/_next/static/` (JavaScript, CSS, fonts; hashed names)  | `public, max-age=31536000, immutable` (set by Next.js) |
-| `/_next/image` (optimized images)                        | source's max-age, at least 4 hours (Next.js default)   |
-| Pages                                                    | `public, max-age=0, must-revalidate`                   |
-| Other files of `public/` (images, logos, flags, favicon) | `public, max-age=86400, stale-while-revalidate=604800` |
-| `robots.txt`, `sitemap.xml`, `sitemap-<n>.xml`           | `public, max-age=3600`                                 |
-| `sw.js` (removes the old PWA's worker, see above)        | `no-cache, no-store, must-revalidate`                  |
+| Paths                                                   | `Cache-Control`                                        |
+| ------------------------------------------------------- | ------------------------------------------------------ |
+| `/_next/static/` (JavaScript, CSS, fonts; hashed names) | `public, max-age=31536000, immutable` (set by Next.js) |
+| `/_next/image` (optimized images)                       | source's max-age, at least 4 hours (Next.js default)   |
+| Pages                                                   | `public, max-age=0, must-revalidate`                   |
+| Other files of `public/` (images, logos, flags)         | `public, max-age=86400, stale-while-revalidate=604800` |
+| `robots.txt`, `sitemap.xml`, `sitemap-<n>.xml`          | `public, max-age=3600`                                 |
+| `sw.js` (removes the old PWA's worker, see above)       | `no-cache, no-store, must-revalidate`                  |
 
 Caches revalidate pages on every request (a cheap `304 Not Modified` if a
 page hasn't changed), so a deploy shows at once, and no cache serves a page
@@ -313,5 +355,7 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [badge-url-license]: https://www.apache.org/licenses/LICENSE-2.0
 [badge-website]: https://img.shields.io/website?url=https%3A%2F%2Felixir-on.cloud%2F
 [contributors]: https://elixir-on.cloud/contributors
+[elixir-brand]: https://elixir-europe.org/sites/default/files/documents/elixir-brand-guidelines-2025.pdf
 [ga4gh-driver-projects]: https://www.ga4gh.org/our-community/driver-projects/
+[next-font]: https://nextjs.org/docs/app/getting-started/fonts
 [website]: https://elixir-on.cloud/
