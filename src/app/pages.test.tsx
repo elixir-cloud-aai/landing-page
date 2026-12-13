@@ -125,3 +125,18 @@ describe('Footer', () => {
     ).toBeInTheDocument();
   });
 });
+
+describe('Projects page', () => {
+  // Covers from the brand kit are logos: shown whole on paper, not cropped
+  it('shows brand kit covers whole', () => {
+    render(<ProjectsPage />);
+    const covers = screen
+      .getAllByRole('img')
+      .filter((img) => img.getAttribute('src')?.startsWith('/brand/'));
+    expect(covers.length).toBeGreaterThan(0);
+    covers.forEach((img) => {
+      expect(img).toHaveClass('object-contain', 'bg-brand-paper');
+      expect(img).not.toHaveClass('object-cover');
+    });
+  });
+});

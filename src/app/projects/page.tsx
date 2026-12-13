@@ -203,7 +203,10 @@ function FeaturedProject({
             /^https?:\/\/.+/i.test(project.images.cover)) ? (
             <Image
               alt={project.name}
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              className={cn(
+                coverFit(project.images.cover),
+                'transition-transform duration-700 group-hover:scale-[1.04]',
+              )}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               src={project.images.cover}
@@ -409,6 +412,13 @@ function FeaturedProject({
 /* Project Card                                     */
 /* ================================================= */
 
+// Covers from the brand kit are logos: shown whole, on paper (the kit puts
+// the day lockup on light areas); photos fill the frame
+const coverFit = (src: string) =>
+  src.startsWith('/brand/')
+    ? 'object-contain bg-brand-paper p-6'
+    : 'object-cover';
+
 function ProjectCard({ project }: { project: any }) {
   return (
     <Card className="group overflow-hidden rounded-3xl border-border/60 bg-card/70 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/5">
@@ -416,7 +426,10 @@ function ProjectCard({ project }: { project: any }) {
         {(project.images?.thumbnail || project.images?.cover) && (
           <Image
             alt={project.name}
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className={cn(
+              coverFit(project.images.thumbnail || project.images.cover),
+              'transition-transform duration-500 group-hover:scale-105',
+            )}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             src={project.images.thumbnail || project.images.cover}
