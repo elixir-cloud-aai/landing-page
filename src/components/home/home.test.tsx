@@ -7,7 +7,7 @@ import Home from '.';
 vi.mock('../ui/globe-lazy', () => ({ default: () => null }));
 // MorphingText shows one of its texts at a time: render them all
 vi.mock('../ui/morphing-text', () => ({
-  MorphingText: ({ texts }: { texts: React.ReactNode[] }) => <>{texts}</>,
+  MorphingText: ({ texts }: { texts: React.ReactNode[] }) => <div>{texts}</div>,
 }));
 
 describe('Home page', () => {
