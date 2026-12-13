@@ -147,9 +147,13 @@ reason:
   royal blue with an orange underline.
 - Muted (`#8A9BA6`) has 2.8:1 on paper, too little for captions; captions on
   paper are grey.
-- Muted areas, chips and hover states are white in light mode, so that they
-  show on paper and on tint cards; in dark mode they are the 75 % tint of
-  royal blue, with muted text in the 25 % tint of teal (4.7:1).
+- Muted areas, chips, placeholders and hover states are the 25 % tint of
+  royal blue in light mode, so that they show on paper and on tint cards
+  (at least 1.4:1, which the tests check); in dark mode they are the 75 %
+  tint of royal blue, with muted text in the 25 % tint of teal (4.7:1).
+- The terminal on the home page colours small code tokens orange (strings,
+  operators) and muted (comments). The kit keeps both from small text, but
+  the terminal is always royal deep, where orange has 5.9:1 and muted 5.5:1.
 - Dark mode, which the kit doesn't cover, uses royal deep pages with royal
   blue cards ("dark for attention"). The footer and the top banner are royal
   blue in both modes.

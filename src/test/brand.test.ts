@@ -418,13 +418,15 @@ describe('Brand contrast', () => {
     // Muted fills (chips, avatars, hover states, the cookie banner's
     // buttons and category blocks) sit on cards and on the page, so they
     // must differ from both
+    // At least 1.4:1, so that chips, placeholders and hover states show
     it.each(['muted', 'secondary', 'accent'])(
       'keeps %s fills visible on the page and on cards',
       (fill) => {
         ['background', 'card', 'popover'].forEach((surface) =>
-          expect(tokens[fill], `${fill} vs ${surface}`).not.toEqual(
-            tokens[surface],
-          ),
+          expect(
+            contrast(tokens[fill], tokens[surface]),
+            `${fill} vs ${surface}`,
+          ).toBeGreaterThanOrEqual(1.4),
         );
       },
     );

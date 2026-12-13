@@ -69,11 +69,11 @@ html #cc-main {
     --popover-foreground: 2 52 82;
     --primary: 2 52 82; /* royal blue */
     --primary-foreground: 255 255 255;
-    --secondary: 255 255 255; /* white: differs from paper and tint cards */
+    --secondary: 192 204 212; /* royal blue, 25 % tint: shows on paper and tint */
     --secondary-foreground: 2 52 82;
-    --muted: 255 255 255;
+    --muted: 192 204 212;
     --muted-foreground: 77 72 72; /* grey: body text */
-    --accent: 255 255 255;
+    --accent: 192 204 212;
     --accent-foreground: 2 52 82;
     --link: 2 52 82; /* teal is too light for text on paper */
     --highlight: 244 125 32; /* orange */
