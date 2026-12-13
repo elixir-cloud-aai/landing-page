@@ -470,8 +470,8 @@ describe('Brand font', () => {
       string[]
     >;
     expect(fonts.sans[0]).toBe('Lato');
-    // One family only: no aliases such as the old `font-pop`
-    expect(Object.keys(fonts)).toEqual(['sans']);
+    // Lato and the code font only: no aliases such as the old `font-pop`
+    expect(Object.keys(fonts)).toEqual(['sans', 'mono']);
     expect(JSON.stringify(tailwindConfig)).not.toContain('Inter');
   });
 
@@ -547,6 +547,48 @@ describe('Brand font', () => {
     expect(used.size).toBeGreaterThan(2);
     used.forEach((name) =>
       expect(loaded, `font-${name}`).toContain(weights[name]),
+    );
+  });
+});
+
+// Noto Sans Mono, the brand kit's font for code (uniqueg, 13 Dec), served
+// from the repository like Lato
+describe('Brand code font', () => {
+  const css = read('src/fonts/noto-sans-mono/noto-sans-mono.css');
+  const faces = [...css.matchAll(/@font-face\s*{([^}]*)}/g)].map(
+    ([, body]) => ({
+      family: /font-family:\s*'([^']+)'/.exec(body)![1],
+      weight: /font-weight:\s*(\d+)/.exec(body)![1],
+      files: [...body.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)].map(
+        ([, file]) => file,
+      ),
+    }),
+  );
+
+  it('sets Noto Sans Mono as the mono font, for code and pre', () => {
+    const fonts = tailwindConfig.theme?.extend?.fontFamily as Record<
+      string,
+      string[]
+    >;
+    expect(fonts.mono[0]).toBe('Noto Sans Mono');
+    expect(fonts.mono).toContain('monospace');
+  });
+
+  it('serves regular and bold Latin from the repository, with the licence', () => {
+    expect(read('src/app/layout.tsx')).toContain(
+      "import '@/fonts/noto-sans-mono/noto-sans-mono.css';",
+    );
+    expect(faces.map(({ weight }) => weight)).toEqual(['400', '700']);
+    faces.forEach(({ family, weight, files }) => {
+      expect(family).toBe('Noto Sans Mono');
+      expect(files).toEqual([`./noto-sans-mono-latin-${weight}-normal.woff2`]);
+      expect(
+        existsSync(join(src, 'fonts/noto-sans-mono', files[0])),
+        files[0],
+      ).toBe(true);
+    });
+    expect(read('src/fonts/noto-sans-mono/OFL.txt')).toContain(
+      'SIL OPEN FONT LICENSE Version 1.1',
     );
   });
 });

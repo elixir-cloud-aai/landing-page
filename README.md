@@ -108,6 +108,12 @@ in-between weights map to the loaded ones: `font-medium` is regular,
 `font-semibold` bold and `font-extrabold` black (`fontWeight` in
 [`tailwind.config.ts`](tailwind.config.ts)).
 
+**Code font:** Noto Sans Mono, the brand kit's font for code, commands and
+identifiers, regular and bold, Latin only, served from the repository like
+Lato ([`src/fonts/noto-sans-mono/`](src/fonts/noto-sans-mono/), from
+Fontsource, SIL Open Font License 1.1). It is Tailwind's `font-mono`, so
+inline code, `pre` blocks and the terminal use it.
+
 **Colours:** only the brand colours, defined in
 [`src/lib/brand.ts`](src/lib/brand.ts) for Tailwind. Tailwind's own palette
 is switched off (`theme.colors` in [`tailwind.config.ts`](tailwind.config.ts)):

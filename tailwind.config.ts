@@ -71,6 +71,17 @@ const config = {
     extend: {
       fontFamily: {
         sans,
+        // Noto Sans Mono, the brand kit's font for code, served from
+        // src/fonts/noto-sans-mono/; Tailwind's base styles give it to
+        // code, kbd, samp and pre
+        mono: [
+          'Noto Sans Mono',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Consolas',
+          'monospace',
+        ],
       },
       // The site loads Lato in 400, 700 and 900 only (src/fonts/lato/), so
       // the weights in between map to those, instead of letting browsers
