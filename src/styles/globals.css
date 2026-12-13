@@ -37,14 +37,15 @@ html #cc-main {
   --cc-btn-primary-hover-color: rgb(var(--primary-foreground));
   --cc-btn-secondary-bg: rgb(var(--muted));
   --cc-btn-secondary-color: rgb(var(--foreground));
-  --cc-btn-secondary-hover-bg: rgb(var(--border));
+  --cc-btn-secondary-border-color: rgb(var(--border));
+  --cc-btn-secondary-hover-bg: rgb(var(--card));
   --cc-btn-secondary-hover-color: rgb(var(--foreground));
   --cc-btn-secondary-hover-border-color: rgb(var(--border));
   --cc-separator-border-color: rgb(var(--border));
   --cc-toggle-off-bg: rgb(var(--muted-foreground));
   --cc-toggle-readonly-bg: rgb(var(--border));
   --cc-cookie-category-block-bg: rgb(var(--muted));
-  --cc-cookie-category-block-border: rgb(var(--muted));
+  --cc-cookie-category-block-border: rgb(var(--border));
   --cc-cookie-category-block-hover-bg: rgb(var(--accent));
   --cc-cookie-category-block-hover-border: rgb(var(--accent));
   --cc-cookie-category-expanded-block-hover-bg: rgb(var(--accent));
@@ -94,10 +95,10 @@ html #cc-main {
     --popover-foreground: 255 255 255;
     --primary: 42 171 191; /* teal */
     --primary-foreground: 1 37 56;
-    --secondary: 2 52 82; /* royal blue: muted text keeps 6:1 on it */
+    --secondary: 65 103 125; /* royal blue, 75 % tint: differs from page and cards */
     --secondary-foreground: 255 255 255;
-    --muted: 2 52 82;
-    --muted-foreground: 159 182 198; /* muted on dark */
+    --muted: 65 103 125;
+    --muted-foreground: 202 234 239; /* teal, 25 % tint: 4.7:1 on muted */
     --accent: 65 103 125;
     --accent-foreground: 255 255 255;
     --link: 42 171 191;

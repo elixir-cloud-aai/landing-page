@@ -396,6 +396,32 @@ describe('Brand contrast', () => {
         4.5,
       );
     });
+
+    // Muted fills (chips, avatars, hover states, the cookie banner's
+    // buttons and category blocks) sit on cards and on the page, so they
+    // must differ from both
+    it.each(['muted', 'secondary', 'accent'])(
+      'keeps %s fills visible on the page and on cards',
+      (fill) => {
+        ['background', 'card', 'popover'].forEach((surface) =>
+          expect(tokens[fill], `${fill} vs ${surface}`).not.toEqual(
+            tokens[surface],
+          ),
+        );
+      },
+    );
+  });
+
+  // The cookie banner takes the outline of its secondary buttons and
+  // category blocks from their background unless it gets a border colour
+  it('outlines the cookie banner buttons and category blocks', () => {
+    const banner = /html #cc-main\s*{([^}]*)}/.exec(css)![1];
+    expect(banner).toMatch(
+      /--cc-btn-secondary-border-color:\s*rgb\(var\(--border\)\)/,
+    );
+    expect(banner).toMatch(
+      /--cc-cookie-category-block-border:\s*rgb\(var\(--border\)\)/,
+    );
   });
 });
 
