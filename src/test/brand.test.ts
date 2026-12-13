@@ -118,6 +118,100 @@ describe('Brand colours', () => {
   });
 });
 
+// WCAG 2.2 contrast of the token pairs that the site uses together
+type Rgb = [number, number, number];
+
+const tokensOf = (block: string): Record<string, Rgb> =>
+  Object.fromEntries(
+    [...block.matchAll(/--([a-z-]+):\s*(\d+) (\d+) (\d+);/g)].map(
+      ([, name, ...channels]) => [name, channels.map(Number) as Rgb],
+    ),
+  );
+
+const luminance = (rgb: Rgb) => {
+  const [r, g, b] = rgb.map((channel) => {
+    const c = channel / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const contrast = (a: Rgb, b: Rgb) => {
+  const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (light + 0.05) / (dark + 0.05);
+};
+
+// A colour with an opacity over a background, e.g. `bg-brand-teal/15`
+const over = (colour: Rgb, alpha: number, background: Rgb): Rgb =>
+  colour.map((channel, i) =>
+    Math.round(channel * alpha + background[i] * (1 - alpha)),
+  ) as Rgb;
+
+const hexRgb = (hex: string): Rgb =>
+  [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
+
+describe('Brand contrast', () => {
+  const css = read('src/styles/globals.css');
+  const light = tokensOf(/:root\s*{([^}]*)}/.exec(css.split('.dark')[0])![1]);
+  const dark = {
+    ...light,
+    ...tokensOf(/\.dark\s*{([^}]*)}/.exec(css)![1]),
+  };
+
+  // Text on its background: at least 4.5:1 (WCAG AA for normal text)
+  const textPairs: [string, string][] = [
+    ['foreground', 'background'],
+    ['foreground', 'card'],
+    ['heading', 'background'],
+    ['heading', 'card'],
+    ['card-foreground', 'card'],
+    ['popover-foreground', 'popover'],
+    ['muted-foreground', 'background'],
+    ['muted-foreground', 'card'],
+    ['muted-foreground', 'muted'],
+    ['foreground', 'muted'],
+    ['primary-foreground', 'primary'],
+    ['secondary-foreground', 'secondary'],
+    ['accent-foreground', 'accent'],
+    ['link', 'background'],
+    ['link', 'card'],
+  ];
+
+  describe.each([
+    ['light', light],
+    ['dark', dark],
+  ] as const)('in %s mode', (_, tokens) => {
+    it.each(textPairs)('%s on %s reaches 4.5:1', (text, background) => {
+      expect(contrast(tokens[text], tokens[background])).toBeGreaterThanOrEqual(
+        4.5,
+      );
+    });
+
+    it.each(['background', 'card'])(
+      'shows the focus ring on %s with at least 3:1',
+      (background) => {
+        expect(
+          contrast(tokens.ring, tokens[background]),
+        ).toBeGreaterThanOrEqual(3);
+      },
+    );
+
+    // Badges and monograms: text-foreground on a brand colour with an
+    // opacity, on a card (src/components/catalog/)
+    it.each([
+      ['teal', 0.15],
+      ['orange', 0.15],
+      ['olive', 0.2],
+      ['royal', 0.1],
+    ] as const)('keeps badge text readable on %s at %s', (name, alpha) => {
+      const background = over(hexRgb(BRAND[name]), alpha, tokens.card);
+      expect(contrast(tokens.foreground, background)).toBeGreaterThanOrEqual(
+        4.5,
+      );
+    });
+  });
+});
+
 describe('Brand font', () => {
   const css = read('src/fonts/lato/lato.css');
   // The weights and styles of the @font-face rules

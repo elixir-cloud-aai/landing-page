@@ -81,7 +81,7 @@ html #cc-main {
     --warning: 244 125 32; /* orange */
     --border: 192 204 212; /* royal blue, 25 % tint */
     --input: 192 204 212;
-    --ring: 42 171 191;
+    --ring: 2 52 82; /* royal blue: teal is below 3:1 on paper */
     --radius: 0.625rem;
   }
   .dark {
@@ -94,9 +94,9 @@ html #cc-main {
     --popover-foreground: 255 255 255;
     --primary: 42 171 191; /* teal */
     --primary-foreground: 1 37 56;
-    --secondary: 65 103 125; /* royal blue, 75 % tint */
+    --secondary: 2 52 82; /* royal blue: muted text keeps 6:1 on it */
     --secondary-foreground: 255 255 255;
-    --muted: 65 103 125;
+    --muted: 2 52 82;
     --muted-foreground: 159 182 198; /* muted on dark */
     --accent: 65 103 125;
     --accent-foreground: 255 255 255;
