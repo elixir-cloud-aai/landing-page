@@ -425,7 +425,7 @@ function ContributorListItem({
                 width={44}
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-primary/10 text-xs font-bold text-primary">
+              <div className="flex h-full w-full items-center justify-center bg-primary/10 text-xs font-bold text-foreground">
                 {initials(person.name)}
               </div>
             )}
@@ -516,7 +516,7 @@ function ContributorCard({
                   width={64}
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-primary/15 text-base font-bold text-primary">
+                <div className="flex h-full w-full items-center justify-center bg-primary/15 text-base font-bold text-foreground">
                   {initials(person.name)}
                 </div>
               )}
@@ -599,7 +599,7 @@ function Markers({ person }: { person: Contributor }) {
     <div className="flex shrink-0 items-center gap-1.5">
       {markers.map(({ label, Icon }) => (
         <Badge
-          className="flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-gradient-to-r from-primary/20 to-brand-orange/20 px-3 py-1 text-xs font-bold text-primary shadow-sm"
+          className="flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-gradient-to-r from-primary/20 to-brand-orange/20 px-3 py-1 text-xs font-bold text-foreground shadow-sm"
           key={label}
           variant="secondary"
         >
@@ -612,7 +612,7 @@ function Markers({ person }: { person: Contributor }) {
 }
 
 const linkClass =
-  'flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:bg-primary/10 hover:text-primary hover:border-primary/30 transition-all';
+  'flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:bg-primary/10 hover:text-foreground hover:border-primary/30 transition-all';
 
 function ContactLinks({ person }: { person: Contributor }) {
   return (

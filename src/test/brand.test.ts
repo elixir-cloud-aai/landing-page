@@ -254,6 +254,23 @@ describe('Brand colours', () => {
   // Orange, teal and olive are too light for text on light backgrounds
   // (below 3:1): headline highlights use the .headline-highlight class,
   // which shows them in dark mode only
+  // In dark mode, primary and link are teal: teal text on a translucent teal
+  // or white fill falls below 4.5:1, so such elements use text-foreground
+  it('keeps teal text off translucent teal and white fills', () => {
+    const fill =
+      /(?:^|\s)(?:[\w-]+:)*(?:bg|from|via|to)-(?:primary|link|brand-teal|white)\/[\d.[\]]+/;
+    const tealText = /(?:^|\s)(?:[\w-]+:)*text-(?:primary|link)(?=\s|$)/;
+    sources(src).forEach((file) => {
+      const text = readFileSync(file, 'utf8');
+      [...text.matchAll(/(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)]
+        .map(([, , classes]) => classes)
+        .filter((classes) => fill.test(classes) && tealText.test(classes))
+        .forEach((classes) =>
+          expect.fail(`${relative(root, file)}: ${classes}`),
+        );
+    });
+  });
+
   it('keeps the bright colours out of gradient text', () => {
     sources(src).forEach((file) =>
       expect(readFileSync(file, 'utf8'), relative(root, file)).not.toMatch(

@@ -58,7 +58,10 @@ describe('NavBar', () => {
       'href',
       '/demo',
     );
-    expect(nav.getByRole('link', { name: 'Demo' })).toHaveClass('text-primary');
+    expect(nav.getByRole('link', { name: 'Demo' })).toHaveClass(
+      'bg-muted',
+      'text-foreground',
+    );
   });
 });
 
