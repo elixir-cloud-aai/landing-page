@@ -2,7 +2,7 @@
   "standards": [
     {
       "id": "oidc",
-      "name": "OpenID Connect",
+      "name": "OpenID® Connect™",
       "tagline": "Sign-in and user identity on top of OAuth 2.0",
       "blurb": "Users sign in at an OpenID Connect provider, such as Life Science Login. The services trust a configured list of providers and find each provider's keys and endpoints in its discovery document.",
       "features": [
@@ -19,10 +19,10 @@
       "id": "oauth2",
       "name": "OAuth 2.0",
       "tagline": "Bearer access tokens for every API call",
-      "blurb": "The APIs of the services accept OAuth 2.0 bearer tokens and answer requests without a valid token with 401. Gateways such as proTES call the services behind them with tokens of their own, from the client credentials grant.",
+      "blurb": "The APIs of the services accept OAuth 2.0 bearer tokens and answer requests to protected endpoints without a valid token with 401. Gateways such as proTES call the services behind them with tokens of their own, from the client credentials grant.",
       "features": [
         "Bearer tokens in the Authorization header (RFC 6750)",
-        "401 with a Bearer challenge for missing or invalid tokens",
+        "401 with a Bearer challenge on protected endpoints",
         "Client credentials grant for calls between services"
       ],
       "specUrl": "https://www.rfc-editor.org/rfc/rfc6749",
@@ -34,7 +34,7 @@
       "id": "jwt-access-tokens",
       "name": "JWT access tokens",
       "tagline": "Signed access tokens that services check themselves",
-      "blurb": "proTES, TESK and other services built with FOCA validate JSON Web Token access tokens as RFC 9068 describes them: they check signature, issuer, audience and lifetime themselves, and by default accept access tokens only, never ID tokens.",
+      "blurb": "proTES and other services built with FOCA, as well as TESK, validate JSON Web Token access tokens as RFC 9068 describes them: they check signature, issuer, audience and lifetime themselves, and by default accept access tokens only, never ID tokens.",
       "features": [
         "Signature checked against the issuer's published keys",
         "Audience limited to the clients of a deployment",

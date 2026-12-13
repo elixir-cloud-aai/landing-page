@@ -143,6 +143,13 @@ describe('Trust page: AAAI standards', () => {
 
   it('names the owner of the OpenID marks', () => {
     render(<TrustPage />);
+    // The first reference carries the trademark symbols (OIDF policy 2.3)
+    expect(
+      within(cardFor(standards.find((s) => s.id === 'oidc')!)).getByRole(
+        'heading',
+        { level: 3 },
+      ),
+    ).toHaveTextContent('OpenID® Connect™');
     expect(
       region('AAAI standards').getByText(
         /OpenID® and OpenID® Connect™ are trademarks .* of the OpenID Foundation/,
