@@ -74,7 +74,9 @@ export default function TrustPage() {
         >
           AAAI standards
         </h2>
-        <div className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {/* Two columns, as the core services of the Testbed page: three
+            would wrap the buttons of cards with Code and Docs */}
+        <div className="grid auto-rows-fr gap-6 md:grid-cols-2">
           {standards.map((standard) => (
             <StandardCard key={standard.id} standard={standard} />
           ))}
