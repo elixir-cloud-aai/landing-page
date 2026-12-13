@@ -149,8 +149,10 @@ reason:
   paper are grey.
 - Muted areas, chips, placeholders and hover states are the 25 % tint of
   royal blue in light mode, so that they show on paper and on tint cards
-  (at least 1.4:1, which the tests check); in dark mode they are the 75 %
-  tint of royal blue, with muted text in the 25 % tint of teal (4.7:1).
+  (at least 1.4:1, which the tests check). Borders and inputs are the 50 %
+  tint, so that outlined chips and the cookie banner's buttons keep their
+  outline. In dark mode muted areas are the 75 % tint of royal blue, with
+  muted text in the 25 % tint of teal (4.7:1).
 - The terminal on the home page, always royal deep, colours small code
   tokens orange (strings, operators; 5.9:1) and Muted (comments; 5.5:1). The
   kit keeps orange from small text and uses Muted dark (`#9FB6C6`) on dark

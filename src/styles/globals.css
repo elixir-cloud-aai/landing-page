@@ -80,8 +80,8 @@ html #cc-main {
     --destructive: 244 125 32;
     --success: 42 171 191; /* teal */
     --warning: 244 125 32; /* orange */
-    --border: 192 204 212; /* royal blue, 25 % tint */
-    --input: 192 204 212;
+    --border: 129 154 169; /* royal blue, 50 % tint: outlines muted fills */
+    --input: 129 154 169;
     --ring: 2 52 82; /* royal blue: teal is below 3:1 on paper */
     --radius: 0.625rem;
   }

@@ -272,6 +272,22 @@ describe('Brand colours', () => {
     });
   });
 
+  // Muted text on a muted fill has 5.5:1 in light mode; any opacity on the
+  // text takes it below 4.5:1 (at 90 %: 4.49:1)
+  it('keeps muted text on muted fills opaque', () => {
+    const fill = /(?:^|\s)(?:[\w-]+:)*bg-(?:muted|secondary|accent)(?=\s|$)/;
+    const fadedText = /(?:^|\s)(?:[\w-]+:)*text-muted-foreground\/[\d.[\]]+/;
+    sources(src).forEach((file) => {
+      const text = readFileSync(file, 'utf8');
+      [...text.matchAll(/(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)]
+        .map(([, , classes]) => classes)
+        .filter((classes) => fill.test(classes) && fadedText.test(classes))
+        .forEach((classes) =>
+          expect.fail(`${relative(root, file)}: ${classes}`),
+        );
+    });
+  });
+
   it('keeps the bright colours out of gradient text', () => {
     sources(src).forEach((file) =>
       expect(readFileSync(file, 'utf8'), relative(root, file)).not.toMatch(
@@ -429,6 +445,17 @@ describe('Brand contrast', () => {
           ).toBeGreaterThanOrEqual(1.4),
         );
       },
+    );
+  });
+
+  // Outlined muted fills (chips, the cookie banner's secondary buttons and
+  // category blocks) need a border that differs from the fill
+  it('outlines muted fills in light mode', () => {
+    ['muted', 'secondary', 'accent'].forEach((fill) =>
+      expect(
+        contrast(light.border, light[fill]),
+        `border vs ${fill}`,
+      ).toBeGreaterThanOrEqual(1.4),
     );
   });
 

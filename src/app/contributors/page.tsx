@@ -544,7 +544,7 @@ function ContributorCard({
             <div className="flex flex-wrap gap-1.5">
               {roles.map((role) => (
                 <Badge
-                  className="rounded-lg border-border bg-muted px-2.5 py-1 text-xs font-normal text-muted-foreground/90 transition-colors group-hover:border-primary/20"
+                  className="rounded-lg border-border bg-muted px-2.5 py-1 text-xs font-normal text-muted-foreground transition-colors group-hover:border-primary/20"
                   data-testid="role"
                   key={role}
                   variant="outline"
