@@ -5,14 +5,24 @@ import Home from '.';
 
 // The globe needs WebGL, which jsdom lacks
 vi.mock('../ui/globe-lazy', () => ({ default: () => null }));
+// MorphingText shows one of its texts at a time: render them all
+vi.mock('../ui/morphing-text', () => ({
+  MorphingText: ({ texts }: { texts: React.ReactNode[] }) => <>{texts}</>,
+}));
 
 describe('Home page', () => {
   it('shows the FAIR words in royal blue, and bright only in dark mode', () => {
     render(<Home />);
-    const words = ['Findable', 'Accessible', 'Interoperable', 'Reusable']
-      .map((word) => screen.queryAllByText(word))
-      .flat();
-    expect(words.length).toBeGreaterThan(0);
+    const words = [
+      'Findable',
+      'Accessible',
+      'Interoperable',
+      'Reusable',
+    ].flatMap((text) => {
+      const found = screen.queryAllByText(text);
+      expect(found.length, text).toBeGreaterThan(0);
+      return found;
+    });
     words.forEach((word) => {
       expect(word).toHaveClass('text-brand-royal');
       expect(word.className).toMatch(/\bdark:text-(?:brand-\w+|white)\b/);

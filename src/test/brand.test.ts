@@ -449,6 +449,7 @@ describe('Brand font', () => {
     ([, body]) => ({
       weight: /font-weight:\s*(\d+)/.exec(body)![1],
       style: /font-style:\s*(\w+)/.exec(body)![1],
+      range: /unicode-range:\s*([^;]+);/.exec(body)![1].replace(/\s+/g, ''),
       files: [...body.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)].map(
         ([, file]) => file,
       ),
@@ -503,6 +504,21 @@ describe('Brand font', () => {
     ].forEach((face) => expect(loaded).toContain(face));
     // Each weight and style once per subset
     expect(faces).toHaveLength(2 * loaded.size);
+  });
+
+  it('gives each subset its own file and range', () => {
+    // The ranges of Fontsource's Latin and Latin Extended subsets
+    const ranges = {
+      latin: /^U\+0000-00FF,/,
+      'latin-ext': /^U\+0100-02BA,/,
+    };
+    faces.forEach(({ weight, style, range, files }) => {
+      const subset = Object.entries(ranges).find(([, pattern]) =>
+        pattern.test(range),
+      )?.[0];
+      expect(subset, range).toBeDefined();
+      expect(files).toEqual([`./lato-${subset}-${weight}-${style}.woff2`]);
+    });
   });
 
   it('maps every font weight the site uses to a loaded one', () => {
