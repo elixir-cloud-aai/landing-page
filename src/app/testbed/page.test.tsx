@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { ElixirNode } from '@/components/catalog/types';
 import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
+import { flagCode } from '@/lib/nodes';
 import { CONTACT_EMAIL } from '@/lib/site';
 import TestbedPage, { metadata } from './page';
 
@@ -116,7 +117,7 @@ describe('Testbed page', () => {
       ['AAAI providers', '1'],
       ['Nodes', String(nodes.length)],
     ]);
-    expect(nodes).toHaveLength(5);
+    expect(nodes).toHaveLength(6);
   });
 
   it('has the three sections in order', () => {
@@ -209,7 +210,12 @@ describe('Testbed page: Nodes', () => {
     render(<TestbedPage />);
     nodes.forEach((node) => {
       const card = within(cardFor(node));
-      expect(card.getByAltText(`Flag of ${node.country}`)).toBeInTheDocument();
+      expect(card.getByAltText(`Flag of ${node.country}`)).toHaveAttribute(
+        'src',
+        expect.stringContaining(`/flags/${flagCode(node)}.svg`),
+      );
+      // Next to the flag: the location, else the Node's name
+      expect(card.getByText(node.location ?? node.name)).toBeInTheDocument();
       expect(
         card.getByText(node.status === 'live' ? 'Live' : 'Onboarding'),
       ).toBeInTheDocument();
@@ -232,6 +238,42 @@ describe('Testbed page: Nodes', () => {
 
   // /nodes redirects here, and the browser keeps the #fragment: old links
   // such as /nodes#cz still land on their card
+  // Not an ELIXIR Node: no "ELIXIR" on its card
+  it('shows the JAN DIGITRUST Node with its location', () => {
+    render(<TestbedPage />);
+    const article = region('Nodes')
+      .getAllByRole('article')
+      .find((a) => a.id === 'jan-digitrust')!;
+    const card = within(article);
+    expect(card.getByRole('heading', { level: 3 })).toHaveTextContent(
+      'JAN DIGITRUST',
+    );
+    expect(card.getByAltText('JAN DIGITRUST logo')).toHaveAttribute(
+      'src',
+      expect.stringContaining('/nodes/jan-digitrust.svg'),
+    );
+    expect(card.getByAltText('Flag of France')).toHaveAttribute(
+      'src',
+      expect.stringContaining('/flags/fr.svg'),
+    );
+    expect(card.getByText('Nebius eu-west-1')).toBeInTheDocument();
+    expect(card.getByText('Live')).toBeInTheDocument();
+    expect(card.getByText('Node liaison')).toBeInTheDocument();
+    expect(card.getByText('Pavel Nikonorov')).toBeInTheDocument();
+    // The liaison's image is decorative: the name follows
+    expect(
+      article.querySelector('img[src*="pavel_nikonorov.jpg"]'),
+    ).not.toBeNull();
+    expect(
+      card.getByRole('link', { name: 'jandigitrust.org' }),
+    ).toHaveAttribute('href', 'https://www.jandigitrust.org/');
+    expect(card.getByRole('link', { name: 'Contact' })).toHaveAttribute(
+      'href',
+      'mailto:pavel@jandigitrust.org',
+    );
+    expect(article).not.toHaveTextContent(/ELIXIR/i);
+  });
+
   it('keeps the anchors of the old Nodes page', () => {
     const { container } = render(<TestbedPage />);
     nodes.forEach((node) => {

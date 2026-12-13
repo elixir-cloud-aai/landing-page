@@ -12,6 +12,7 @@ import { PROGRAMMES } from '@/lib/funding';
 import funding from './funding.json';
 import nodesData from './nodes.json';
 import productsData from './product.json';
+import { flagCode } from '@/lib/nodes';
 import { hasAffiliation, LEADS, NODE_FLAGS } from '@/lib/contributors';
 import { GA4GH_DRIVER_PROJECT_URL } from '@/lib/site';
 import projects from './project.json';
@@ -97,6 +98,11 @@ describe('services.json', () => {
       }
       service.nodes.forEach((node) => {
         expect(nodeCodes, `unknown Node ${node.code}`).toContain(node.code);
+        // Service cards show the flag of the code
+        expect(
+          publicFile(`flags/${node.code.toLowerCase()}.svg`),
+          node.code,
+        ).toBe(true);
         expect(['live', 'onboarding']).toContain(node.status);
       });
       service.owners.forEach(expectImageExists);
@@ -116,7 +122,7 @@ it.each(REMOVED_PRODUCTS)(
 );
 
 describe('nodes.json', () => {
-  it('has unique country codes', () => {
+  it('has unique codes', () => {
     expect(duplicates(nodes.map((n) => n.code))).toEqual([]);
   });
 
@@ -125,7 +131,7 @@ describe('nodes.json', () => {
     (_, node) => {
       expect(node.name).toBeTruthy();
       expect(['live', 'onboarding']).toContain(node.status);
-      expect(publicFile(`flags/${node.code.toLowerCase()}.svg`)).toBe(true);
+      expect(publicFile(`flags/${flagCode(node)}.svg`)).toBe(true);
       if (node.logo) {
         expect(publicFile(node.logo), node.logo).toBe(true);
       }
@@ -134,6 +140,37 @@ describe('nodes.json', () => {
       expectImageExists(node.liaison);
     },
   );
+
+  // A code that isn't a country code needs the flag's country code
+  it.each(nodes.map((n) => [n.code, n] as const))(
+    '%s has a two-letter flag code',
+    (_, node) => {
+      expect(flagCode(node)).toMatch(/^[a-z]{2}$/);
+    },
+  );
+
+  // Not an ELIXIR Node: its own name, and the location next to the flag
+  it('lists the JAN DIGITRUST Node', () => {
+    const node = nodes.find((n) => n.name === 'JAN DIGITRUST');
+    expect(node).toEqual({
+      code: 'JAN-DIGITRUST',
+      flag: 'FR',
+      name: 'JAN DIGITRUST',
+      location: 'Nebius eu-west-1',
+      country: 'France',
+      status: 'live',
+      institute: null,
+      website: 'https://www.jandigitrust.org/',
+      logo: '/nodes/jan-digitrust.svg',
+      liaison: {
+        name: 'Pavel Nikonorov',
+        email: null,
+        image: '/contributors/pavel_nikonorov.jpg',
+      },
+      contact: { email: 'pavel@jandigitrust.org', url: null },
+    });
+    expect(JSON.stringify(node)).not.toMatch(/ELIXIR/i);
+  });
 });
 
 describe('funding.json', () => {
@@ -211,6 +248,16 @@ describe('contributor.json', () => {
       .filter((c) => !hasAffiliation(c))
       .map((c) => c.name);
     expect(without).toEqual([]);
+  });
+
+  it("shows Pavel Nikonorov's image and JAN DIGITRUST links", () => {
+    const pavel = contributors.find((c) => c.name === 'Pavel Nikonorov')!;
+    expect(pavel.image).toBe('/contributors/pavel_nikonorov.jpg');
+    expect(pavel.email).toBe(
+      '[pavel@jandigitrust.org](mailto:pavel@jandigitrust.org)',
+    );
+    expect(pavel.website).toBe('https://www.jandigitrust.org/');
+    expect(pavel.linkedin).toBe('https://www.linkedin.com/in/pavelnikonorov');
   });
 
   it('lists every lead', () => {

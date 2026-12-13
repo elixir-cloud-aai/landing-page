@@ -74,6 +74,26 @@
         "image": null
       },
       "contact": null
+    },
+    {
+      "code": "JAN-DIGITRUST",
+      "flag": "FR",
+      "name": "JAN DIGITRUST",
+      "location": "Nebius eu-west-1",
+      "country": "France",
+      "status": "live",
+      "institute": null,
+      "website": "https://www.jandigitrust.org/",
+      "logo": "/nodes/jan-digitrust.svg",
+      "liaison": {
+        "name": "Pavel Nikonorov",
+        "email": null,
+        "image": "/contributors/pavel_nikonorov.jpg"
+      },
+      "contact": {
+        "email": "pavel@jandigitrust.org",
+        "url": null
+      }
     }
   ]
 }

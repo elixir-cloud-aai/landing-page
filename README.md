@@ -57,6 +57,12 @@ leads (Lead filter and badge). Node names must match it exactly. All other
 entries, e.g. `GSoC '21 Contributor`, are listed as roles; those with
 `GSoC` set the GSoC filter and badge. Contributors are listed by name.
 
+In `nodes.json`, `code` is the Node's country code (its flag in
+`public/flags/` and its anchor on the Testbed page, e.g. `#cz`). A Node that
+isn't an ELIXIR Node, such as JAN DIGITRUST, has a code of its own and the
+country code of its flag in the optional `flag`; the optional `location`
+(e.g. a cloud region) replaces the name next to the flag.
+
 To change content, edit the relevant file and open a pull request.
 
 In `funding.json`, `category` is the funding programme, `ELIXIR` or
