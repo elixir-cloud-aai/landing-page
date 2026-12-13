@@ -77,9 +77,16 @@ export interface NodeContact {
   url: string | null;
 }
 
+// A Node of the Testbed. Most are ELIXIR Nodes, whose `code` is their
+// country code; others have a code of their own and name the country of their
+// flag in `flag`.
 export interface ElixirNode {
   code: string;
+  // Country code of the flag, where `code` isn't one
+  flag?: string;
   name: string;
+  // Shown next to the flag instead of `name`, e.g. a cloud region
+  location?: string;
   country: string;
   status: NodeStatus;
   institute: string | null;

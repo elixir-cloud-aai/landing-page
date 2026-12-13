@@ -9,6 +9,7 @@ import { SameHeight } from '@/components/catalog/same-height';
 import { ServiceCard } from '@/components/catalog/service-catalog';
 import { OwnerChip } from '@/components/catalog/shared';
 import type { ElixirNode, Service } from '@/components/catalog/types';
+import { flagCode } from '@/lib/nodes';
 import { CONTACT_EMAIL, DOCS_OPERATORS_URL } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
@@ -101,10 +102,10 @@ function NodeCard({
               alt={`Flag of ${node.country}`}
               className="h-4 w-6 shrink-0 rounded-[2px] object-cover ring-1 ring-border"
               height={16}
-              src={`/flags/${node.code.toLowerCase()}.svg`}
+              src={`/flags/${flagCode(node)}.svg`}
               width={24}
             />
-            {node.name}
+            {node.location ?? node.name}
           </p>
           <span
             className={cn(
