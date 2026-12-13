@@ -1,8 +1,11 @@
 /**
  * The colours of the site: the ELIXIR brand colours and the helpers of the
- * ELIXIR On-Cloud brand kit, the single source for `tailwind.config.ts`
- * (classes such as `bg-brand-royal`) and the theme tokens in
- * `src/styles/globals.css`. See "Brand" in the README for their roles.
+ * ELIXIR On-Cloud brand kit. `tailwind.config.ts` takes them from here
+ * (classes such as `bg-brand-royal`); the theme tokens in
+ * `src/styles/globals.css` and a few literals (e.g. three.js colours, the
+ * home page background) repeat their values, which
+ * `src/test/brand.test.ts` checks. See "Brand" in the README for their
+ * roles.
  */
 export const BRAND = {
   /** ELIXIR royal blue: headings, dark areas, primary buttons. */
@@ -11,23 +14,24 @@ export const BRAND = {
   'royal-deep': '#012538',
   /** ELIXIR dark grey: body text. */
   grey: '#4D4848',
-  /** ELIXIR bright orange: highlights and figures, never small text. */
+  /** ELIXIR bright orange: highlights; as text only on dark backgrounds. */
   orange: '#F47D20',
-  /** The teal of the ELIXIR On-Cloud logo: federation, links on dark areas. */
+  /**
+   * The teal of the ELIXIR On-Cloud logo: federation; as text (links) only
+   * on dark backgrounds.
+   */
   teal: '#2AABBF',
-  /** ELIXIR accent, used sparingly. */
+  /** ELIXIR accent, used sparingly; as text only on dark backgrounds. */
   olive: '#BEBF32',
   /** Light content areas (ELIXIR template background). */
   paper: '#FAF9F6',
   /** Cards and hover areas on paper. */
   tint: '#EEF2F4',
-  /** Captions on paper (large text only: too light for small text). */
+  /** Decorative lines and marks; too light for text on paper. */
   muted: '#8A9BA6',
-  /** Captions on royal blue. */
+  /** Secondary text on royal blue and royal deep. */
   'muted-dark': '#9FB6C6',
 } as const;
-
-export type BrandColour = keyof typeof BRAND;
 
 /**
  * The tints that the ELIXIR Brand Guidelines (2025, p. 14) allow besides the

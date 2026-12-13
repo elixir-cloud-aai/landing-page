@@ -97,34 +97,43 @@ apply to ELIXIR Commissioned Services, and the brand kit of the ELIXIR
 On-Cloud promotion materials. `src/test/brand.test.ts` checks the colours,
 the font and the logos.
 
-**Font:** Lato, the ELIXIR font for websites (guidelines pp. 15-17), in
-regular and bold. [`next/font`][next-font] downloads it at build time and
-serves it from the site, so visitors' browsers don't contact Google.
+**Font:** Lato, the ELIXIR font for websites (guidelines pp. 15-17):
+regular and bold, with italics, and black. The font files are in the
+repository ([`src/fonts/lato/`](src/fonts/lato/), from Fontsource, under the
+SIL Open Font License 1.1 in `OFL.txt`), so builds need no network and
+visitors' browsers don't contact Google. Tailwind's in-between weights map to
+the loaded ones: `font-medium` is regular, `font-semibold` bold and
+`font-extrabold` black (`fontWeight` in
+[`tailwind.config.ts`](tailwind.config.ts)).
 
-**Colours:** only the brand colours, defined once in
-[`src/lib/brand.ts`](src/lib/brand.ts). Tailwind's own palette is switched
-off (`theme.colors` in [`tailwind.config.ts`](tailwind.config.ts)): use the
-theme tokens (`bg-primary`, `text-muted-foreground`, ...) or the brand
-colours (`bg-brand-royal`, `text-brand-teal`, ...), with any opacity. The
-tokens in [`src/styles/globals.css`](src/styles/globals.css) are RGB
+**Colours:** only the brand colours, defined in
+[`src/lib/brand.ts`](src/lib/brand.ts) for Tailwind. Tailwind's own palette
+is switched off (`theme.colors` in [`tailwind.config.ts`](tailwind.config.ts)):
+use the theme tokens (`bg-primary`, `text-muted-foreground`, ...) or the
+brand colours (`bg-brand-royal`, `text-brand-teal`, ...), with any opacity.
+The tokens in [`src/styles/globals.css`](src/styles/globals.css) are RGB
 channels of brand colours or of their 75, 50 and 25 % tints (guidelines
-p. 14).
+p. 14). The tests check that no other colour is used and that the token
+pairs used together reach the WCAG contrast for text (4.5:1).
 
-| Colour     | Hex       | Role (light / dark mode)                                       |
-| ---------- | --------- | -------------------------------------------------------------- |
-| Royal blue | `#023452` | headings, text, primary buttons, links / cards, footer, banner |
-| Royal deep | `#012538` | code blocks / page background                                  |
-| Grey       | `#4D4848` | body text (`text-muted-foreground`)                            |
-| Orange     | `#F47D20` | highlighted headline words, warnings; never small text         |
-| Teal       | `#2AABBF` | federation, "live", focus rings / primary buttons, links       |
-| Olive      | `#BEBF32` | sparingly, e.g. one of the FAIR letters                        |
-| Paper      | `#FAF9F6` | page background                                                |
-| Tint       | `#EEF2F4` | muted areas and hover states                                   |
-| Muted      | `#8A9BA6` | decorative lines                                               |
-| Muted dark | `#9FB6C6` | secondary text on royal blue                                   |
+| Colour     | Hex       | Role (light mode / dark mode)                                                 |
+| ---------- | --------- | ----------------------------------------------------------------------------- |
+| Royal blue | `#023452` | headings, text, primary buttons, links, focus ring / cards, muted areas       |
+| Royal deep | `#012538` | code blocks / page background                                                 |
+| Grey       | `#4D4848` | body text (`text-muted-foreground`) / –                                       |
+| Orange     | `#F47D20` | underline of headline highlights, warnings / highlight text, warnings         |
+| Teal       | `#2AABBF` | "live" and success marks / primary buttons, links, focus ring, highlight text |
+| Olive      | `#BEBF32` | sparingly / one of the FAIR words                                             |
+| Paper      | `#FAF9F6` | page background / –                                                           |
+| Tint       | `#EEF2F4` | muted areas and hover states / –                                              |
+| Muted      | `#8A9BA6` | decorative lines and marks; too light for text on paper                       |
+| Muted dark | `#9FB6C6` | secondary text on royal blue and royal deep                                   |
 
-Teal and orange are too light for small text on light backgrounds (contrast
-below 3:1), so links there are royal blue.
+The footer and the top banner are royal blue in both modes. Orange, teal and
+olive have less than 3:1 on light backgrounds, so they are text colours only
+on dark backgrounds: in light mode, links are royal blue, the FAIR words on
+the home page are royal blue, and highlighted headline words
+(`.headline-highlight`) are royal blue with an orange underline.
 
 **Logos:** only the official logo pack in
 [`public/ELIXIR On-Cloud Logo Pack/`](<public/ELIXIR On-Cloud Logo Pack/>):
@@ -357,5 +366,4 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [contributors]: https://elixir-on.cloud/contributors
 [elixir-brand]: https://elixir-europe.org/sites/default/files/documents/elixir-brand-guidelines-2025.pdf
 [ga4gh-driver-projects]: https://www.ga4gh.org/our-community/driver-projects/
-[next-font]: https://nextjs.org/docs/app/getting-started/fonts
 [website]: https://elixir-on.cloud/
