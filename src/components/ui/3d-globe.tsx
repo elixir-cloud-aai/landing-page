@@ -207,7 +207,7 @@ function Marker({
       <mesh position={lineCenter} quaternion={lineQuaternion}>
         <cylinderGeometry args={[0.003, 0.003, lineHeight, 8]} />
         <meshBasicMaterial
-          color={hovered ? '#ffffff' : '#94a3b8'}
+          color={hovered ? '#FFFFFF' : '#8A9BA6'}
           opacity={hovered ? 0.9 : 0.6}
           transparent
         />
@@ -216,7 +216,7 @@ function Marker({
       {/* Pin point at the surface */}
       <mesh position={surfacePosition} quaternion={lineQuaternion}>
         <coneGeometry args={[0.015, 0.04, 8]} />
-        <meshBasicMaterial color={hovered ? '#f97316' : '#ef4444'} />
+        <meshBasicMaterial color={hovered ? '#2AABBF' : '#F47D20'} />
       </mesh>
 
       {/* Circular image at the top */}
@@ -243,7 +243,7 @@ function Marker({
             {/* Profile marker */}
             <div
               className={cn(
-                'overflow-hidden rounded-lg bg-neutral-900 shadow-lg transition-all duration-200',
+                'overflow-hidden rounded-lg bg-brand-royal-deep shadow-lg transition-all duration-200',
                 hovered && 'scale-75 shadow-xl ring-2 ring-white/70',
               )}
               style={{
@@ -275,7 +275,7 @@ function Marker({
                 }}
               >
                 <div
-                  className="rounded-lg border border-white/10 bg-neutral-950/95 px-2 py-1 font-medium text-white shadow-2xl"
+                  className="rounded-lg border border-white/10 bg-brand-royal-deep/95 px-2 py-1 font-medium text-white shadow-2xl"
                   style={{
                     fontSize: '6px',
                     lineHeight: '10px',
@@ -462,12 +462,12 @@ function Scene({ markers, config, onMarkerClick, onMarkerHover }: SceneProps) {
       {/* Lighting */}
       <ambientLight intensity={config.ambientIntensity} />
       <directionalLight
-        color="#ffffff"
+        color="#FFFFFF"
         intensity={config.pointLightIntensity}
         position={[config.radius * 5, config.radius * 2, config.radius * 5]}
       />
       <directionalLight
-        color="#88ccff"
+        color="#9FB6C6"
         intensity={config.pointLightIntensity * 0.3}
         position={[-config.radius * 3, config.radius, -config.radius * 2]}
       />
@@ -515,7 +515,7 @@ function LoadingFallback() {
   return (
     <Html center>
       <div className="flex shrink-0 flex-col items-center gap-3">
-        <span className="inline-block shrink-0 text-sm text-neutral-400">
+        <span className="inline-block shrink-0 text-sm text-brand-muted-dark">
           Loading globe...
         </span>
       </div>
@@ -529,11 +529,11 @@ function LoadingFallback() {
 
 const defaultConfig: Required<Globe3DConfig> = {
   radius: 2,
-  globeColor: '#1a1a2e',
+  globeColor: '#012538',
   textureUrl: DEFAULT_EARTH_TEXTURE,
   bumpMapUrl: DEFAULT_BUMP_TEXTURE,
   showAtmosphere: false,
-  atmosphereColor: '#4da6ff',
+  atmosphereColor: '#2AABBF',
   atmosphereIntensity: 0.5,
   atmosphereBlur: 2,
   bumpScale: 1,
@@ -545,7 +545,7 @@ const defaultConfig: Required<Globe3DConfig> = {
   initialRotation: { x: 0, y: 0 },
   markerSize: 0.06,
   showWireframe: false,
-  wireframeColor: '#4a9eff',
+  wireframeColor: '#2AABBF',
   ambientIntensity: 0.6,
   pointLightIntensity: 1.5,
   backgroundColor: null,
@@ -631,11 +631,11 @@ export function Globe3D({
       {/* Selected Contributor */}
       {/* {selectedMarker?.profile && (
         <div className="mx-auto mt-8 w-full max-w-2xl px-4">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-950/80 p-6 backdrop-blur-xl">
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-brand-royal-deep/80 p-6 backdrop-blur-xl">
             {/* Close *
             <button
               onClick={() => setSelectedMarker(null)}
-              className="absolute right-4 top-4 text-neutral-500 transition-colors hover:text-white"
+              className="absolute right-4 top-4 text-brand-muted transition-colors hover:text-white"
               aria-label="Close profile"
             >
               ×
@@ -667,7 +667,7 @@ export function Globe3D({
                         (role, index) => (
                           <span
                             key={`${role}-${index}`}
-                            className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-neutral-300"
+                            className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-brand-muted-dark"
                           >
                             {role}
                           </span>
@@ -687,7 +687,7 @@ export function Globe3D({
                 {selectedMarker.profile.email && (
                   <a
                     href={`mailto:${selectedMarker.profile.email}`}
-                    className="text-sm text-neutral-400 transition-colors hover:text-white"
+                    className="text-sm text-brand-muted-dark transition-colors hover:text-white"
                   >
                     Email
                   </a>
@@ -698,7 +698,7 @@ export function Globe3D({
                     href={selectedMarker.profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-neutral-400 transition-colors hover:text-white"
+                    className="text-sm text-brand-muted-dark transition-colors hover:text-white"
                   >
                     GitHub ↗
                   </a>
@@ -709,7 +709,7 @@ export function Globe3D({
                     href={selectedMarker.profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-neutral-400 transition-colors hover:text-white"
+                    className="text-sm text-brand-muted-dark transition-colors hover:text-white"
                   >
                     LinkedIn ↗
                   </a>
@@ -720,7 +720,7 @@ export function Globe3D({
                     href={selectedMarker.profile.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-neutral-400 transition-colors hover:text-white"
+                    className="text-sm text-brand-muted-dark transition-colors hover:text-white"
                   >
                     Website ↗
                   </a>

@@ -62,11 +62,49 @@ describe('NavBar', () => {
   });
 });
 
+describe('NavBar logo', () => {
+  it('is the lockup in light mode and the negative logo in dark mode', () => {
+    render(
+      <NavBar
+        mounted
+        setShowBanner={() => {}}
+        showBanner={false}
+        theme="light"
+        toggleDarkMode={() => {}}
+      />,
+    );
+    const sources = screen
+      .getAllByAltText('ELIXIR On-Cloud')
+      .map((logo) => [logo.getAttribute('src'), logo.className]);
+    expect(sources).toEqual(
+      expect.arrayContaining([
+        [
+          expect.stringContaining('On-Cloud_LockUp.png'),
+          expect.stringContaining('dark:hidden'),
+        ],
+        [
+          expect.stringContaining('On-Cloud_MONO.png'),
+          expect.stringContaining('dark:block'),
+        ],
+      ]),
+    );
+  });
+});
+
 describe('Footer', () => {
   const column = (name: string) =>
     within(screen.getByRole('navigation', { name }))
       .getAllByRole('link')
       .map((link) => link.textContent?.trim());
+
+  it('shows the negative logo on its royal blue background', () => {
+    const { container } = render(<Footer />);
+    expect(container.querySelector('footer')).toHaveClass('bg-brand-royal');
+    expect(screen.getByAltText('ELIXIR On-Cloud')).toHaveAttribute(
+      'src',
+      expect.stringContaining('On-Cloud_MONO.png'),
+    );
+  });
 
   it('aligns Explore with the header and leaves out News', () => {
     render(<Footer />);

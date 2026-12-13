@@ -4,10 +4,10 @@ import { cn } from '@/lib/utils';
 import type { Owner } from './types';
 
 const monogramColors = [
-  'bg-elixirblue/15 text-sky-700 dark:text-sky-300',
-  'bg-elixirgreen/15 text-green-700 dark:text-green-300',
-  'bg-elixiryellow/20 text-amber-700 dark:text-amber-300',
-  'bg-elixirred/15 text-red-700 dark:text-red-300',
+  'bg-brand-teal/15 text-foreground',
+  'bg-brand-orange/15 text-foreground',
+  'bg-brand-olive/20 text-foreground',
+  'bg-brand-royal/10 text-foreground dark:bg-white/15',
 ];
 
 function hash(value: string) {

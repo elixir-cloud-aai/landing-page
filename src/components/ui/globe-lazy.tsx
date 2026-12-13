@@ -41,7 +41,7 @@ export default function LazyGlobe3D(props: ComponentProps<typeof Globe3D>) {
   if (!webgl) {
     return (
       <div className="flex h-[500px] w-full items-center justify-center">
-        <div className="h-64 w-64 rounded-full bg-gradient-to-br from-elixirblue/30 via-elixirgreen/20 to-transparent" />
+        <div className="h-64 w-64 rounded-full bg-gradient-to-br from-brand-teal/30 via-brand-orange/20 to-transparent" />
       </div>
     );
   }

@@ -31,7 +31,7 @@ type Square = {
   iteration: number;
 };
 
-const squareColors = ['#facc15', '#22c55e', '#ef4444', '#3b82f6'];
+const squareColors = ['#BEBF32', '#2AABBF', '#F47D20', '#023452'];
 
 interface AnimatedSquareProps {
   square: Square;
@@ -178,7 +178,7 @@ export function AnimatedGridPattern({
     <svg
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute inset-0 h-full w-full stroke-gray-400/35 dark:stroke-white/10',
+        'pointer-events-none absolute inset-0 h-full w-full stroke-brand-muted/35 dark:stroke-white/10',
         className,
       )}
       ref={containerRef}

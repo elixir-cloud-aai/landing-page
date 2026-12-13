@@ -83,7 +83,7 @@ export default function FundingPage() {
 
       {/* Hero Header */}
       <section className="relative border-b">
-        <div className="mx-auto mt-24 max-w-7xl rounded-[16px] border border-border bg-card/85 px-6 pb-14 pt-20 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)] lg:px-8 lg:pb-20">
+        <div className="mx-auto mt-24 max-w-7xl rounded-[16px] border border-border bg-card/85 px-6 pb-14 pt-20 shadow-[0_8px_32px_0_rgba(2,52,82,0.2)] lg:px-8 lg:pb-20">
           <div className="mx-auto max-w-3xl text-center">
             <Badge
               className="mb-5 rounded-full border px-4 py-1.5 text-xs font-medium shadow-sm"
@@ -95,7 +95,7 @@ export default function FundingPage() {
 
             <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-6xl">
               Gratitude to our
-              <span className="ml-2 bg-gradient-to-r from-red-500 via-emerald-500 to-amber-400 bg-clip-text font-extrabold text-transparent">
+              <span className="ml-2 bg-gradient-to-r from-brand-orange to-brand-teal bg-clip-text font-extrabold text-transparent">
                 funders.
               </span>
             </h1>

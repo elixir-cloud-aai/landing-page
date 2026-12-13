@@ -60,7 +60,7 @@ export default function ProjectsPage() {
 
               <h1 className="max-w-2xl text-5xl font-bold tracking-[-0.045em] sm:text-6xl lg:text-7xl">
                 Explore the{' '}
-                <span className="bg-gradient-to-r from-red-500 via-green-500 to-yellow-300 bg-clip-text font-extrabold text-transparent">
+                <span className="bg-gradient-to-r from-brand-orange to-brand-teal bg-clip-text font-extrabold text-transparent">
                   work.
                 </span>
               </h1>
@@ -231,14 +231,14 @@ function FeaturedProject({
             </div>
           )}
 
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-royal-deep/60 via-brand-royal-deep/10 to-transparent" />
 
           <div className="absolute left-5 top-5 flex flex-wrap gap-2">
             <Badge className="rounded-full bg-background/90 text-foreground hover:bg-background">
               {project.category}
             </Badge>
             <Badge
-              className="rounded-full bg-black/50 text-white backdrop-blur"
+              className="rounded-full bg-brand-royal-deep/50 text-white backdrop-blur"
               variant="secondary"
             >
               {project.status}
@@ -424,7 +424,7 @@ function ProjectCard({ project }: { project: any }) {
             src={project.images.thumbnail || project.images.cover}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-royal-deep/50 via-transparent to-transparent" />
         <div className="absolute left-4 top-4">
           <Badge className="rounded-full bg-background/90 text-foreground hover:bg-background">
             {project.category}
@@ -432,7 +432,7 @@ function ProjectCard({ project }: { project: any }) {
         </div>
         <div className="absolute bottom-4 right-4">
           <Badge
-            className="rounded-full bg-black/60 text-white backdrop-blur"
+            className="rounded-full bg-brand-royal-deep/60 text-white backdrop-blur"
             variant="secondary"
           >
             {project.status}

@@ -51,7 +51,7 @@ describe('cache policy in next.config.js', () => {
 
   it.each([
     '/elixir.png',
-    '/favicon.ico',
+    '/flags/eu.svg',
     '/flags/de.svg',
     '/contributors/alex_kanitz.jpg',
     '/ELIXIR%20On-Cloud%20Logo%20Pack/On-Cloud_MONO.svg',

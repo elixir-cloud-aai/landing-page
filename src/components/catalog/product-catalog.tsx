@@ -62,7 +62,7 @@ function ProductCard({ product }: { product: Product }) {
                 {product.name}
               </h3>
               {product.status && (
-                <span className="rounded-full bg-warning/15 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                <span className="rounded-full bg-warning/15 px-2 py-0.5 text-[11px] font-medium text-foreground">
                   {product.status.split(';')[0]}
                 </span>
               )}
@@ -92,12 +92,12 @@ function ProductCard({ product }: { product: Product }) {
 
         <div className="mt-5 flex flex-wrap gap-1.5">
           {product.partner && (
-            <span className="inline-flex items-center rounded-md bg-elixirblue/15 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
+            <span className="inline-flex items-center rounded-md bg-brand-teal/15 px-2 py-0.5 text-[11px] font-semibold text-foreground">
               Partner product
             </span>
           )}
           {product.cloudNative && (
-            <span className="inline-flex items-center rounded-md bg-elixirgreen/15 px-2 py-0.5 text-[11px] font-semibold text-green-700 dark:text-green-300">
+            <span className="inline-flex items-center rounded-md bg-brand-olive/20 px-2 py-0.5 text-[11px] font-semibold text-foreground">
               Cloud native
             </span>
           )}
@@ -134,7 +134,7 @@ function ProductCard({ product }: { product: Product }) {
                   <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Quick start
                   </h4>
-                  <pre className="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs leading-5 text-slate-100">
+                  <pre className="overflow-x-auto rounded-lg bg-brand-royal-deep p-3 text-xs leading-5 text-white">
                     <code>
                       {product.quickStart
                         .map((step) =>

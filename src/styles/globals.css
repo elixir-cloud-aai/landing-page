@@ -25,63 +25,93 @@ ion-icon {
 
 /* Cookie Consent Styles */
 
-:root {
-  --cc-btn-primary-bg: #3da9f6 !important;
+/* The cookie banner in the brand colours and font, light and dark */
+html #cc-main {
+  --cc-font-family: var(--font-lato), Lato, sans-serif;
+  --cc-bg: rgb(var(--card));
+  --cc-primary-color: rgb(var(--foreground));
+  --cc-secondary-color: rgb(var(--muted-foreground));
+  --cc-btn-primary-bg: rgb(var(--primary));
+  --cc-btn-primary-color: rgb(var(--primary-foreground));
+  --cc-btn-primary-hover-bg: rgb(var(--primary) / 0.9);
+  --cc-btn-primary-hover-color: rgb(var(--primary-foreground));
+  --cc-btn-secondary-bg: rgb(var(--muted));
+  --cc-btn-secondary-color: rgb(var(--foreground));
+  --cc-btn-secondary-hover-bg: rgb(var(--border));
+  --cc-btn-secondary-hover-color: rgb(var(--foreground));
+  --cc-btn-secondary-hover-border-color: rgb(var(--border));
+  --cc-separator-border-color: rgb(var(--border));
+  --cc-toggle-off-bg: rgb(var(--muted-foreground));
+  --cc-toggle-readonly-bg: rgb(var(--border));
+  --cc-cookie-category-block-bg: rgb(var(--muted));
+  --cc-cookie-category-block-border: rgb(var(--muted));
+  --cc-cookie-category-block-hover-bg: rgb(var(--accent));
+  --cc-cookie-category-block-hover-border: rgb(var(--accent));
+  --cc-cookie-category-expanded-block-hover-bg: rgb(var(--accent));
+  --cc-footer-border-color: rgb(var(--border));
 }
 
 @layer base {
   /*
-   * Design tokens. Values are bare OKLCH channels ("L C H") so Tailwind's
-   * opacity modifiers work, e.g. `bg-card/70` -> oklch(var(--card) / 0.7).
+   * Design tokens. Values are bare RGB channels ("R G B") so Tailwind's
+   * opacity modifiers work, e.g. `bg-card/70` -> rgb(var(--card) / 0.7).
+   * Every value is a brand colour or one of its tints (src/lib/brand.ts;
+   * roles in "Brand" in the README); src/test/brand.test.ts checks this.
    */
   :root {
-    --background: 0.985 0.003 247;
-    --foreground: 0.21 0.03 265;
-    --card: 1 0 0;
-    --card-foreground: 0.21 0.03 265;
-    --popover: 1 0 0;
-    --popover-foreground: 0.21 0.03 265;
-    --primary: 0.55 0.17 250;
-    --primary-foreground: 0.99 0 0;
-    --secondary: 0.955 0.01 250;
-    --secondary-foreground: 0.27 0.03 260;
-    --muted: 0.955 0.008 250;
-    --muted-foreground: 0.5 0.025 260;
-    --accent: 0.95 0.02 245;
-    --accent-foreground: 0.27 0.03 260;
-    --destructive: 0.577 0.245 27.325;
-    --success: 0.6 0.15 150;
-    --warning: 0.7 0.15 75;
-    --border: 0.9 0.012 250;
-    --input: 0.9 0.012 250;
-    --ring: 0.62 0.15 250;
+    --background: 250 249 246; /* paper */
+    --foreground: 2 52 82; /* royal blue */
+    --heading: 2 52 82; /* royal blue */
+    --card: 255 255 255;
+    --card-foreground: 2 52 82;
+    --popover: 255 255 255;
+    --popover-foreground: 2 52 82;
+    --primary: 2 52 82; /* royal blue */
+    --primary-foreground: 255 255 255;
+    --secondary: 238 242 244; /* tint */
+    --secondary-foreground: 2 52 82;
+    --muted: 238 242 244; /* tint */
+    --muted-foreground: 77 72 72; /* grey: body text */
+    --accent: 238 242 244;
+    --accent-foreground: 2 52 82;
+    --link: 2 52 82; /* teal is too light for text on paper */
+    --highlight: 244 125 32; /* orange */
+    --destructive: 244 125 32;
+    --success: 42 171 191; /* teal */
+    --warning: 244 125 32; /* orange */
+    --border: 192 204 212; /* royal blue, 25 % tint */
+    --input: 192 204 212;
+    --ring: 42 171 191;
     --radius: 0.625rem;
   }
   .dark {
-    --background: 0.17 0.02 262;
-    --foreground: 0.96 0.005 250;
-    --card: 0.215 0.025 262;
-    --card-foreground: 0.96 0.005 250;
-    --popover: 0.215 0.025 262;
-    --popover-foreground: 0.96 0.005 250;
-    --primary: 0.74 0.13 240;
-    --primary-foreground: 0.17 0.02 262;
-    --secondary: 0.28 0.025 262;
-    --secondary-foreground: 0.96 0.005 250;
-    --muted: 0.27 0.025 262;
-    --muted-foreground: 0.72 0.02 255;
-    --accent: 0.29 0.03 255;
-    --accent-foreground: 0.96 0.005 250;
-    --destructive: 0.704 0.191 22.216;
-    --success: 0.74 0.15 150;
-    --warning: 0.8 0.14 80;
-    --border: 0.32 0.025 262;
-    --input: 0.34 0.025 262;
-    --ring: 0.6 0.12 245;
+    --background: 1 37 56; /* royal deep */
+    --foreground: 255 255 255;
+    --heading: 255 255 255;
+    --card: 2 52 82; /* royal blue */
+    --card-foreground: 255 255 255;
+    --popover: 2 52 82;
+    --popover-foreground: 255 255 255;
+    --primary: 42 171 191; /* teal */
+    --primary-foreground: 1 37 56;
+    --secondary: 65 103 125; /* royal blue, 75 % tint */
+    --secondary-foreground: 255 255 255;
+    --muted: 65 103 125;
+    --muted-foreground: 159 182 198; /* muted on dark */
+    --accent: 65 103 125;
+    --accent-foreground: 255 255 255;
+    --link: 42 171 191;
+    --highlight: 244 125 32;
+    --destructive: 244 125 32;
+    --success: 42 171 191;
+    --warning: 244 125 32;
+    --border: 65 103 125;
+    --input: 65 103 125;
+    --ring: 42 171 191;
   }
   * {
-    border-color: oklch(var(--border));
-    outline-color: oklch(var(--ring));
+    border-color: rgb(var(--border));
+    outline-color: rgb(var(--ring));
   }
   html {
     @apply font-sans;
@@ -91,36 +121,39 @@ ion-icon {
     color-scheme: dark;
   }
   body {
-    background-color: oklch(var(--background));
-    color: oklch(var(--foreground));
-    font-feature-settings:
-      'ss01' on,
-      'ss03' on;
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
     text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: rgb(var(--heading));
   }
   @keyframes contributor-highlight {
     0% {
       box-shadow:
-        0 0 0 0 rgba(59, 130, 246, 0),
-        0 0 0 rgba(59, 130, 246, 0);
+        0 0 0 0 rgb(var(--ring) / 0),
+        0 0 0 rgb(var(--ring) / 0);
     }
 
     35% {
       box-shadow:
-        0 0 0 6px rgba(59, 130, 246, 0.18),
-        0 0 35px rgba(59, 130, 246, 0.35);
+        0 0 0 6px rgb(var(--ring) / 0.18),
+        0 0 35px rgb(var(--ring) / 0.35);
     }
 
     70% {
       box-shadow:
-        0 0 0 3px rgba(59, 130, 246, 0.12),
-        0 0 25px rgba(59, 130, 246, 0.25);
+        0 0 0 3px rgb(var(--ring) / 0.12),
+        0 0 25px rgb(var(--ring) / 0.25);
     }
 
     100% {
       box-shadow:
-        0 0 0 0 rgba(59, 130, 246, 0),
-        0 0 0 rgba(59, 130, 246, 0);
+        0 0 0 0 rgb(var(--ring) / 0),
+        0 0 0 rgb(var(--ring) / 0);
     }
   }
 

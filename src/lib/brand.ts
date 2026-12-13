@@ -1,0 +1,57 @@
+/**
+ * The colours of the site: the ELIXIR brand colours and the helpers of the
+ * ELIXIR On-Cloud brand kit, the single source for `tailwind.config.ts`
+ * (classes such as `bg-brand-royal`) and the theme tokens in
+ * `src/styles/globals.css`. See "Brand" in the README for their roles.
+ */
+export const BRAND = {
+  /** ELIXIR royal blue: headings, dark areas, primary buttons. */
+  royal: '#023452',
+  /** Gradient end and page background of dark areas (brand kit). */
+  'royal-deep': '#012538',
+  /** ELIXIR dark grey: body text. */
+  grey: '#4D4848',
+  /** ELIXIR bright orange: highlights and figures, never small text. */
+  orange: '#F47D20',
+  /** The teal of the ELIXIR On-Cloud logo: federation, links on dark areas. */
+  teal: '#2AABBF',
+  /** ELIXIR accent, used sparingly. */
+  olive: '#BEBF32',
+  /** Light content areas (ELIXIR template background). */
+  paper: '#FAF9F6',
+  /** Cards and hover areas on paper. */
+  tint: '#EEF2F4',
+  /** Captions on paper (large text only: too light for small text). */
+  muted: '#8A9BA6',
+  /** Captions on royal blue. */
+  'muted-dark': '#9FB6C6',
+} as const;
+
+export type BrandColour = keyof typeof BRAND;
+
+/**
+ * The tints that the ELIXIR Brand Guidelines (2025, p. 14) allow besides the
+ * full colours: 75, 50 and 25 % of a colour on white.
+ */
+export const TINT_LEVELS = [0.75, 0.5, 0.25] as const;
+
+/**
+ * Mixes a colour with white.
+ *
+ * @param hex - The colour, as `#RRGGBB`.
+ * @param level - The share of the colour, from 0 (white) to 1 (the colour).
+ * @returns The tint, as `#RRGGBB` in upper case.
+ */
+export function tint(hex: string, level: number): string {
+  const channels = [1, 3, 5].map((start) =>
+    parseInt(hex.slice(start, start + 2), 16),
+  );
+  return `#${channels
+    .map((channel) =>
+      Math.round(channel * level + 255 * (1 - level))
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')
+    .toUpperCase()}`;
+}

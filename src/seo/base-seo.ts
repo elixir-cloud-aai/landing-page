@@ -1,5 +1,9 @@
 import { Metadata } from 'next';
 
+// A file of the official logo pack in public/, as a URL path
+export const logo = (file: string) =>
+  encodeURI(`/ELIXIR On-Cloud Logo Pack/${file}`);
+
 const baseSeo: Metadata = {
   metadataBase: new URL('https://elixir-on.cloud'),
   // Pages set their own title, e.g. "Nodes", shown as "Nodes | ELIXIR
@@ -14,11 +18,12 @@ const baseSeo: Metadata = {
   // Graph, and Twitter from it) take each page's title and description
   openGraph: {
     type: 'website',
+    // The ELIXIR | On-Cloud lockup of the official logo pack
     images: [
       {
-        url: 'https://elixir-on.cloud/elixir-cloud-aai.png',
-        width: 800,
-        height: 600,
+        url: logo('On-Cloud_LockUp.png'),
+        width: 4036,
+        height: 1135,
         alt: 'ELIXIR On-Cloud',
       },
     ],
@@ -26,22 +31,19 @@ const baseSeo: Metadata = {
   twitter: {
     siteId: '@ELIXIRcloud_aai',
   },
+  // The logomark of the official logo pack: in colour as the favicon, the
+  // negative (white) version for home screens, which put it on a dark
+  // background. The pack has no square or SVG version of the colour mark,
+  // and the logo files are never converted by hand
   icons: [
-    // The same mark as the Cloud Registry UI (elixir-cloud-aai/cloud-registry-ui,
-    // public/elixir-on-cloud-mark.svg)
     {
       rel: 'icon',
-      url: '/elixir-on-cloud-mark.svg',
-      type: 'image/svg+xml',
+      url: logo('On-Cloud_logomark_FULL COLOUR RGB.png'),
+      type: 'image/png',
     },
     {
       rel: 'apple-touch-icon',
-      url: 'ELIXIR On-Cloud Logo Pack/On-Cloud_logomark_MONO.png',
-      sizes: '76x76',
-    },
-    {
-      rel: 'mask-icon',
-      url: 'ELIXIR On-Cloud Logo Pack/On-Cloud_logomark_MONO.png',
+      url: logo('On-Cloud_logomark_MONO.png'),
     },
   ],
 };

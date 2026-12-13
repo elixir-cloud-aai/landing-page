@@ -94,7 +94,7 @@ const NavBar: FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-50 w-full font-pop">
       {showBanner && (
-        <div className="relative bg-elixirblue px-10 py-2 text-center text-xs text-white md:text-sm">
+        <div className="relative bg-brand-royal px-10 py-2 text-center text-xs text-white md:text-sm">
           This website is currently under construction and may have missing,
           incomplete and/or outdated content.
           <button
@@ -130,7 +130,7 @@ const NavBar: FC<NavbarProps> = ({
                 className={cn(
                   'rounded-full px-4 py-2 text-sm font-medium transition-colors',
                   isActive(link.path)
-                    ? 'bg-muted text-primary'
+                    ? 'bg-muted text-primary dark:bg-white/10'
                     : 'text-muted-foreground hover:text-foreground',
                 )}
                 href={link.path}
