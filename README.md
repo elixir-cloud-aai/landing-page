@@ -134,7 +134,7 @@ token pairs used together reach the WCAG contrast for text (4.5:1).
 | Olive      | `#BEBF32` | sparingly (ELIXIR accent)                      | sparingly / one of the FAIR words                                             |
 | Paper      | `#FAF9F6` | light content areas                            | page background / –                                                           |
 | Tint       | `#EEF2F4` | cards on paper                                 | cards and popovers / –                                                        |
-| Muted      | `#8A9BA6` | captions on paper                              | decorative lines and marks                                                    |
+| Muted      | `#8A9BA6` | captions on paper                              | decorative lines and marks, terminal comments                                 |
 | Muted dark | `#9FB6C6` | captions on royal blue                         | captions in the footer                                                        |
 
 Where the site differs from the kit's roles, contrast on screens is the
@@ -151,9 +151,10 @@ reason:
   royal blue in light mode, so that they show on paper and on tint cards
   (at least 1.4:1, which the tests check); in dark mode they are the 75 %
   tint of royal blue, with muted text in the 25 % tint of teal (4.7:1).
-- The terminal on the home page colours small code tokens orange (strings,
-  operators) and muted (comments). The kit keeps both from small text, but
-  the terminal is always royal deep, where orange has 5.9:1 and muted 5.5:1.
+- The terminal on the home page, always royal deep, colours small code
+  tokens orange (strings, operators; 5.9:1) and Muted (comments; 5.5:1). The
+  kit keeps orange from small text and uses Muted dark (`#9FB6C6`) on dark
+  areas.
 - Dark mode, which the kit doesn't cover, uses royal deep pages with royal
   blue cards ("dark for attention"). The footer and the top banner are royal
   blue in both modes.
@@ -167,7 +168,8 @@ their paths in the ZIP, in [`public/brand/`](public/brand/), with their
 licence (the logos are trademarks of ELIXIR, `LicenseRef-ELIXIR-Trademark.txt`):
 
 - the ELIXIR | On-Cloud lockup, day version on light backgrounds (header, this
-  README) and night version on dark ones (header in dark mode, footer);
+  README, project cover on `/projects`, on paper) and night version on dark
+  ones (header in dark mode, footer);
 - the lockup with its clear space in link previews;
 - the logomark as the favicon (ICO, 16 to 256 px, also served as
   `/favicon.ico`) and, night version, as the home screen icon.
@@ -391,7 +393,10 @@ This repository is licensed under [Apache 2.0](LICENSE), except:
   ([`LicenseRef-ELIXIR-Trademark.txt`](public/brand/LicenseRef-ELIXIR-Trademark.txt));
   they may be used unchanged to refer to ELIXIR On-Cloud;
 - the fonts in [`src/fonts/`](src/fonts/): SIL Open Font License 1.1, with
-  the licence next to each font (`OFL.txt`).
+  the licence next to each font (`OFL.txt`);
+- third-party logos and images in [`public/`](public/) (for example
+  `elixir.png`, `gsoc.svg`, `nodes/`, `aaai/`, `flags/`) and the contributor
+  photos in `public/contributors/`: the rights stay with their owners.
 
 ## Contributing
 
