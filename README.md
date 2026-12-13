@@ -168,6 +168,12 @@ licence (the logos are trademarks of ELIXIR, `LicenseRef-ELIXIR-Trademark.txt`):
 Never recolour, stretch or convert the logo files; take other variants or
 sizes from the release ZIP.
 
+**Web exception, lockup size:** the kit's minimum width for the lockup is
+300 px. The site shows it smaller: about 159 px wide (44 px high) in the
+header on desktop, 130 px on phones and 145 px in the footer (decision of
+13 Dec). A 300 px lockup would need an 83 px high header and wouldn't fit
+next to the menu on phones.
+
 ## Development
 
 With [Node.js](https://nodejs.org/) 22 and npm installed, install the
