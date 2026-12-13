@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { ExternalLink, Mail } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/lib/site';
 import { cn } from '@/lib/utils';
-import { OwnerChip } from './shared';
+import { linkButton, OwnerChip, primaryButton } from './shared';
 import type { ElixirNode } from './types';
 
 // Short link text, e.g. "csc.fi". Falls back to the raw value, so a malformed
@@ -106,7 +106,7 @@ export function NodeCard({
       <div className="flex flex-wrap items-center gap-2 border-t px-6 py-4">
         {node.website && (
           <a
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted"
+            className={linkButton}
             href={node.website}
             rel="noopener noreferrer"
             target="_blank"
@@ -117,7 +117,7 @@ export function NodeCard({
         )}
         {contactUrl && (
           <a
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted"
+            className={linkButton}
             href={contactUrl}
             rel="noopener noreferrer"
             target="_blank"
@@ -128,7 +128,7 @@ export function NodeCard({
         )}
         {/* Until a Node contact is listed, route questions to the central team. */}
         <a
-          className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          className={cn(primaryButton, 'ml-auto')}
           href={`mailto:${contactEmail ?? CONTACT_EMAIL}`}
         >
           <Mail className="h-4 w-4" />

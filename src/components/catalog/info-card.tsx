@@ -1,16 +1,9 @@
 import { ReactNode } from 'react';
 import Image from 'next/image';
-import { BookOpen, Check, ExternalLink, FileText } from 'lucide-react';
+import { BookOpen, Check } from 'lucide-react';
 import { FaGithub, FaGitlab } from 'react-icons/fa6';
 import { cn } from '@/lib/utils';
-import { isGitlabUrl, Monogram } from './shared';
-import type { Standard } from './types';
-
-export const linkButton =
-  'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted';
-
-export const primaryButton =
-  'inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90';
+import { isGitlabUrl, linkButton, Monogram } from './shared';
 
 interface InfoCardProps {
   id: string;
@@ -36,7 +29,8 @@ interface InfoCardProps {
 }
 
 /**
- * The card of the core services (Testbed) and the standards (Trust): name,
+ * The card of the core services (Testbed) and the standards (Trust), with
+ * their own wrappers (ServiceCard, StandardCard): name,
  * logo or initials, tagline, description, points and buttons, with optional
  * parts for what only some cards have.
  */
@@ -149,33 +143,5 @@ export function InfoCard({
         </div>
       </div>
     </article>
-  );
-}
-
-// A standard of the Trust page: no status, owner or software link
-export function StandardCard({ standard }: { standard: Standard }) {
-  return (
-    <InfoCard
-      action={
-        <a
-          className={primaryButton}
-          href={standard.specUrl}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <FileText className="h-4 w-4" />
-          Open standard
-          <ExternalLink className="h-3 w-3 opacity-70" />
-        </a>
-      }
-      blurb={standard.blurb}
-      docsUrl={standard.docsUrl}
-      features={standard.features}
-      id={standard.id}
-      logo={standard.logo}
-      name={standard.name}
-      repoUrl={standard.repoUrl}
-      tagline={standard.tagline}
-    />
   );
 }

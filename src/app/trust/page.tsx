@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowDown, ExternalLink, ShieldCheck } from 'lucide-react';
 import aaaiData from '@/data/aaai.json';
 import standardsData from '@/data/standards.json';
-import { StandardCard } from '@/components/catalog/info-card';
+import { StandardCard } from '@/components/catalog/standard-card';
 import { NODE_CARDS, NodeCard } from '@/components/catalog/node-card';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
 import { SameHeight } from '@/components/catalog/same-height';

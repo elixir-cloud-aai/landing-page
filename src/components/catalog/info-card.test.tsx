@@ -1,77 +1,70 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { StandardCard } from './info-card';
-import type { Standard } from './types';
+import { InfoCard } from './info-card';
 
-const base: Standard = {
+type Props = Parameters<typeof InfoCard>[0];
+
+const base: Props = {
   id: 'example',
-  name: 'Example Standard',
-  tagline: 'One line about it',
-  blurb: 'What it is and how we use it.',
-  features: ['First point', 'Second point'],
-  specUrl: 'https://example.org/spec',
-  repoUrl: null,
+  name: 'Example',
+  tagline: 'A tagline',
+  blurb: 'A description.',
+  features: ['One', 'Two', 'Three', 'Four'],
+  action: <a href="https://example.org/">Main action</a>,
   docsUrl: null,
-  logo: null,
+  repoUrl: null,
 };
 
-const card = () => within(screen.getByRole('article'));
+const card = () => screen.getByRole('article');
 
-describe('StandardCard', () => {
-  it('shows only "Open standard" without code or docs', () => {
-    render(<StandardCard standard={base} />);
-    expect(card().getByRole('heading', { level: 3 })).toHaveTextContent(
-      'Example Standard',
-    );
-    expect(card().getAllByRole('link')).toHaveLength(1);
-    expect(card().getByRole('link', { name: /Open standard/ })).toHaveAttribute(
-      'href',
-      'https://example.org/spec',
-    );
-    expect(screen.getByRole('article')).toHaveAttribute('id', 'example');
+describe('InfoCard', () => {
+  it('shows at most three points', () => {
+    render(<InfoCard {...base} />);
+    expect(within(card()).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(card()).queryByText('Four')).toBeNull();
   });
 
-  it('adds Code and Docs where they exist', () => {
-    render(
-      <StandardCard
-        standard={{
-          ...base,
-          repoUrl: 'https://github.com/example/example',
-          docsUrl: 'https://example.org/docs',
-        }}
+  it('leaves out the optional parts by default', () => {
+    const { container } = render(<InfoCard {...base} />);
+    expect(card()).not.toHaveClass('border-dashed');
+    // No footer: only the bottom bar has a top border
+    expect(container.querySelectorAll('.border-t')).toHaveLength(1);
+    expect(within(card()).getAllByRole('link')).toHaveLength(1);
+    expect(within(card()).getByRole('link')).toHaveTextContent('Main action');
+  });
+
+  it('shows the badge next to the name', () => {
+    render(<InfoCard {...base} badge={<span>Badge</span>} />);
+    const heading = within(card()).getByRole('heading', { level: 3 });
+    expect(heading.parentElement).toHaveTextContent('ExampleBadge');
+  });
+
+  it('draws a dashed border when asked to', () => {
+    render(<InfoCard {...base} dashed />);
+    expect(card()).toHaveClass('border-dashed');
+  });
+
+  it('shows the related part after the points, and the footer below', () => {
+    const { container } = render(
+      <InfoCard
+        {...base}
+        footer={<p>Footer part</p>}
+        related={<a href="/related">Related part</a>}
       />,
     );
+    const related = within(card()).getByRole('link', { name: 'Related part' });
+    const footer = within(card()).getByText('Footer part');
+    const list = within(card()).getByRole('list');
+    // In document order: points, related part, footer
     expect(
-      card().getByRole('link', { name: 'Example Standard source code' }),
-    ).toHaveAttribute('href', 'https://github.com/example/example');
+      list.compareDocumentPosition(related) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(
-      card().getByRole('link', { name: 'Example Standard documentation' }),
-    ).toHaveAttribute('href', 'https://example.org/docs');
-  });
-
-  it('shows the initials without a logo, and the logo with one', () => {
-    const { unmount } = render(<StandardCard standard={base} />);
-    expect(card().queryByRole('img')).toBeNull();
-    expect(card().getByText('ES')).toBeInTheDocument();
-    unmount();
-    render(
-      <StandardCard standard={{ ...base, logo: '/standards/example.svg' }} />,
-    );
-    expect(card().getByAltText('Example Standard logo')).toHaveAttribute(
-      'src',
-      expect.stringContaining('example.svg'),
-    );
-    expect(card().queryByText('ES')).toBeNull();
-  });
-
-  it('has no owner, Node, status or software parts', () => {
-    render(<StandardCard standard={base} />);
-    expect(card().queryByText('Service owner')).toBeNull();
-    expect(card().queryByText('About the software')).toBeNull();
-    expect(card().queryByText('Live')).toBeNull();
-    expect(card().queryByText(/coming soon/)).toBeNull();
-    base.features.forEach((feature) =>
-      expect(card().getByText(feature)).toBeInTheDocument(),
-    );
+      related.compareDocumentPosition(footer) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    // The footer sits in its own bordered part
+    expect(footer.parentElement).toHaveClass('border-t');
+    expect(container.querySelectorAll('.border-t')).toHaveLength(2);
   });
 });

@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Clock, ExternalLink, Globe, Package } from 'lucide-react';
-import { InfoCard, linkButton, primaryButton } from './info-card';
-import { OwnerChip } from './shared';
+import { InfoCard } from './info-card';
+import { linkButton, OwnerChip, primaryButton } from './shared';
 import type { Service } from './types';
 
 export function StatusBadge({ status }: { status: Service['status'] }) {
