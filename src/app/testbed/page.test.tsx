@@ -4,7 +4,7 @@ import type { ElixirNode } from '@/components/catalog/types';
 import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
 import { CONTACT_EMAIL } from '@/lib/site';
-import DemoPage from './page';
+import TestbedPage, { metadata } from './page';
 
 const nodes = nodesData.nodes as ElixirNode[];
 
@@ -19,9 +19,9 @@ const service = (id: string) => servicesData.services.find((s) => s.id === id)!;
 
 const coreCards = () => region('Core services').getAllByRole('article');
 
-describe('Demo page: core services', () => {
+describe('Testbed page: core services', () => {
   it('shows the portal on the left and the registry on the right', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     expect(
       coreCards().map(
         (card) => within(card).getByRole('heading', { level: 3 }).textContent,
@@ -42,7 +42,7 @@ describe('Demo page: core services', () => {
   });
 
   it('shows no filters, search, Node coverage or standard badges', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     expect(screen.queryByRole('searchbox')).toBeNull();
     expect(screen.queryByRole('textbox')).toBeNull();
     coreCards().forEach((card, index) => {
@@ -60,7 +60,7 @@ describe('Demo page: core services', () => {
   });
 
   it('names the service owner and the Node that runs each service', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     coreCards().forEach((card) => {
       const tile = within(card);
       expect(tile.getByText('Service owner')).toBeInTheDocument();
@@ -75,7 +75,7 @@ describe('Demo page: core services', () => {
   });
 
   it('links the docs of the deployment, not of the product', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     const [portal, registry] = coreCards();
     // No deployment docs for Krini yet
     expect(
@@ -90,12 +90,15 @@ describe('Demo page: core services', () => {
   });
 });
 
-describe('Demo page', () => {
-  it('shows the title, description and stats of the sandbox', () => {
-    const { container } = render(<DemoPage />);
+describe('Testbed page', () => {
+  it('shows the title, description and stats of the Testbed', () => {
+    const { container } = render(<TestbedPage />);
+    expect(metadata.title).toBe('Testbed');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      "ELIXIR On-Cloud's Federation Sandbox",
+      "ELIXIR On-Cloud's Testbed",
     );
+    // The offer has one name: no "Demo" or "Sandbox" left on the page
+    expect(container).not.toHaveTextContent(/\bdemo\b|sandbox/i);
     expect(
       screen.getByText(
         'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes.',
@@ -117,7 +120,7 @@ describe('Demo page', () => {
   });
 
   it('has the three sections in order', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     // The labelled sections, i.e. without the feedback note at the end
     expect(
       screen
@@ -128,14 +131,14 @@ describe('Demo page', () => {
   });
 
   it('no longer links Node services to the removed Services page', () => {
-    const { container } = render(<DemoPage />);
+    const { container } = render(<TestbedPage />);
     expect(container.querySelector('a[href^="/services"]')).toBeNull();
   });
 });
 
-describe('Demo page: AAAI providers', () => {
+describe('Testbed page: AAAI providers', () => {
   it('shows Life Science Login like a Node, with its liaison', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     const cards = region('AAAI providers').getAllByRole('article');
     expect(cards).toHaveLength(1);
     const card = within(cards[0]);
@@ -166,7 +169,7 @@ describe('Demo page: AAAI providers', () => {
   // One height for all cards of the Node type, in both sections; the core
   // service cards are another type
   it('gives the provider and Node cards one height', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     const marked = [
       ...region('AAAI providers').getAllByRole('article'),
       ...nodeCards(),
@@ -180,7 +183,7 @@ describe('Demo page: AAAI providers', () => {
   });
 
   it('keeps "Node liaison" on the Node cards', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     nodes.forEach((node) => {
       const card = within(cardFor(node));
       expect(card.queryByText('Provider liaison')).toBeNull();
@@ -191,9 +194,9 @@ describe('Demo page: AAAI providers', () => {
   });
 });
 
-describe('Demo page: Nodes', () => {
+describe('Testbed page: Nodes', () => {
   it('shows one card per Node, titled with its institute', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     expect(nodeCards()).toHaveLength(nodes.length);
     nodes.forEach((node) => {
       expect(
@@ -203,7 +206,7 @@ describe('Demo page: Nodes', () => {
   });
 
   it('shows flag, status, liaison and links on every card', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     nodes.forEach((node) => {
       const card = within(cardFor(node));
       expect(card.getByAltText(`Flag of ${node.country}`)).toBeInTheDocument();
@@ -230,7 +233,7 @@ describe('Demo page: Nodes', () => {
   // /nodes redirects here, and the browser keeps the #fragment: old links
   // such as /nodes#cz still land on their card
   it('keeps the anchors of the old Nodes page', () => {
-    const { container } = render(<DemoPage />);
+    const { container } = render(<TestbedPage />);
     nodes.forEach((node) => {
       const card = container.querySelector(`#${node.code.toLowerCase()}`);
       expect(card, node.code).not.toBeNull();
@@ -239,7 +242,7 @@ describe('Demo page: Nodes', () => {
   });
 
   it('sorts the Nodes by name', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     const names = nodeCards().map(
       (card) => nodes.find((node) => card.id === node.code.toLowerCase())!.name,
     );
@@ -254,7 +257,7 @@ describe('Demo page: Nodes', () => {
 
   // The registry lists the services of each Node
   it('lists no services on the Node cards', () => {
-    render(<DemoPage />);
+    render(<TestbedPage />);
     nodeCards().forEach((card) => {
       expect(card).not.toHaveTextContent(/ELIXIR On-Cloud services/i);
       expect(card).not.toHaveTextContent(/None yet/);
@@ -265,7 +268,7 @@ describe('Demo page: Nodes', () => {
   });
 
   it('never says "Planned"', () => {
-    const { container } = render(<DemoPage />);
+    const { container } = render(<TestbedPage />);
     expect(container).not.toHaveTextContent(/planned/i);
   });
 });

@@ -92,15 +92,15 @@ const Home: FC = () => {
                 <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                   <Link
                     className="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
-                    href="/demo"
+                    href="/testbed"
                   >
-                    Try it out
+                    Try the Testbed
                   </Link>
                   <Link
                     className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
-                    href="/products"
+                    href="/toolkit"
                   >
-                    Browse products
+                    Browse the Toolkit
                   </Link>
                 </div>
               </div>

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { ElixirNode } from '@/components/catalog/types';
 import aaaiData from './aaai.json';
 
-// The AAAI providers of the Demo page, shown in the design of the Node cards
+// The AAAI providers of the Testbed page, shown in the design of the Node cards
 const providers = aaaiData.providers as ElixirNode[];
 
 const publicFile = (path: string) =>
