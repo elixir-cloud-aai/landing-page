@@ -43,8 +43,10 @@ export interface Product {
 
 export type NodeStatus = 'live' | 'onboarding';
 
+// A Node that runs a service: `code`, `flag` and `name` as in nodes.json
 export interface ServiceNode {
   code: string;
+  flag?: string;
   name: string;
   status: NodeStatus;
 }

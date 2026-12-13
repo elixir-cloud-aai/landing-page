@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import productsData from '@/data/product.json';
 import servicesData from '@/data/services.json';
 import { filterId } from '@/lib/filters';
+import { flagCode } from '@/lib/nodes';
 import { sortProducts } from '@/lib/products';
 import { ProductCatalog } from './product-catalog';
 import { ServiceCard } from './service-catalog';
@@ -324,13 +325,27 @@ describe('ServiceCard', () => {
     render(<ServiceCard service={service} />);
     const card = within(screen.getByRole('article'));
     service.nodes.forEach((node) => {
-      expect(card.getByRole('link', { name: node.name })).toHaveAttribute(
-        'href',
-        `#${node.code.toLowerCase()}`,
+      const link = card.getByRole('link', { name: node.name });
+      expect(link).toHaveAttribute('href', `#${node.code.toLowerCase()}`);
+      expect(link.querySelector('img')).toHaveAttribute(
+        'src',
+        expect.stringContaining(`${flagCode(node)}.svg`),
       );
     });
     expect(!!card.queryByText('Service owner')).toBe(service.owners.length > 0);
   });
+});
+
+// A Node whose code is no country code shows the flag it names
+it('shows the flag of a Node by its flag code', () => {
+  const service = services.find((s) => s.id === 'tes-network')!;
+  render(<ServiceCard service={service} />);
+  const link = screen.getByRole('link', { name: 'JAN DIGITRUST' });
+  expect(link).toHaveAttribute('href', '#jan-digitrust');
+  expect(link.querySelector('img')).toHaveAttribute(
+    'src',
+    expect.stringContaining('fr.svg'),
+  );
 });
 
 describe('isGitlabUrl', () => {

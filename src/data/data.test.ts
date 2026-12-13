@@ -98,11 +98,10 @@ describe('services.json', () => {
       }
       service.nodes.forEach((node) => {
         expect(nodeCodes, `unknown Node ${node.code}`).toContain(node.code);
-        // Service cards show the flag of the code
-        expect(
-          publicFile(`flags/${node.code.toLowerCase()}.svg`),
-          node.code,
-        ).toBe(true);
+        // Service cards show the Node's name and flag
+        const listed = nodes.find((n) => n.code === node.code)!;
+        expect(node.name).toBe(listed.name);
+        expect(flagCode(node), node.code).toBe(flagCode(listed));
         expect(['live', 'onboarding']).toContain(node.status);
       });
       service.owners.forEach(expectImageExists);

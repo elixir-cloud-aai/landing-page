@@ -115,7 +115,13 @@
         { "code": "DE", "name": "ELIXIR Germany", "status": "live" },
         { "code": "FI", "name": "ELIXIR Finland", "status": "live" },
         { "code": "GR", "name": "ELIXIR Greece", "status": "live" },
-        { "code": "NL", "name": "ELIXIR Netherlands", "status": "onboarding" }
+        { "code": "NL", "name": "ELIXIR Netherlands", "status": "onboarding" },
+        {
+          "code": "JAN-DIGITRUST",
+          "flag": "FR",
+          "name": "JAN DIGITRUST",
+          "status": "live"
+        }
       ],
       "status": "Live",
       "tags": ["GA4GH", "TES", "Federation", "Compute"],
