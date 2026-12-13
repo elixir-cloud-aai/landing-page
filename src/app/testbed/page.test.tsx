@@ -236,8 +236,6 @@ describe('Testbed page: Nodes', () => {
     });
   });
 
-  // /nodes redirects here, and the browser keeps the #fragment: old links
-  // such as /nodes#cz still land on their card
   // Not an ELIXIR Node: no "ELIXIR" on its card
   it('shows the JAN DIGITRUST Node with its location', () => {
     render(<TestbedPage />);
@@ -274,6 +272,8 @@ describe('Testbed page: Nodes', () => {
     expect(article).not.toHaveTextContent(/ELIXIR/i);
   });
 
+  // /nodes redirects here, and the browser keeps the #fragment: old links
+  // such as /nodes#cz still land on their card
   it('keeps the anchors of the old Nodes page', () => {
     const { container } = render(<TestbedPage />);
     nodes.forEach((node) => {
