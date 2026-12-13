@@ -56,9 +56,9 @@ export default function TrustPage() {
         title={
           <>
             ELIXIR On-Cloud&apos;s{' '}
-            <span className="bg-gradient-to-r from-elixirblue via-teal-500 to-elixirgreen bg-clip-text text-transparent">
-              Trust
-            </span>
+            {/* Theme token only: the brand work (#246) replaces the palette
+                that the gradients of the other pages use */}
+            <span className="text-primary">Trust</span>
           </>
         }
       />
