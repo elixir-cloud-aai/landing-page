@@ -158,6 +158,9 @@ reason:
   blue cards ("dark for attention"). The footer and the top banner are royal
   blue in both modes.
 
+The theme token `muted` (`bg-muted`, `text-muted-foreground`) is a role of
+the site, not the brand colour Muted (`brand-muted`, `#8A9BA6`).
+
 **Logos:** only files of the brand kit's release ZIP
 (`elixir-on-cloud-brand-kit.zip` of [v1.0.0][brand-kit]), unchanged and at
 their paths in the ZIP, in [`public/brand/`](public/brand/), with their
@@ -378,6 +381,17 @@ headers on and needs no cache rules of its own.
 [`src/test/cache-policy.test.ts`](src/test/cache-policy.test.ts) checks
 which rule applies to which path, and that every file in `public/` gets the
 policy meant for it.
+
+## Licence
+
+This repository is licensed under [Apache 2.0](LICENSE), except:
+
+- the ELIXIR On-Cloud logos in [`public/brand/`](public/brand/): trademarks
+  of ELIXIR, from the brand kit, not under Apache 2.0
+  ([`LicenseRef-ELIXIR-Trademark.txt`](public/brand/LicenseRef-ELIXIR-Trademark.txt));
+  they may be used unchanged to refer to ELIXIR On-Cloud;
+- the fonts in [`src/fonts/`](src/fonts/): SIL Open Font License 1.1, with
+  the licence next to each font (`OFL.txt`).
 
 ## Contributing
 
