@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
-// A file of the official logo pack in public/, as a URL path
-export const logo = (file: string) =>
-  encodeURI(`/ELIXIR On-Cloud Logo Pack/${file}`);
+// A file of the ELIXIR On-Cloud brand kit (release v1.0.0) in public/brand/,
+// at its path in the release ZIP, as a URL path
+export const brandFile = (file: string) => encodeURI(`/brand/${file}`);
 
 const baseSeo: Metadata = {
   metadataBase: new URL('https://elixir-on.cloud'),
@@ -18,12 +18,12 @@ const baseSeo: Metadata = {
   // Graph, and Twitter from it) take each page's title and description
   openGraph: {
     type: 'website',
-    // The ELIXIR | On-Cloud lockup of the official logo pack
+    // The ELIXIR | On-Cloud lockup of the brand kit, with its clear space
     images: [
       {
-        url: logo('On-Cloud_LockUp.png'),
-        width: 4036,
-        height: 1135,
+        url: brandFile('logos/png/1024/lockup-day-clearspace.png'),
+        width: 2615,
+        height: 1024,
         alt: 'ELIXIR On-Cloud',
       },
     ],
@@ -31,19 +31,19 @@ const baseSeo: Metadata = {
   twitter: {
     siteId: '@ELIXIRcloud_aai',
   },
-  // The logomark of the official logo pack: in colour as the favicon, the
-  // negative (white) version for home screens, which put it on a dark
-  // background. The pack has no square or SVG version of the colour mark,
-  // and the logo files are never converted by hand
+  // The logomark of the brand kit, which the kit names for favicons: its ICO
+  // (16 to 256 px, also served as /favicon.ico, see next.config.js) and the
+  // night version for home screens, which put it on a dark background. The
+  // logo files are never converted by hand
   icons: [
     {
       rel: 'icon',
-      url: logo('On-Cloud_logomark_FULL COLOUR RGB.png'),
-      type: 'image/png',
+      url: brandFile('logos/ico/logomark-day-clearspace.ico'),
+      sizes: '16x16 32x32 48x48 64x64 128x128 256x256',
     },
     {
       rel: 'apple-touch-icon',
-      url: logo('On-Cloud_logomark_MONO.png'),
+      url: brandFile('logos/png/256/logomark-night-clearspace.png'),
     },
   ],
 };

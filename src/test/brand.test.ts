@@ -14,7 +14,8 @@ const root = resolve(__dirname, '../..');
 const src = join(root, 'src');
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
 
-const LOGO_PACK = '/ELIXIR On-Cloud Logo Pack/';
+// The ELIXIR On-Cloud brand kit (v1.0.0) files the site serves
+const BRAND_KIT = '/brand/';
 
 // The brand colours, their allowed tints (guidelines p. 14), white and black
 // (black only for shadows, which carry an opacity)
@@ -550,7 +551,7 @@ describe('Brand logos', () => {
   it('uses the logo pack for link previews and icons', () => {
     [...images, ...icons].forEach(({ url }) => {
       const path = decodeURI(new URL(url, 'https://elixir-on.cloud').pathname);
-      expect(path.startsWith(LOGO_PACK), url).toBe(true);
+      expect(path.startsWith(BRAND_KIT), url).toBe(true);
       expect(existsSync(join(root, 'public', path)), url).toBe(true);
     });
   });
@@ -563,7 +564,7 @@ describe('Brand logos', () => {
       });
     const outside = files(join(root, 'public'))
       .map((file) => '/' + relative(join(root, 'public'), file))
-      .filter((path) => !path.startsWith(LOGO_PACK));
+      .filter((path) => !path.startsWith(BRAND_KIT));
     expect(
       outside.filter((path) =>
         /logo|elixir-cloud|on-cloud|favicon/i.test(path),
@@ -571,16 +572,64 @@ describe('Brand logos', () => {
     ).toEqual([]);
   });
 
-  it('shows only logo pack files in the components', () => {
-    sources(src).forEach((file) => {
-      const text = readFileSync(file, 'utf8');
+  it('shows only brand kit logos in the components', () => {
+    const paths = sources(src).flatMap((file) =>
       // Paths of image files that name the logo
       (
-        text.match(/["'`]\/[^"'`]*On-Cloud[^"'`]*\.(?:png|svg|webp)["'`]/g) ??
-        []
-      )
-        .map((match) => match.slice(1, -1))
-        .forEach((path) => expect(path.startsWith(LOGO_PACK), path).toBe(true));
+        readFileSync(file, 'utf8').match(
+          /["'`]\/[^"'`]*(?:On-Cloud|lockup|logomark|wordmark)[^"'`]*\.(?:png|svg|webp|ico)["'`]/gi,
+        ) ?? []
+      ).map((match) => match.slice(1, -1)),
+    );
+    expect(paths.length).toBeGreaterThan(0);
+    paths.forEach((path) => {
+      expect(path.startsWith(BRAND_KIT), path).toBe(true);
+      expect(existsSync(join(root, 'public', path)), path).toBe(true);
     });
   });
 });
+
+  // Files as the release ZIP has them (logos/<format>/...), unchanged
+  it('keeps the brand kit files with their licence', () => {
+    const kit = join(root, 'public', BRAND_KIT);
+    const files = (dir: string): string[] =>
+      readdirSync(dir).flatMap((name) => {
+        const path = join(dir, name);
+        return statSync(path).isDirectory() ? files(path) : [path];
+      });
+    const logos = files(join(kit, 'logos')).map((file) => relative(kit, file));
+    expect(logos.length).toBeGreaterThan(0);
+    logos.forEach((file) =>
+      expect(file).toMatch(
+        /^logos\/(?:png\/\d+\/[a-z-]+\.png|ico\/[a-z-]+\.ico|svg\/[a-z-]+\.svg)$/,
+      ),
+    );
+    expect(read(`public${BRAND_KIT}LicenseRef-ELIXIR-Trademark.txt`)).toMatch(
+      /trademark/i,
+    );
+  });
+
+  it('shows the day and night lockups of the brand kit in the README', () => {
+    const sources = [
+      ...read('README.md')
+        .split('\n## ')[0]
+        .matchAll(/(?:src|srcset)="([^"]+)"/g),
+    ].map(([, path]) => path);
+    expect(sources).toEqual([
+      `public${BRAND_KIT}logos/png/256/lockup-night-trimmed.png`,
+      `public${BRAND_KIT}logos/png/256/lockup-day-trimmed.png`,
+    ]);
+  });
+
+  it('serves the logomark as /favicon.ico', async () => {
+    const { default: nextConfig } = await import('../../next.config.js');
+    const rewrites = (await nextConfig.rewrites?.()) as {
+      source: string;
+      destination: string;
+    }[];
+    const favicon = rewrites.find(({ source }) => source === '/favicon.ico');
+    expect(favicon?.destination).toBe(
+      `${BRAND_KIT}logos/ico/logomark-day-clearspace.ico`,
+    );
+    expect(existsSync(join(root, 'public', favicon!.destination))).toBe(true);
+  });

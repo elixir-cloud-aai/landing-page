@@ -1,8 +1,8 @@
 <!-- markdownlint-disable MD033 MD041 -- logo first; <picture> for dark mode -->
 <a href="https://elixir-on.cloud/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo_elixir_on_cloud_night.png">
-    <img src="docs/images/logo_elixir_on_cloud.png" alt="ELIXIR On-Cloud">
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/logos/png/256/lockup-night-trimmed.png">
+    <img src="public/brand/logos/png/256/lockup-day-trimmed.png" alt="ELIXIR On-Cloud" width="360">
   </picture>
 </a>
 <!-- markdownlint-enable MD033 MD041 -->

@@ -66,7 +66,7 @@ describe('NavBar', () => {
 });
 
 describe('NavBar logo', () => {
-  it('is the lockup in light mode and the negative logo in dark mode', () => {
+  it('is the lockup, day in light mode and night in dark mode', () => {
     render(
       <NavBar
         mounted
@@ -82,11 +82,11 @@ describe('NavBar logo', () => {
     expect(sources).toEqual(
       expect.arrayContaining([
         [
-          expect.stringContaining('On-Cloud_LockUp.png'),
+          expect.stringContaining('lockup-day-trimmed.png'),
           expect.stringContaining('dark:hidden'),
         ],
         [
-          expect.stringContaining('On-Cloud_MONO.png'),
+          expect.stringContaining('lockup-night-trimmed.png'),
           expect.stringContaining('dark:block'),
         ],
       ]),
@@ -100,12 +100,12 @@ describe('Footer', () => {
       .getAllByRole('link')
       .map((link) => link.textContent?.trim());
 
-  it('shows the negative logo on its royal blue background', () => {
+  it('shows the night lockup on its royal blue background', () => {
     const { container } = render(<Footer />);
     expect(container.querySelector('footer')).toHaveClass('bg-brand-royal');
     expect(screen.getByAltText('ELIXIR On-Cloud')).toHaveAttribute(
       'src',
-      expect.stringContaining('On-Cloud_MONO.png'),
+      expect.stringContaining('lockup-night-trimmed.png'),
     );
   });
 

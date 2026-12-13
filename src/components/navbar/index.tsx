@@ -34,26 +34,24 @@ const links = [
 // The two files have different padding, hence separate sizes. The width and
 // height props give each file's aspect ratio at its largest size; the classes
 // set the shown height.
-const Logo: FC<{ lightClassName: string; darkClassName: string }> = ({
-  lightClassName,
-  darkClassName,
-}) => (
+// The ELIXIR | On-Cloud lockup of the brand kit: day on light, night on dark
+const Logo: FC<{ className: string }> = ({ className }) => (
   <>
     <Image
       alt="ELIXIR On-Cloud"
-      className={cn('block w-auto dark:hidden', lightClassName)}
+      className={cn('block w-auto dark:hidden', className)}
       height={44}
       // At the top of every page, so not lazy like the other images
       loading="eager"
-      src="/ELIXIR On-Cloud Logo Pack/On-Cloud_LockUp.png"
-      width={156}
+      src="/brand/logos/png/256/lockup-day-trimmed.png"
+      width={159}
     />
     <Image
       alt="ELIXIR On-Cloud"
-      className={cn('hidden w-auto dark:block', darkClassName)}
-      height={32}
-      src="/ELIXIR On-Cloud Logo Pack/On-Cloud_MONO.png"
-      width={188}
+      className={cn('hidden w-auto dark:block', className)}
+      height={44}
+      src="/brand/logos/png/256/lockup-night-trimmed.png"
+      width={159}
     />
   </>
 );
@@ -118,7 +116,7 @@ const NavBar: FC<NavbarProps> = ({
       <Navbar>
         <NavBody>
           <Link className="z-20 flex items-center" href="/">
-            <Logo darkClassName="mx-2 h-8" lightClassName="h-11" />
+            <Logo className="h-11" />
           </Link>
 
           <nav
@@ -156,7 +154,7 @@ const NavBar: FC<NavbarProps> = ({
         <MobileNav>
           <MobileNavHeader>
             <Link className="flex items-center" href="/">
-              <Logo darkClassName="mx-1 h-6" lightClassName="h-9" />
+              <Logo className="h-9" />
             </Link>
             <div className="flex items-center gap-1">
               {themeToggle}

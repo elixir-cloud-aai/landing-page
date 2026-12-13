@@ -43,8 +43,8 @@ const Footer: FC = () => {
               alt="ELIXIR On-Cloud"
               className="h-10 w-auto"
               height={40}
-              src="/ELIXIR On-Cloud Logo Pack/On-Cloud_MONO.png"
-              width={235}
+              src="/brand/logos/png/256/lockup-night-trimmed.png"
+              width={145}
             />
           </Link>
           <p className="max-w-xs text-xs leading-5">
