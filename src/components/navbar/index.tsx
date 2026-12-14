@@ -26,8 +26,9 @@ interface NavbarProps {
 // Followed by "Docs" (external). The Projects page is parked: it stays
 // online but out of the navigation until there is more to show.
 const links = [
-  { name: 'Demo', path: '/demo' },
-  { name: 'Products', path: '/products' },
+  { name: 'Toolkit', path: '/toolkit' },
+  { name: 'Trust', path: '/trust' },
+  { name: 'Testbed', path: '/testbed' },
 ];
 
 // The ELIXIR | On-Cloud lockup of the brand kit: day on light, night on dark.

@@ -15,12 +15,24 @@
 [![Build_status][badge-build-status]][badge-url-build-status]
 [![Deploy][badge-deploy]][badge-url-deploy]
 
-The source of the website of [ELIXIR On-Cloud][website]: standards-based
-products and architecture patterns for federated analytics in biomedical
-research, healthcare and beyond. ELIXIR On-Cloud is a [Driver
-Project][ga4gh-driver-projects] of the Global Alliance for Genomics and Health
-(GA4GH), governed by the ELIXIR Compute Platform; the website presents its
-products, services, nodes, projects, contributors and funders.
+The source of the website of [ELIXIR On-Cloud][website]: a Toolkit of
+standards-based products and architecture patterns for federated analytics in
+biomedical research, healthcare and beyond, the Trust they build on (open
+standards for authentication and authorisation, and the identity providers),
+and a Testbed, a live federation across ELIXIR Nodes to try them on. ELIXIR
+On-Cloud is a [Driver Project][ga4gh-driver-projects] of the Global Alliance
+for Genomics and Health (GA4GH), governed by the ELIXIR Compute Platform; the
+website presents its Toolkit, Trust and Testbed, projects, contributors and
+funders.
+
+The three pillars have one name each: **Toolkit** (the products, i.e.
+services, clients and tools, page `/toolkit`), **Trust** (the AAAI standards
+and providers, page `/trust`) and **Testbed** (the live federation, page
+`/testbed`); single items of the Toolkit are still "products". The old pages
+`/products`, `/demo`, `/services` and `/nodes` redirect to them. The old
+anchor `/testbed#aaai` goes to `/trust#aaai`; browsers don't send the hash
+to the server, so the Testbed page redirects in the browser
+(`HashRedirect` in `src/components/catalog/hash-redirect.tsx`).
 
 The website is built with [Next.js](https://nextjs.org/) and
 [React](https://react.dev/). Every page is rendered statically at build time;
@@ -30,15 +42,16 @@ there is no backend and no build-time secret.
 
 Content lives in JSON files under [`src/data/`](src/data/):
 
-| File               | Page                                                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `product.json`     | [Products](https://elixir-on.cloud/products)                                                                 |
-| `services.json`    | [Demo](https://elixir-on.cloud/demo): core services (those in `CORE_SERVICE_IDS` of `src/app/demo/page.tsx`) |
-| `aaai.json`        | [Demo](https://elixir-on.cloud/demo): AAAI providers, in the fields of a Node (logos in `public/aaai/`)      |
-| `nodes.json`       | [Demo](https://elixir-on.cloud/demo): Nodes (flags in `public/flags/`, logos in `public/nodes/`)             |
-| `project.json`     | [Projects](https://elixir-on.cloud/projects) (parked: online, not in the menu or the sitemap)                |
-| `contributor.json` | [Contributors][contributors]                                                                                 |
-| `funding.json`     | [Funding](https://elixir-on.cloud/funding)                                                                   |
+| File               | Page                                                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `product.json`     | [Toolkit](https://elixir-on.cloud/toolkit)                                                                            |
+| `services.json`    | [Testbed](https://elixir-on.cloud/testbed): core services (those in `CORE_SERVICE_IDS` of `src/app/testbed/page.tsx`) |
+| `standards.json`   | [Trust](https://elixir-on.cloud/trust): AAAI standards (logos, where their terms allow, in `public/standards/`)       |
+| `aaai.json`        | [Trust](https://elixir-on.cloud/trust): AAAI providers, in the fields of a Node (logos in `public/aaai/`)             |
+| `nodes.json`       | [Testbed](https://elixir-on.cloud/testbed): Nodes (flags in `public/flags/`, logos in `public/nodes/`)                |
+| `project.json`     | [Projects](https://elixir-on.cloud/projects) (parked: online, not in the menu or the sitemap)                         |
+| `contributor.json` | [Contributors][contributors]                                                                                          |
+| `funding.json`     | [Funding](https://elixir-on.cloud/funding)                                                                            |
 
 In `contributor.json`, `roles` holds a contributor's affiliation and their
 roles. The affiliation is an ELIXIR Node (e.g. `ELIXIR Finland`, also
@@ -52,6 +65,15 @@ entries, e.g. `GSoC '21 Contributor`, are listed as roles; those with
 `GSoC` set the GSoC filter and badge. Contributors are listed by name.
 
 To change content, edit the relevant file and open a pull request.
+
+In `standards.json`, list only standards that the services use today, not
+planned ones. `specUrl` is the specification ("Open standard"); `repoUrl` and
+`docsUrl` add the Code and Docs buttons where a code repository or official
+documentation exists. Set `logo` only for an official logo whose terms allow
+its use here, unchanged; the card shows the initials otherwise. No standard
+has such a logo yet: the folder `public/standards/` is created with the
+first one, and the data test's check that the logo file exists applies from
+then on.
 
 In `funding.json`, `category` is the funding programme, `ELIXIR` or
 `Google Summer of Code`: it titles the grant's card, sets its logo and is
@@ -68,16 +90,16 @@ GSoC grants and `GSoC 'YY Contributor` roles must match: every recipient
 of a GSoC grant has the badge for the grant's start year, and every badge
 has its grant. The tests check this, so add or remove both together.
 
-The listings (Products, Funding, Contributors) share one filter behaviour
+The listings (Toolkit, Funding, Contributors) share one filter behaviour
 ([`src/lib/filters.ts`](src/lib/filters.ts)): several filters can be selected,
 and an item is listed if it matches any of them. The selection is kept in the
 URL, so a link can open a listing with filters set, e.g.
-`/products?filter=ga4gh-tes,ga4gh-wes`. A filter's id is its label in lower
+`/toolkit?filter=ga4gh-tes,ga4gh-wes`. A filter's id is its label in lower
 case, with dashes for spaces and other characters.
 
 In `product.json`, `partner` marks the products of others (they list no
 `owner`: their maintainers aren't ours to name), and `cloudNative` the ones
-that run natively on Kubernetes. Besides the GA4GH standards, the Products
+that run natively on Kubernetes. Besides the GA4GH standards, the Toolkit
 page filters by both, and by "ELIXIR On-Cloud products" (all that aren't
 partner products). Each stat in its header opens the listing with its
 filters set.

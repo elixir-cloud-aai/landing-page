@@ -44,6 +44,9 @@ const globeConfig = {
   autoRotateSpeed: 0.3,
 };
 
+const secondaryCta =
+  'inline-flex items-center justify-center rounded-full border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground transition hover:-translate-y-0.5 hover:border-brand-teal hover:bg-muted dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10';
+
 const Home: FC = () => {
   const renderTextLoop = () => (
     <MorphingText
@@ -89,18 +92,20 @@ const Home: FC = () => {
                   </p>
                 </div>
 
-                <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-                  <Link
-                    className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/90"
-                    href="/demo"
-                  >
-                    Try it out
+                {/* The three pillars, in the order of the header; the Testbed
+                    stays the main invitation */}
+                <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <Link className={secondaryCta} href="/toolkit">
+                    Browse the Toolkit
+                  </Link>
+                  <Link className={secondaryCta} href="/trust">
+                    Explore Trust
                   </Link>
                   <Link
-                    className="inline-flex items-center justify-center rounded-full border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground transition hover:-translate-y-0.5 hover:border-brand-teal hover:bg-muted dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
-                    href="/products"
+                    className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/90"
+                    href="/testbed"
                   >
-                    Browse products
+                    Try the Testbed
                   </Link>
                 </div>
               </div>

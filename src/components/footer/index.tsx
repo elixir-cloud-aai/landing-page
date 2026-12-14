@@ -17,8 +17,9 @@ const columns = [
   {
     title: 'Explore',
     links: [
-      { label: 'Demo', href: '/demo' },
-      { label: 'Products', href: '/products' },
+      { label: 'Toolkit', href: '/toolkit' },
+      { label: 'Trust', href: '/trust' },
+      { label: 'Testbed', href: '/testbed' },
       { label: 'Documentation', href: DOCS_HUB_URL, external: true },
     ],
   },

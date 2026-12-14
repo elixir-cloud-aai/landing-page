@@ -1,7 +1,7 @@
 import type { Product } from '@/components/catalog/types';
 import { FILTER_PARAM, filterId } from './filters';
 
-// The filters of the Products page besides the GA4GH standards: one for whose
+// The filters of the Toolkit page besides the GA4GH standards: one for whose
 // product it is, one for how it runs
 export const OWN_PRODUCTS = 'ELIXIR On-Cloud products';
 export const PARTNER_PRODUCTS = 'Partner products';
@@ -30,5 +30,5 @@ export function productFilters(
 /** The listing with the given filters set, e.g. for the stats */
 export function productsUrl(labels: readonly string[]): string {
   // Ids are made of [a-z0-9-] only, so they need no escaping
-  return `/products?${FILTER_PARAM}=${labels.map(filterId).join(',')}#catalog`;
+  return `/toolkit?${FILTER_PARAM}=${labels.map(filterId).join(',')}#catalog`;
 }

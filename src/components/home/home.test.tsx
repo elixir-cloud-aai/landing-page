@@ -41,9 +41,26 @@ describe('Home page', () => {
     ).toBeInTheDocument();
   });
 
-  it('invites visitors to try it out', () => {
+  it('invites visitors to the three pillars, in the order of the header', () => {
     render(<Home />);
-    expect(screen.getByRole('link', { name: 'Try it out' })).toBeVisible();
+    expect(
+      screen
+        .getAllByRole('link', {
+          name: /^(Browse the Toolkit|Explore Trust|Try the Testbed)$/,
+        })
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/toolkit', '/trust', '/testbed']);
+    expect(screen.getByRole('link', { name: 'Explore Trust' })).toHaveAttribute(
+      'href',
+      '/trust',
+    );
+    expect(
+      screen.getByRole('link', { name: 'Try the Testbed' }),
+    ).toHaveAttribute('href', '/testbed');
+    expect(
+      screen.getByRole('link', { name: 'Browse the Toolkit' }),
+    ).toHaveAttribute('href', '/toolkit');
+    expect(screen.queryByRole('link', { name: /products/i })).toBeNull();
     expect(screen.queryByRole('link', { name: 'Explore services' })).toBeNull();
   });
 

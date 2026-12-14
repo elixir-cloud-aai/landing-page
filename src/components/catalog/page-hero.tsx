@@ -14,6 +14,14 @@ interface PageHeroProps {
   stats: { value: string | number; label: string; href?: string }[];
 }
 
+// The stats strip by number of stats: two or three share one row; four (the
+// default) take two rows on small screens
+const STATS_GRID: Record<number, string> = {
+  2: 'max-w-xl grid-cols-2',
+  3: 'max-w-3xl grid-cols-3',
+};
+const STATS_GRID_WRAPPED = 'max-w-3xl grid-cols-2 sm:grid-cols-4';
+
 export function PageHero({
   eyebrow,
   icon,
@@ -51,11 +59,10 @@ export function PageHero({
           )}
         </div>
 
-        {/* Three stats share one row; four take two rows on small screens */}
         <dl
           className={
-            'mx-auto mt-12 grid max-w-3xl overflow-hidden rounded-2xl border bg-card shadow-sm ' +
-            (stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4')
+            'mx-auto mt-12 grid overflow-hidden rounded-2xl border bg-card shadow-sm ' +
+            (STATS_GRID[stats.length] ?? STATS_GRID_WRAPPED)
           }
         >
           {stats.map((stat, index) => (
@@ -63,7 +70,7 @@ export function PageHero({
               className={
                 'relative flex flex-col-reverse px-4 py-5 text-center ' +
                 (stat.href ? 'transition-colors hover:bg-muted ' : '') +
-                (stats.length === 3
+                (stats.length in STATS_GRID
                   ? index > 0
                     ? 'border-l'
                     : ''

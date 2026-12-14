@@ -176,7 +176,7 @@ describe('ProductCatalog', () => {
   });
 
   it('starts with the filters given in the URL', () => {
-    window.history.replaceState(null, '', '/products?filter=ga4gh-wes,nope');
+    window.history.replaceState(null, '', '/toolkit?filter=ga4gh-wes,nope');
     render(<ProductCatalog products={products} />);
     expect(cardTitles()).toEqual(withStandard('GA4GH WES'));
     expect(filterButton(/^GA4GH WES/)).toHaveAttribute('aria-pressed', 'true');
@@ -310,7 +310,7 @@ describe('ServiceCard', () => {
       if (service.relatedProductId) {
         expect(
           within(card).getByRole('link', { name: /About the software/ }),
-        ).toHaveAttribute('href', `/products#${service.relatedProductId}`);
+        ).toHaveAttribute('href', `/toolkit#${service.relatedProductId}`);
       }
     },
   );
