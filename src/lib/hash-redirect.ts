@@ -10,7 +10,9 @@ export function redirectFromHash(
   hash: string,
   to: string,
 ): boolean {
-  if (location.hash !== hash) return false;
+  if (location.hash !== hash) {
+    return false;
+  }
   location.replace(to);
   return true;
 }
