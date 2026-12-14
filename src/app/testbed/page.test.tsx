@@ -213,7 +213,7 @@ describe('Testbed page: Nodes', () => {
       const card = within(cardFor(node));
       expect(card.getByAltText(`Flag of ${node.country}`)).toHaveAttribute(
         'src',
-        expect.stringContaining(`/flags/${flagCode(node)}.svg`),
+        `/flags/${flagCode(node)}.svg`,
       );
       // Next to the flag: the location, else the Node's name
       expect(card.getByText(node.location ?? node.name)).toBeInTheDocument();
@@ -249,11 +249,11 @@ describe('Testbed page: Nodes', () => {
     );
     expect(card.getByAltText('JAN DIGITRUST logo')).toHaveAttribute(
       'src',
-      expect.stringContaining('jan-digitrust.png'),
+      '/nodes/jan-digitrust.png',
     );
     expect(card.getByAltText('Flag of France')).toHaveAttribute(
       'src',
-      expect.stringContaining('/flags/fr.svg'),
+      '/flags/fr.svg',
     );
     expect(card.getByText('Nebius eu-west-1')).toBeInTheDocument();
     expect(card.getByText('Live')).toBeInTheDocument();
@@ -261,7 +261,7 @@ describe('Testbed page: Nodes', () => {
     expect(card.getByText('Pavel Nikonorov')).toBeInTheDocument();
     // The liaison's image is decorative: the name follows
     expect(
-      article.querySelector('img[src*="pavel_nikonorov.jpg"]'),
+      article.querySelector('img[src="/contributors/pavel_nikonorov.jpg"]'),
     ).not.toBeNull();
     expect(
       card.getByRole('link', { name: 'jandigitrust.org' }),

@@ -329,7 +329,7 @@ describe('ServiceCard', () => {
       expect(link).toHaveAttribute('href', `#${node.code.toLowerCase()}`);
       expect(link.querySelector('img')).toHaveAttribute(
         'src',
-        expect.stringContaining(`${flagCode(node)}.svg`),
+        `/flags/${flagCode(node)}.svg`,
       );
     });
     expect(!!card.queryByText('Service owner')).toBe(service.owners.length > 0);
@@ -342,10 +342,7 @@ it('shows the flag of a Node by its flag code', () => {
   render(<ServiceCard service={service} />);
   const link = screen.getByRole('link', { name: 'JAN DIGITRUST' });
   expect(link).toHaveAttribute('href', '#jan-digitrust');
-  expect(link.querySelector('img')).toHaveAttribute(
-    'src',
-    expect.stringContaining('fr.svg'),
-  );
+  expect(link.querySelector('img')).toHaveAttribute('src', '/flags/fr.svg');
 });
 
 describe('isGitlabUrl', () => {
