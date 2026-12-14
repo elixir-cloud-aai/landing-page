@@ -1,6 +1,6 @@
 /**
  * The colours of the site: the palette of the ELIXIR On-Cloud brand kit
- * (release v1.0.0, https://github.com/elixir-cloud-aai/brand/releases/tag/v1.0.0),
+ * (release v1.1.0, https://github.com/elixir-cloud-aai/brand/releases/tag/v1.1.0),
  * the ELIXIR brand colours and the kit's own additions. `tailwind.config.ts`
  * takes them from here
  * (classes such as `bg-brand-royal`). The theme tokens in

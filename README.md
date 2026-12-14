@@ -124,7 +124,7 @@ route has a title and description of its own; add new routes to its list.
 
 ## Brand
 
-The site follows the [ELIXIR On-Cloud brand kit, release v1.0.0][brand-kit]
+The site follows the [ELIXIR On-Cloud brand kit, release v1.1.0][brand-kit]
 (brand guide and logo files of
 [elixir-cloud-aai/brand](https://github.com/elixir-cloud-aai/brand)), which
 builds on the [ELIXIR Brand Guidelines (2025)][elixir-brand].
@@ -197,7 +197,7 @@ The theme token `muted` (`bg-muted`, `text-muted-foreground`) is a role of
 the site, not the brand colour Muted (`brand-muted`, `#8A9BA6`).
 
 **Logos:** only files of the brand kit's release ZIP
-(`elixir-on-cloud-brand-kit.zip` of [v1.0.0][brand-kit]), unchanged and at
+(`elixir-on-cloud-brand-kit.zip` of [v1.1.0][brand-kit]), unchanged and at
 their paths in the ZIP, in [`public/brand/`](public/brand/), with their
 licence (the logos are trademarks of ELIXIR, `LicenseRef-ELIXIR-Trademark.txt`):
 
@@ -453,7 +453,7 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [badge-url-deploy]: https://github.com/elixir-cloud-aai/landing-page/actions/workflows/deploy.yml?query=branch%3Amain
 [badge-url-license]: https://www.apache.org/licenses/LICENSE-2.0
 [badge-website]: https://img.shields.io/website?url=https%3A%2F%2Felixir-on.cloud%2F
-[brand-kit]: https://github.com/elixir-cloud-aai/brand/releases/tag/v1.0.0
+[brand-kit]: https://github.com/elixir-cloud-aai/brand/releases/tag/v1.1.0
 [contributors]: https://elixir-on.cloud/contributors
 [elixir-brand]: https://elixir-europe.org/sites/default/files/documents/elixir-brand-guidelines-2025.pdf
 [ga4gh-driver-projects]: https://www.ga4gh.org/our-community/driver-projects/

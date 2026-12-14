@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 
-// A file of the ELIXIR On-Cloud brand kit (release v1.0.0) in public/brand/,
+// A file of the ELIXIR On-Cloud brand kit (release v1.1.0) in public/brand/,
 // at its path in the release ZIP, as a URL path
 export const brandFile = (file: string) => encodeURI(`/brand/${file}`);
 

@@ -14,7 +14,7 @@ const root = resolve(__dirname, '../..');
 const src = join(root, 'src');
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
 
-// The ELIXIR On-Cloud brand kit (v1.0.0) files the site serves
+// The ELIXIR On-Cloud brand kit (v1.1.0) files the site serves
 const BRAND_KIT = '/brand/';
 
 // The brand colours, their allowed tints (guidelines p. 14), white and black
@@ -459,7 +459,7 @@ describe('Brand contrast', () => {
     );
   });
 
-  // Brand kit v1.0.0: paper for light content areas, tint for cards on paper
+  // Brand kit v1.1.0: paper for light content areas, tint for cards on paper
   it('puts tint cards on paper in light mode', () => {
     expect(light.background).toEqual(hexRgb(BRAND.paper));
     expect(light.card).toEqual(hexRgb(BRAND.tint));
