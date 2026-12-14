@@ -6,6 +6,7 @@ import { BRAND_RELEASES_URL, DOCS_HUB_URL } from '@/lib/site';
 import FundingPage from './funding/page';
 import PrivacyPage from './privacy/page';
 import ToolkitPage from './toolkit/page';
+import TrustPage from './trust/page';
 import ProjectsPage from './projects/page';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/testbed' }));
@@ -13,6 +14,7 @@ vi.mock('next/navigation', () => ({ usePathname: () => '/testbed' }));
 // Smoke tests: every page renders without crashing and shows its heading.
 describe.each([
   ['Toolkit', ToolkitPage, /Toolkit/],
+  ['Trust', TrustPage, /Trust/],
   ['Projects', ProjectsPage, /Explore the/],
   ['Funding', FundingPage, /Gratitude to our/],
   ['Privacy', PrivacyPage, /Privacy policy/],
@@ -42,9 +44,9 @@ describe('NavBar', () => {
       .getAllByRole('link')
       .map((link) => link.textContent?.trim());
 
-  it('shows only Toolkit, Testbed and Docs, in that order', () => {
+  it('shows only Toolkit, Trust, Testbed and Docs, in that order', () => {
     renderNavBar();
-    expect(navLabels()).toEqual(['Toolkit', 'Testbed', 'Docs']);
+    expect(navLabels()).toEqual(['Toolkit', 'Trust', 'Testbed', 'Docs']);
   });
 
   it('links the docs and marks the current page', () => {
@@ -62,6 +64,10 @@ describe('NavBar', () => {
       'href',
       '/toolkit',
     );
+    expect(nav.getByRole('link', { name: 'Trust' })).toHaveAttribute(
+      'href',
+      '/trust',
+    );
     expect(nav.getByRole('link', { name: 'Testbed' })).toHaveClass(
       'text-primary',
     );
@@ -78,7 +84,12 @@ describe('Footer', () => {
 
   it('aligns Explore with the header and leaves out News', () => {
     render(<Footer />);
-    expect(column('Explore')).toEqual(['Toolkit', 'Testbed', 'Documentation']);
+    expect(column('Explore')).toEqual([
+      'Toolkit',
+      'Trust',
+      'Testbed',
+      'Documentation',
+    ]);
     expect(column('Community')).toEqual([
       'Contributors',
       'Funding',
