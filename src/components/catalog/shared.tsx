@@ -3,6 +3,13 @@ import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Owner } from './types';
 
+// The buttons in the bottom bar of the cards
+export const linkButton =
+  'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted';
+
+export const primaryButton =
+  'inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90';
+
 const monogramColors = [
   'bg-elixirblue/15 text-sky-700 dark:text-sky-300',
   'bg-elixirgreen/15 text-green-700 dark:text-green-300',

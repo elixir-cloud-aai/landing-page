@@ -17,16 +17,22 @@
 
 The source of the website of [ELIXIR On-Cloud][website]: a Toolkit of
 standards-based products and architecture patterns for federated analytics in
-biomedical research, healthcare and beyond, and a Testbed, a live federation
-across ELIXIR Nodes and partners to try them on. ELIXIR On-Cloud is a [Driver
-Project][ga4gh-driver-projects] of the Global Alliance for Genomics and Health
-(GA4GH), governed by the ELIXIR Compute Platform; the website presents its
-Toolkit and Testbed, projects, contributors and funders.
+biomedical research, healthcare and beyond, the Trust they build on (open
+standards for authentication and authorisation, and the identity providers),
+and a Testbed, a live federation across ELIXIR Nodes and partners to try them
+on. ELIXIR On-Cloud is a [Driver Project][ga4gh-driver-projects] of the Global
+Alliance for Genomics and Health (GA4GH), governed by the ELIXIR Compute
+Platform; the website presents its Toolkit, Trust and Testbed, projects,
+contributors and funders.
 
-The two offers have one name each: **Toolkit** (the products, i.e. services,
-clients and tools, page `/toolkit`) and **Testbed** (the live federation, page
+The three pillars have one name each: **Toolkit** (the products, i.e.
+services, clients and tools, page `/toolkit`), **Trust** (the AAAI standards
+and providers, page `/trust`) and **Testbed** (the live federation, page
 `/testbed`); single items of the Toolkit are still "products". The old pages
-`/products`, `/demo`, `/services` and `/nodes` redirect to them.
+`/products`, `/demo`, `/services` and `/nodes` redirect to them. The old
+anchor `/testbed#aaai` goes to `/trust#aaai`; browsers don't send the hash
+to the server, so the Testbed page redirects in the browser
+(`HashRedirect` in `src/components/catalog/hash-redirect.tsx`).
 
 The website is built with [Next.js](https://nextjs.org/) and
 [React](https://react.dev/). Every page is rendered statically at build time;
@@ -40,7 +46,8 @@ Content lives in JSON files under [`src/data/`](src/data/):
 | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | `product.json`     | [Toolkit](https://elixir-on.cloud/toolkit)                                                                            |
 | `services.json`    | [Testbed](https://elixir-on.cloud/testbed): core services (those in `CORE_SERVICE_IDS` of `src/app/testbed/page.tsx`) |
-| `aaai.json`        | [Testbed](https://elixir-on.cloud/testbed): AAAI providers, in the fields of a Node (logos in `public/aaai/`)         |
+| `standards.json`   | [Trust](https://elixir-on.cloud/trust): AAAI standards (logos, where their terms allow, in `public/standards/`)       |
+| `aaai.json`        | [Trust](https://elixir-on.cloud/trust): AAAI providers, in the fields of a Node (logos in `public/aaai/`)             |
 | `nodes.json`       | [Testbed](https://elixir-on.cloud/testbed): Nodes (flags in `public/flags/`, logos in `public/nodes/`)                |
 | `project.json`     | [Projects](https://elixir-on.cloud/projects) (parked: online, not in the menu or the sitemap)                         |
 | `contributor.json` | [Contributors][contributors]                                                                                          |
@@ -68,6 +75,15 @@ service in `services.json` name a Node by its `code` in `nodes.json`; their
 `name` and `flag` must match that entry (the data tests check this).
 
 To change content, edit the relevant file and open a pull request.
+
+In `standards.json`, list only standards that the services use today, not
+planned ones. `specUrl` is the specification ("Open standard"); `repoUrl` and
+`docsUrl` add the Code and Docs buttons where a code repository or official
+documentation exists. Set `logo` only for an official logo whose terms allow
+its use here, unchanged; the card shows the initials otherwise. No standard
+has such a logo yet: the folder `public/standards/` is created with the
+first one, and the data test's check that the logo file exists applies from
+then on.
 
 In `funding.json`, `category` is the funding programme, `ELIXIR` or
 `Google Summer of Code`: it titles the grant's card, sets its logo and is

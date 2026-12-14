@@ -97,3 +97,19 @@ export interface ElixirNode {
   liaison: Owner | null;
   contact: NodeContact | null;
 }
+
+// An authentication or authorisation standard of the Trust page
+export interface Standard {
+  id: string;
+  name: string;
+  tagline: string;
+  blurb: string;
+  features: string[];
+  // The specification, for the "Open standard" button
+  specUrl: string;
+  // A code repository and official docs, where they exist
+  repoUrl: string | null;
+  docsUrl: string | null;
+  // An official logo whose terms allow its use here; the initials otherwise
+  logo: string | null;
+}

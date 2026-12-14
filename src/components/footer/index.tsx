@@ -18,6 +18,7 @@ const columns = [
     title: 'Explore',
     links: [
       { label: 'Toolkit', href: '/toolkit' },
+      { label: 'Trust', href: '/trust' },
       { label: 'Testbed', href: '/testbed' },
       { label: 'Documentation', href: DOCS_HUB_URL, external: true },
     ],
