@@ -31,7 +31,7 @@ import { cn } from '@/lib/utils';
 
 // The logo of each programme (`category`)
 const LOGOS = Object.fromEntries(
-  PROGRAMMES.map(({ name, logo }) => [name, logo]),
+  PROGRAMMES.map((programme) => [programme.name, programme]),
 );
 
 // One filter per programme, in the order of PROGRAMMES
@@ -199,7 +199,8 @@ export default function FundingPage() {
 /* Helper Components */
 
 function FundingCard({ item }: { item: Grant }) {
-  const logo = LOGOS[item.category];
+  const programme = LOGOS[item.category];
+  const logo = programme?.logo;
   const type = grantType(item);
 
   return (
@@ -214,14 +215,22 @@ function FundingCard({ item }: { item: Grant }) {
         {/* Programme: logo, title and detailed grant type. The logo tile
             stays white, as the logos are made for light backgrounds. */}
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border bg-white p-1.5">
+          <div
+            className={cn(
+              'flex h-9 shrink-0 items-center justify-center rounded-xl border bg-white p-1.5',
+              programme?.wide ? 'w-auto' : 'w-9',
+            )}
+          >
             {logo && (
               <Image
-                alt={`${item.category} logo`}
-                className="h-full w-full object-contain"
+                alt={programme?.alt ?? `${item.category} logo`}
+                className={cn(
+                  'h-full object-contain',
+                  programme?.wide ? 'w-auto' : 'w-full',
+                )}
                 height={24}
                 src={logo}
-                width={24}
+                width={programme?.wide ? 108 : 24}
               />
             )}
           </div>

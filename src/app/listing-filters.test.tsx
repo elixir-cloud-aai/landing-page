@@ -52,11 +52,16 @@ describe('Funding page filters', () => {
     expect(listedGrants()).toEqual(inCategories('ELIXIR'));
 
     await user.click(filterButton(/^Google Summer of Code/));
+    expect(listedGrants()).toEqual(
+      inCategories('ELIXIR', 'Google Summer of Code'),
+    );
+
+    await user.click(filterButton(/^Horizon Europe/));
     expect(shown()).toBe(
       `Showing ${funding.length} of ${funding.length} project grants.`,
     );
     expect(listedGrants()).toEqual(
-      inCategories('ELIXIR', 'Google Summer of Code'),
+      inCategories('ELIXIR', 'Google Summer of Code', 'Horizon Europe'),
     );
 
     await user.click(removeFilters()!);

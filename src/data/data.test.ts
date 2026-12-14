@@ -181,6 +181,19 @@ describe('nodes.json', () => {
 });
 
 describe('funding.json', () => {
+  // Dates from CORDIS, https://cordis.europa.eu/project/id/101131096
+  it('lists ELIXIR-STEERS as CORDIS has it', () => {
+    const steers = funding.find((grant) => grant.project === 'ELIXIR-STEERS');
+    expect(steers).toMatchObject({
+      funder: 'Horizon Europe Research Infrastructures (grant 101131096)',
+      category: 'Horizon Europe',
+      recipients: ['ELIXIR Compute Platform'],
+      startDate: '2024-02-01',
+      endDate: '2027-01-31',
+      formattedDuration: '1 February 2024 - 31 January 2027',
+    });
+  });
+
   it.each(PROGRAMMES.map(({ name, logo }) => [name, logo]))(
     'has the logo of %s',
     (_, logo) => {

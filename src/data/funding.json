@@ -1,5 +1,15 @@
 [
   {
+    "id": "25",
+    "funder": "Horizon Europe Research Infrastructures (grant 101131096)",
+    "project": "ELIXIR-STEERS",
+    "recipients": ["ELIXIR Compute Platform"],
+    "startDate": "2024-02-01",
+    "endDate": "2027-01-31",
+    "formattedDuration": "1 February 2024 - 31 January 2027",
+    "category": "Horizon Europe"
+  },
+  {
     "id": "1",
     "funder": "ELIXIR Commissioned Service: Technology",
     "project": "24-TECH-Compute",
