@@ -90,7 +90,7 @@ export function ServiceCard({ service }: { service: Service }) {
         {service.relatedProductId && (
           <Link
             className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-            href={`/products#${service.relatedProductId}`}
+            href={`/toolkit#${service.relatedProductId}`}
           >
             <Package className="h-4 w-4" />
             About the software

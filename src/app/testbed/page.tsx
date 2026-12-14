@@ -16,7 +16,7 @@ const DESCRIPTION =
   'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes.';
 
 export const metadata: Metadata = {
-  title: 'Demo',
+  title: 'Testbed',
   description: DESCRIPTION,
 };
 
@@ -168,7 +168,7 @@ function NodeCard({
   );
 }
 
-export default function DemoPage() {
+export default function TestbedPage() {
   return (
     <div className="bg-background">
       <PageHero
@@ -193,7 +193,7 @@ export default function DemoPage() {
           </>
         }
         description={DESCRIPTION}
-        eyebrow="Demo"
+        eyebrow="Live federation"
         icon={<Network className="h-3.5 w-3.5" />}
         stats={[
           { value: coreServices.length, label: 'Core services' },
@@ -204,7 +204,7 @@ export default function DemoPage() {
           <>
             ELIXIR On-Cloud&apos;s{' '}
             <span className="bg-gradient-to-r from-elixirgreen via-teal-500 to-elixirblue bg-clip-text text-transparent">
-              Federation Sandbox
+              Testbed
             </span>
           </>
         }

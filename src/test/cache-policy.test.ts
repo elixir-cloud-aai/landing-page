@@ -42,7 +42,7 @@ const CRAWLER = 'public, max-age=3600';
 const WORKER = 'no-cache, no-store, must-revalidate';
 
 describe('cache policy in next.config.js', () => {
-  it.each(['/', '/products', '/contributors', '/privacy', '/nodes/'])(
+  it.each(['/', '/toolkit', '/contributors', '/privacy', '/nodes/'])(
     'makes caches revalidate the page %s on every request',
     async (path) => {
       expect(await cacheControlFor(path)).toBe(PAGE);

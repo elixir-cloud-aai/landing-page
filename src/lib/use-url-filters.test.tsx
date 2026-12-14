@@ -54,14 +54,14 @@ describe('FilterUrlSync', () => {
     const { rerender } = render(page());
     expect(cardTitles()).toHaveLength(products.length);
 
-    navigateWithinPage('/products?filter=ga4gh-wes', () => rerender(page()));
+    navigateWithinPage('/toolkit?filter=ga4gh-wes', () => rerender(page()));
     expect(cardTitles()).toEqual(
       products
         .filter((product) => product.standards.includes('GA4GH WES'))
         .map((product) => product.name),
     );
 
-    navigateWithinPage('/products', () => rerender(page()));
+    navigateWithinPage('/toolkit', () => rerender(page()));
     expect(cardTitles()).toHaveLength(products.length);
   });
 
@@ -69,7 +69,7 @@ describe('FilterUrlSync', () => {
     const page = () => <Catalog products={products} />;
     const { rerender } = render(page());
 
-    navigateWithinPage('/products?filter=ga4gh-wes', () => rerender(page()));
+    navigateWithinPage('/toolkit?filter=ga4gh-wes', () => rerender(page()));
     expect(cardTitles()).toHaveLength(products.length);
   });
 });

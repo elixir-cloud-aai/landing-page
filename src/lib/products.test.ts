@@ -45,7 +45,7 @@ describe('productFilters', () => {
 describe('productsUrl', () => {
   it('opens the listing with the filters set', () => {
     const url = productsUrl([PARTNER_PRODUCTS, 'GA4GH WES']);
-    expect(url).toBe('/products?filter=partner-products,ga4gh-wes#catalog');
+    expect(url).toBe('/toolkit?filter=partner-products,ga4gh-wes#catalog');
     // The listing reads the same ids back
     const search = new URL(url, 'https://example.org').search;
     expect(

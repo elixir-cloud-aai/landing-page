@@ -16,7 +16,7 @@ const DESCRIPTION =
   'Clients, services and tools for federating research infrastructures. Use them all at once, or pick the ones that fill your gaps.';
 
 export const metadata: Metadata = {
-  title: 'Products',
+  title: 'Toolkit',
   description: DESCRIPTION,
 };
 
@@ -27,7 +27,7 @@ const standards = Array.from(
   new Set(products.flatMap((product) => product.standards)),
 );
 
-export default function ProductsPage() {
+export default function ToolkitPage() {
   return (
     <div className="bg-background">
       <PageHero
@@ -36,7 +36,7 @@ export default function ProductsPage() {
             className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
             href="#catalog"
           >
-            Browse products
+            Browse the Toolkit
             <ArrowDown className="h-4 w-4" />
           </a>
         }
@@ -68,9 +68,9 @@ export default function ProductsPage() {
         ]}
         title={
           <>
-            Software for{' '}
+            ELIXIR On-Cloud&apos;s{' '}
             <span className="bg-gradient-to-r from-elixirred via-elixiryellow to-elixirblue bg-clip-text text-transparent">
-              infrastructure federation
+              Toolkit
             </span>
           </>
         }

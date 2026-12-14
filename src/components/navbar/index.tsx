@@ -26,8 +26,8 @@ interface NavbarProps {
 // Followed by "Docs" (external). The Projects page is parked: it stays
 // online but out of the navigation until there is more to show.
 const links = [
-  { name: 'Demo', path: '/demo' },
-  { name: 'Products', path: '/products' },
+  { name: 'Toolkit', path: '/toolkit' },
+  { name: 'Testbed', path: '/testbed' },
 ];
 
 // The colour lockup has dark grey text, so dark mode uses the white version.
