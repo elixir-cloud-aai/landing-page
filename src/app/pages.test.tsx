@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import Footer from '@/components/footer';
 import NavBar from '@/components/navbar';
-import { DOCS_HUB_URL } from '@/lib/site';
+import { BRAND_RELEASES_URL, DOCS_HUB_URL } from '@/lib/site';
 import FundingPage from './funding/page';
 import PrivacyPage from './privacy/page';
 import ToolkitPage from './toolkit/page';
@@ -69,6 +69,8 @@ describe('NavBar', () => {
 });
 
 describe('Footer', () => {
+  const PROMOTION_MATERIALS =
+    'Promotion materials: flyer, poster, slide deck and brand kit';
   const column = (name: string) =>
     within(screen.getByRole('navigation', { name }))
       .getAllByRole('link')
@@ -77,7 +79,22 @@ describe('Footer', () => {
   it('aligns Explore with the header and leaves out News', () => {
     render(<Footer />);
     expect(column('Explore')).toEqual(['Toolkit', 'Testbed', 'Documentation']);
-    expect(column('Community')).toEqual(['Contributors', 'Funding']);
+    expect(column('Community')).toEqual([
+      'Contributors',
+      'Funding',
+      PROMOTION_MATERIALS,
+    ]);
+  });
+
+  it('links the latest promotion materials once', () => {
+    render(<Footer />);
+    const links = screen.getAllByRole('link', { name: PROMOTION_MATERIALS });
+    expect(links).toHaveLength(1);
+    // The releases page, not a fixed tag, so the link follows new releases
+    expect(BRAND_RELEASES_URL).toBe(
+      'https://github.com/elixir-cloud-aai/brand/releases',
+    );
+    expect(links[0]).toHaveAttribute('href', BRAND_RELEASES_URL);
   });
 
   it('links the privacy policy and offers cookie settings', () => {

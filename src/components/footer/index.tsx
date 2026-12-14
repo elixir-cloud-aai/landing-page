@@ -6,6 +6,7 @@ import { Mail, MessageSquarePlus } from 'lucide-react';
 import { FaGithub, FaSlack } from 'react-icons/fa6';
 import * as CookieConsentApi from 'vanilla-cookieconsent';
 import {
+  BRAND_RELEASES_URL,
   CONTACT_EMAIL,
   DOCS_HUB_URL,
   FEEDBACK_URL,
@@ -27,6 +28,11 @@ const columns = [
     links: [
       { label: 'Contributors', href: '/contributors' },
       { label: 'Funding', href: '/funding' },
+      {
+        label: 'Promotion materials: flyer, poster, slide deck and brand kit',
+        href: BRAND_RELEASES_URL,
+        external: true,
+      },
     ],
   },
 ];
