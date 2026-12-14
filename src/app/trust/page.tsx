@@ -9,8 +9,10 @@ import { SameHeight } from '@/components/catalog/same-height';
 import type { ElixirNode, Standard } from '@/components/catalog/types';
 import { DOCS_POLICIES_URL } from '@/lib/site';
 
+// AAAI read widely: authentication, authorisation, accounting and audit, and
+// what they build on
 const DESCRIPTION =
-  'Open standards for authentication and authorisation, and the identity providers that the services of the federation trust.';
+  'Open standards and trusted providers for identity, access, accounting and audit across the federation, from sign-in and permissions to security, privacy, provenance and attestations.';
 
 export const metadata: Metadata = {
   title: 'Trust',
@@ -47,7 +49,7 @@ export default function TrustPage() {
           </>
         }
         description={DESCRIPTION}
-        eyebrow="Authentication and authorisation"
+        eyebrow="AAAI integration"
         icon={<ShieldCheck className="h-3.5 w-3.5" />}
         stats={[
           { value: standards.length, label: 'AAAI standards' },
