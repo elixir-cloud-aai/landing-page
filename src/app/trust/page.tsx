@@ -58,7 +58,7 @@ export default function TrustPage() {
             ELIXIR On-Cloud&apos;s{' '}
             {/* Theme token only: the brand work (#246) replaces the palette
                 that the gradients of the other pages use */}
-            <span className="text-primary">Trust</span>
+            <span className="headline-highlight">Trust</span>
           </>
         }
       />

@@ -14,6 +14,16 @@ const cardFor = (standard: Standard) =>
   standardCards().find((card) => card.id === standard.id)!;
 
 describe('Trust page', () => {
+  // Like the Toolkit and Testbed titles: the brand's headline highlight
+  it('highlights Trust in the title', () => {
+    render(<TrustPage />);
+    expect(
+      screen
+        .getByRole('heading', { level: 1 })
+        .querySelector('.headline-highlight'),
+    ).toHaveTextContent(/^Trust$/);
+  });
+
   it('shows the title, description and stats of Trust', () => {
     const { container } = render(<TrustPage />);
     expect(metadata.title).toBe('Trust');
