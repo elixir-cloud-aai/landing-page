@@ -5,6 +5,7 @@ import NavBar from '@/components/navbar';
 import { DOCS_HUB_URL } from '@/lib/site';
 import FundingPage from './funding/page';
 import PrivacyPage from './privacy/page';
+import TestbedPage from './testbed/page';
 import ToolkitPage from './toolkit/page';
 import TrustPage from './trust/page';
 import ProjectsPage from './projects/page';
@@ -101,6 +102,22 @@ describe('NavBar logo', () => {
         ],
       ]),
     );
+  });
+});
+
+// The three pillars: the brand's headline highlight on their name
+describe.each([
+  ['Toolkit', ToolkitPage],
+  ['Trust', TrustPage],
+  ['Testbed', TestbedPage],
+])('%s page title', (name, Page) => {
+  it('highlights the pillar', () => {
+    render(<Page />);
+    expect(
+      screen
+        .getByRole('heading', { level: 1 })
+        .querySelector('.headline-highlight'),
+    ).toHaveTextContent(new RegExp(`^${name}$`));
   });
 });
 
