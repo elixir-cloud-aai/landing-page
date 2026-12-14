@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type {
@@ -200,6 +201,18 @@ describe('funding.json', () => {
       expect(publicFile(logo), logo).toBe(true);
     },
   );
+
+  // The EU emblem must stay the European Commission's official file,
+  // unmodified: its SHA-256 (the "Funded by the European Union" PNG,
+  // English, positive, of the Commission's download centre)
+  it('serves the official EU emblem, unmodified', () => {
+    const file = readFileSync(
+      join(process.cwd(), 'public', 'eu-funded-en.png'),
+    );
+    expect(createHash('sha256').update(file).digest('hex')).toBe(
+      'd075e964f944e97fbc543ef883415da8397a1fe148c324724612109dc7735375',
+    );
+  });
 
   it.each(PROGRAMMES.map(({ name }) => [name]))('has grants of %s', (name) => {
     expect(funding.some((grant) => grant.category === name)).toBe(true);

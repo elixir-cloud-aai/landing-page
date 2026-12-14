@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { contributors, isExternal, isLead } from '@/lib/contributors';
@@ -36,7 +36,16 @@ describe('Funding page filters', () => {
       .filter((grant) => categories.includes(grant.category))
       .map((grant) => grant.project);
   const count = (...categories: string[]) => inCategories(...categories).length;
-  const listedGrants = () => listed(funding.map((grant) => grant.project));
+  // Every grant card's title, unknown ones included, so an unexpected card
+  // fails the comparison
+  const listedGrants = () =>
+    screen
+      .getAllByRole('article')
+      .map(
+        (card) =>
+          within(card).getByRole('heading', { level: 3 }).textContent?.trim() ??
+          '',
+      );
   const shown = () =>
     screen.getByText(/^Showing \d+ of \d+ project grants\.$/).textContent;
 
