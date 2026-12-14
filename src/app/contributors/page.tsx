@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ChevronDown,
+  Globe,
   LayoutGrid,
   List,
   Mail,
@@ -637,6 +638,17 @@ function ContactLinks({ person }: { person: Contributor }) {
           target="_blank"
         >
           <FaLinkedin className="h-4 w-4" />
+        </a>
+      )}
+      {person.website && (
+        <a
+          aria-label="Website"
+          className={linkClass}
+          href={person.website}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <Globe className="h-4 w-4" />
         </a>
       )}
       {person.email && (

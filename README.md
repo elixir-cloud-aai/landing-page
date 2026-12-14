@@ -19,11 +19,11 @@ The source of the website of [ELIXIR On-Cloud][website]: a Toolkit of
 standards-based products and architecture patterns for federated analytics in
 biomedical research, healthcare and beyond, the Trust they build on (open
 standards for authentication and authorisation, and the identity providers),
-and a Testbed, a live federation across ELIXIR Nodes to try them on. ELIXIR
-On-Cloud is a [Driver Project][ga4gh-driver-projects] of the Global Alliance
-for Genomics and Health (GA4GH), governed by the ELIXIR Compute Platform; the
-website presents its Toolkit, Trust and Testbed, projects, contributors and
-funders.
+and a Testbed, a live federation across ELIXIR Nodes and partners to try them
+on. ELIXIR On-Cloud is a [Driver Project][ga4gh-driver-projects] of the Global
+Alliance for Genomics and Health (GA4GH), governed by the ELIXIR Compute
+Platform; the website presents its Toolkit, Trust and Testbed, projects,
+contributors and funders.
 
 The three pillars have one name each: **Toolkit** (the products, i.e.
 services, clients and tools, page `/toolkit`), **Trust** (the AAAI standards
@@ -63,6 +63,16 @@ entry in `NODE_FLAGS` in
 leads (Lead filter and badge). Node names must match it exactly. All other
 entries, e.g. `GSoC '21 Contributor`, are listed as roles; those with
 `GSoC` set the GSoC filter and badge. Contributors are listed by name.
+Each card links `github`, `linkedin`, `website` and `email` by icon,
+where set.
+
+In `nodes.json`, `code` is the Node's country code (its flag in
+`public/flags/` and its anchor on the Testbed page, e.g. `#cz`). A Node that
+isn't an ELIXIR Node, such as JAN DIGITRUST, has a code of its own and the
+country code of its flag in the optional `flag`; the optional `location`
+(e.g. a cloud region) replaces the name next to the flag. The `nodes` of a
+service in `services.json` name a Node by its `code` in `nodes.json`; their
+`name` and `flag` must match that entry (the data tests check this).
 
 To change content, edit the relevant file and open a pull request.
 
