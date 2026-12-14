@@ -66,12 +66,12 @@ const News: FC = () => {
   }, [theme]);
 
   const renderLoading = () => (
-    <div className="rounded-lg border dark:border-gray-700">
+    <div className="rounded-lg border">
       {[1, 2, 3].map((item) => (
         <div key={item}>
           <ContentLoader
-            backgroundColor="#f3f3f3"
-            foregroundColor="#ecebeb"
+            backgroundColor="#EEF2F4"
+            foregroundColor="#FAF9F6"
             height={70}
             speed={2}
             viewBox="0 0 476 70"
@@ -83,7 +83,7 @@ const News: FC = () => {
             <circle cx="20" cy="20" r="13" />
           </ContentLoader>
 
-          {item < 3 && <hr className="mb-5 dark:border-gray-700" />}
+          {item < 3 && <hr className="mb-5" />}
         </div>
       ))}
     </div>
@@ -91,7 +91,7 @@ const News: FC = () => {
 
   return (
     <ZoomIn>
-      <div className="mx-5 mt-32 rounded-xl dark:bg-gray-900 md:mx-96">
+      <div className="mx-5 mt-32 rounded-xl dark:bg-card md:mx-96">
         {!loaded && renderLoading()}
 
         <div className={loaded ? 'block' : 'hidden'} ref={timelineRef}>

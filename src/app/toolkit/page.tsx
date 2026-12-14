@@ -69,9 +69,7 @@ export default function ToolkitPage() {
         title={
           <>
             ELIXIR On-Cloud&apos;s{' '}
-            <span className="bg-gradient-to-r from-elixirred via-elixiryellow to-elixirblue bg-clip-text text-transparent">
-              Toolkit
-            </span>
+            <span className="headline-highlight">Toolkit</span>
           </>
         }
       />

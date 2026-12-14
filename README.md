@@ -1,8 +1,8 @@
 <!-- markdownlint-disable MD033 MD041 -- logo first; <picture> for dark mode -->
 <a href="https://elixir-on.cloud/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo_elixir_on_cloud_night.png">
-    <img src="docs/images/logo_elixir_on_cloud.png" alt="ELIXIR On-Cloud">
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/logos/png/256/lockup-night-trimmed.png">
+    <img src="public/brand/logos/png/256/lockup-day-trimmed.png" alt="ELIXIR On-Cloud" width="360">
   </picture>
 </a>
 <!-- markdownlint-enable MD033 MD041 -->
@@ -126,6 +126,101 @@ appear as `<title> | ELIXIR On-Cloud` (the template in
 [`src/seo/base-seo.ts`](src/seo/base-seo.ts)), except on the home page,
 which sets its full title. `src/app/metadata.test.ts` checks that every
 route has a title and description of its own; add new routes to its list.
+
+## Brand
+
+The site follows the [ELIXIR On-Cloud brand kit, release v1.1.0][brand-kit]
+(brand guide and logo files of
+[elixir-cloud-aai/brand](https://github.com/elixir-cloud-aai/brand)), which
+builds on the [ELIXIR Brand Guidelines (2025)][elixir-brand].
+`src/test/brand.test.ts` checks the colours, their contrast, the font and the
+logos.
+
+**Font:** Lato, the brand kit's font for the web and the ELIXIR font for
+websites (guidelines pp. 15-17): regular and bold, with italics, and black.
+The font files are in the repository ([`src/fonts/lato/`](src/fonts/lato/),
+from Fontsource, under the SIL Open Font License 1.1 in `OFL.txt`), so builds
+need no network and visitors' browsers don't contact Google. Tailwind's
+in-between weights map to the loaded ones: `font-medium` is regular,
+`font-semibold` bold and `font-extrabold` black (`fontWeight` in
+[`tailwind.config.ts`](tailwind.config.ts)).
+
+**Code font:** Noto Sans Mono, the brand kit's font for code, commands and
+identifiers, regular and bold, Latin only, served from the repository like
+Lato ([`src/fonts/noto-sans-mono/`](src/fonts/noto-sans-mono/), from
+Fontsource, SIL Open Font License 1.1). It is Tailwind's `font-mono`, so
+inline code, `pre` blocks and the terminal use it.
+
+**Colours:** only the brand colours, defined in
+[`src/lib/brand.ts`](src/lib/brand.ts) for Tailwind. Tailwind's own palette
+is switched off (`theme.colors` in [`tailwind.config.ts`](tailwind.config.ts)):
+use the theme tokens (`bg-primary`, `text-muted-foreground`, ...) or the
+brand colours (`bg-brand-royal`, `text-brand-teal`, ...), with any opacity.
+The tokens in [`src/styles/globals.css`](src/styles/globals.css) are RGB
+channels of brand colours, of their 75, 50 and 25 % tints (guidelines
+p. 14), or white. The tests check that no other colour is used and that the
+token pairs used together reach the WCAG contrast for text (4.5:1).
+
+| Colour     | Hex       | Brand kit role                                 | On the site (light mode / dark mode)                                          |
+| ---------- | --------- | ---------------------------------------------- | ----------------------------------------------------------------------------- |
+| Royal blue | `#023452` | headings, dark areas, Trust category           | headings, text, primary buttons, links, focus ring / cards                    |
+| Royal deep | `#012538` | gradient end on dark areas                     | code blocks / page background                                                 |
+| Grey       | `#4D4848` | body text                                      | body text (`text-muted-foreground`) / –                                       |
+| Orange     | `#F47D20` | action, highlights, figures; never small text  | underline of headline highlights, warnings / highlight text, warnings         |
+| Teal       | `#2AABBF` | federation, Compute category, links and arrows | "live" and success marks / primary buttons, links, focus ring, highlight text |
+| Olive      | `#BEBF32` | sparingly (ELIXIR accent)                      | sparingly / one of the FAIR words                                             |
+| Paper      | `#FAF9F6` | light content areas                            | page background / –                                                           |
+| Tint       | `#EEF2F4` | cards on paper                                 | cards and popovers / –                                                        |
+| Muted      | `#8A9BA6` | captions on paper                              | decorative lines and marks, terminal comments                                 |
+| Muted dark | `#9FB6C6` | captions on royal blue                         | captions in the footer                                                        |
+
+Where the site differs from the kit's roles, contrast on screens is the
+reason:
+
+- Orange, teal and olive have less than 3:1 on light backgrounds, so they are
+  text colours only on dark backgrounds. In light mode, links, primary
+  buttons and the focus ring are royal blue, the FAIR words on the home page
+  are royal blue, and highlighted headline words (`.headline-highlight`) are
+  royal blue with an orange underline.
+- Muted (`#8A9BA6`) has 2.8:1 on paper, too little for captions; captions on
+  paper are grey.
+- Muted areas, chips, placeholders and hover states are the 25 % tint of
+  royal blue in light mode, so that they show on paper and on tint cards
+  (at least 1.4:1, which the tests check). Borders and inputs are the 50 %
+  tint, so that outlined chips and the cookie banner's buttons keep their
+  outline. In dark mode muted areas are the 75 % tint of royal blue, with
+  muted text in the 25 % tint of teal (4.7:1).
+- The terminal on the home page, always royal deep, colours small code
+  tokens orange (strings, operators; 5.9:1) and Muted (comments; 5.5:1). The
+  kit keeps orange from small text and uses Muted dark (`#9FB6C6`) on dark
+  areas.
+- Dark mode, which the kit doesn't cover, uses royal deep pages with royal
+  blue cards ("dark for attention"). The footer and the top banner are royal
+  blue in both modes.
+
+The theme token `muted` (`bg-muted`, `text-muted-foreground`) is a role of
+the site, not the brand colour Muted (`brand-muted`, `#8A9BA6`).
+
+**Logos:** only files of the brand kit's release ZIP
+(`elixir-on-cloud-brand-kit.zip` of [v1.1.0][brand-kit]), unchanged and at
+their paths in the ZIP, in [`public/brand/`](public/brand/), with their
+licence (the logos are trademarks of ELIXIR, `LicenseRef-ELIXIR-Trademark.txt`):
+
+- the ELIXIR | On-Cloud lockup, day version on light backgrounds (header, this
+  README, project cover on `/projects`, on paper) and night version on dark
+  ones (header in dark mode, footer);
+- the lockup with its clear space in link previews;
+- the logomark as the favicon (ICO, 16 to 256 px, also served as
+  `/favicon.ico`) and, night version, as the home screen icon.
+
+Never recolour, stretch or convert the logo files; take other variants or
+sizes from the release ZIP.
+
+**Web exception, lockup size:** the kit's minimum width for the lockup is
+300 px. The site shows it smaller: about 159 px wide (44 px high) in the
+header on desktop, 130 px on phones and 145 px in the footer (decision of
+13 Dec). A 300 px lockup would need an 83 px high header and wouldn't fit
+next to the menu on phones.
 
 ## Development
 
@@ -307,14 +402,14 @@ The site sets its own `Cache-Control` headers, in the `headers` of
 [`next.config.js`](next.config.js), so they are the same in the Docker image
 and on Vercel:
 
-| Paths                                                    | `Cache-Control`                                        |
-| -------------------------------------------------------- | ------------------------------------------------------ |
-| `/_next/static/` (JavaScript, CSS, fonts; hashed names)  | `public, max-age=31536000, immutable` (set by Next.js) |
-| `/_next/image` (optimized images)                        | source's max-age, at least 4 hours (Next.js default)   |
-| Pages                                                    | `public, max-age=0, must-revalidate`                   |
-| Other files of `public/` (images, logos, flags, favicon) | `public, max-age=86400, stale-while-revalidate=604800` |
-| `robots.txt`, `sitemap.xml`, `sitemap-<n>.xml`           | `public, max-age=3600`                                 |
-| `sw.js` (removes the old PWA's worker, see above)        | `no-cache, no-store, must-revalidate`                  |
+| Paths                                                   | `Cache-Control`                                        |
+| ------------------------------------------------------- | ------------------------------------------------------ |
+| `/_next/static/` (JavaScript, CSS, fonts; hashed names) | `public, max-age=31536000, immutable` (set by Next.js) |
+| `/_next/image` (optimized images)                       | source's max-age, at least 4 hours (Next.js default)   |
+| Pages                                                   | `public, max-age=0, must-revalidate`                   |
+| Other files of `public/` (images, logos, flags)         | `public, max-age=86400, stale-while-revalidate=604800` |
+| `robots.txt`, `sitemap.xml`, `sitemap-<n>.xml`          | `public, max-age=3600`                                 |
+| `sw.js` (removes the old PWA's worker, see above)       | `no-cache, no-store, must-revalidate`                  |
 
 Caches revalidate pages on every request (a cheap `304 Not Modified` if a
 page hasn't changed), so a deploy shows at once, and no cache serves a page
@@ -327,6 +422,20 @@ headers on and needs no cache rules of its own.
 [`src/test/cache-policy.test.ts`](src/test/cache-policy.test.ts) checks
 which rule applies to which path, and that every file in `public/` gets the
 policy meant for it.
+
+## Licence
+
+This repository is licensed under [Apache 2.0](LICENSE), except:
+
+- the ELIXIR On-Cloud logos in [`public/brand/`](public/brand/): trademarks
+  of ELIXIR, from the brand kit, not under Apache 2.0
+  ([`LicenseRef-ELIXIR-Trademark.txt`](public/brand/LicenseRef-ELIXIR-Trademark.txt));
+  they may be used unchanged to refer to ELIXIR On-Cloud;
+- the fonts in [`src/fonts/`](src/fonts/): SIL Open Font License 1.1, with
+  the licence next to each font (`OFL.txt`);
+- third-party logos and images in [`public/`](public/) (for example
+  `elixir.png`, `gsoc.svg`, `nodes/`, `aaai/`, `flags/`) and the contributor
+  photos in `public/contributors/`: the rights stay with their owners.
 
 ## Contributing
 
@@ -349,6 +458,8 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [badge-url-deploy]: https://github.com/elixir-cloud-aai/landing-page/actions/workflows/deploy.yml?query=branch%3Amain
 [badge-url-license]: https://www.apache.org/licenses/LICENSE-2.0
 [badge-website]: https://img.shields.io/website?url=https%3A%2F%2Felixir-on.cloud%2F
+[brand-kit]: https://github.com/elixir-cloud-aai/brand/releases/tag/v1.1.0
 [contributors]: https://elixir-on.cloud/contributors
+[elixir-brand]: https://elixir-europe.org/sites/default/files/documents/elixir-brand-guidelines-2025.pdf
 [ga4gh-driver-projects]: https://www.ga4gh.org/our-community/driver-projects/
 [website]: https://elixir-on.cloud/

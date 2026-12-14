@@ -42,7 +42,7 @@ const linkClass = 'transition-colors hover:text-white';
 
 const Footer: FC = () => {
   return (
-    <footer className="border-t border-slate-800 bg-slate-950 font-pop text-sm text-slate-400">
+    <footer className="border-t border-white/10 bg-brand-royal text-sm text-brand-muted-dark">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
         <div className="space-y-4">
           <Link aria-label="ELIXIR On-Cloud home" href="/">
@@ -50,8 +50,8 @@ const Footer: FC = () => {
               alt="ELIXIR On-Cloud"
               className="h-10 w-auto"
               height={40}
-              src="/ELIXIR On-Cloud Logo Pack/On-Cloud_MONO.png"
-              width={235}
+              src="/brand/logos/png/256/lockup-night-trimmed.png"
+              width={145}
             />
           </Link>
           <p className="max-w-xs text-xs leading-5">
@@ -89,7 +89,7 @@ const Footer: FC = () => {
 
         {columns.map((column) => (
           <nav aria-label={column.title} key={column.title}>
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-200">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white">
               {column.title}
             </h2>
             <ul className="space-y-2">
@@ -116,14 +116,14 @@ const Footer: FC = () => {
         ))}
 
         <div>
-          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-200">
+          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white">
             Feedback
           </h2>
           <p className="mb-3 text-xs leading-5">
             Something missing or wrong? We would love to hear from you.
           </p>
           <a
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-xs font-medium text-white transition-colors hover:border-brand-teal hover:text-white"
             href={FEEDBACK_URL}
             rel="noopener noreferrer"
             target="_blank"
@@ -134,7 +134,7 @@ const Footer: FC = () => {
         </div>
       </div>
 
-      <div className="border-t border-slate-800">
+      <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-5 text-xs sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <span>© {new Date().getFullYear()} ELIXIR On-Cloud · Apache-2.0</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

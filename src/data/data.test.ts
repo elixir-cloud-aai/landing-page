@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type {
@@ -353,5 +353,26 @@ describe('project.json', () => {
     expect([project.url, project.links.live, project.links.website]).toEqual(
       Array(3).fill(GA4GH_DRIVER_PROJECT_URL),
     );
+  });
+});
+
+describe('Data files', () => {
+  // Every site-relative image path in src/data/*.json, e.g. a project cover
+  it('point only at images that exist in public/', () => {
+    const dir = join(process.cwd(), 'src/data');
+    const paths = readdirSync(dir)
+      .filter((name) => name.endsWith('.json'))
+      .flatMap((name) =>
+        [
+          ...readFileSync(join(dir, name), 'utf8').matchAll(
+            /"(\/[^"]+\.(?:png|jpe?g|svg|webp|gif|ico))"/gi,
+          ),
+        ].map(([, path]) => `${name}: ${path}`),
+      );
+    expect(paths.length).toBeGreaterThan(0);
+    paths.forEach((entry) => {
+      const path = entry.slice(entry.indexOf(': ') + 2);
+      expect(publicFile(path), entry).toBe(true);
+    });
   });
 });

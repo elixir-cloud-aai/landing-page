@@ -11,7 +11,7 @@ import type { Service } from './types';
 export function StatusBadge({ status }: { status: Service['status'] }) {
   if (status === 'Live') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-0.5 text-[11px] font-semibold text-green-700 dark:text-green-300">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-0.5 text-[11px] font-semibold text-foreground">
         <span className="relative flex h-2 w-2">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60 motion-reduce:hidden" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
@@ -22,7 +22,7 @@ export function StatusBadge({ status }: { status: Service['status'] }) {
   }
   if (status === 'Onboarding') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-warning/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-warning/15 px-2.5 py-0.5 text-[11px] font-semibold text-foreground">
         <Clock className="h-3 w-3" />
         Onboarding
       </span>

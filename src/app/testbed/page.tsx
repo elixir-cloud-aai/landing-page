@@ -67,9 +67,7 @@ export default function TestbedPage() {
         title={
           <>
             ELIXIR On-Cloud&apos;s{' '}
-            <span className="bg-gradient-to-r from-elixirgreen via-teal-500 to-elixirblue bg-clip-text text-transparent">
-              Testbed
-            </span>
+            <span className="headline-highlight">Testbed</span>
           </>
         }
       />

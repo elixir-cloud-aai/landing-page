@@ -5,6 +5,7 @@ import NavBar from '@/components/navbar';
 import { BRAND_RELEASES_URL, DOCS_HUB_URL } from '@/lib/site';
 import FundingPage from './funding/page';
 import PrivacyPage from './privacy/page';
+import TestbedPage from './testbed/page';
 import ToolkitPage from './toolkit/page';
 import TrustPage from './trust/page';
 import ProjectsPage from './projects/page';
@@ -69,8 +70,54 @@ describe('NavBar', () => {
       '/trust',
     );
     expect(nav.getByRole('link', { name: 'Testbed' })).toHaveClass(
-      'text-primary',
+      'bg-muted',
+      'text-foreground',
     );
+  });
+});
+
+describe('NavBar logo', () => {
+  it('is the lockup, day in light mode and night in dark mode', () => {
+    render(
+      <NavBar
+        mounted
+        setShowBanner={() => {}}
+        showBanner={false}
+        theme="light"
+        toggleDarkMode={() => {}}
+      />,
+    );
+    const sources = screen
+      .getAllByAltText('ELIXIR On-Cloud')
+      .map((logo) => [logo.getAttribute('src'), logo.className]);
+    expect(sources).toEqual(
+      expect.arrayContaining([
+        [
+          expect.stringContaining('lockup-day-trimmed.png'),
+          expect.stringContaining('dark:hidden'),
+        ],
+        [
+          expect.stringContaining('lockup-night-trimmed.png'),
+          expect.stringContaining('dark:block'),
+        ],
+      ]),
+    );
+  });
+});
+
+// The three pillars: the brand's headline highlight on their name
+describe.each([
+  ['Toolkit', ToolkitPage],
+  ['Trust', TrustPage],
+  ['Testbed', TestbedPage],
+])('%s page title', (name, Page) => {
+  it('highlights the pillar', () => {
+    render(<Page />);
+    expect(
+      screen
+        .getByRole('heading', { level: 1 })
+        .querySelector('.headline-highlight'),
+    ).toHaveTextContent(new RegExp(`^${name}$`));
   });
 });
 
@@ -81,6 +128,15 @@ describe('Footer', () => {
     within(screen.getByRole('navigation', { name }))
       .getAllByRole('link')
       .map((link) => link.textContent?.trim());
+
+  it('shows the night lockup on its royal blue background', () => {
+    const { container } = render(<Footer />);
+    expect(container.querySelector('footer')).toHaveClass('bg-brand-royal');
+    expect(screen.getByAltText('ELIXIR On-Cloud')).toHaveAttribute(
+      'src',
+      expect.stringContaining('lockup-night-trimmed.png'),
+    );
+  });
 
   it('aligns Explore with the header and leaves out News', () => {
     render(<Footer />);
@@ -116,5 +172,20 @@ describe('Footer', () => {
     expect(
       screen.getByRole('button', { name: 'Cookie settings' }),
     ).toBeInTheDocument();
+  });
+});
+
+describe('Projects page', () => {
+  // Covers from the brand kit are logos: shown whole on paper, not cropped
+  it('shows brand kit covers whole', () => {
+    render(<ProjectsPage />);
+    const covers = screen
+      .getAllByRole('img')
+      .filter((img) => img.getAttribute('src')?.startsWith('/brand/'));
+    expect(covers.length).toBeGreaterThan(0);
+    covers.forEach((img) => {
+      expect(img).toHaveClass('object-contain', 'bg-brand-paper');
+      expect(img).not.toHaveClass('object-cover');
+    });
   });
 });

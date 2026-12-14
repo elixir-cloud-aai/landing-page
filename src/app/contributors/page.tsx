@@ -129,8 +129,8 @@ export default function ContributorsPage() {
       {/* Ambient background */}
       {/* <div className="pointer-events-none fixed inset-0 -z-10">
         <div className="absolute left-1/2 top-[-18rem] h-[38rem] w-[38rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute right-[-12rem] top-[35%] h-[28rem] w-[28rem] rounded-full bg-blue-500/10 blur-3xl" />
-        <div className="absolute bottom-[-15rem] left-[-10rem] h-[30rem] w-[30rem] rounded-full bg-violet-500/10 blur-3xl" />
+        <div className="absolute right-[-12rem] top-[35%] h-[28rem] w-[28rem] rounded-full bg-brand-teal/10 blur-3xl" />
+        <div className="absolute bottom-[-15rem] left-[-10rem] h-[30rem] w-[30rem] rounded-full bg-brand-orange/10 blur-3xl" />
       </div> */}
 
       {/* Hero */}
@@ -151,7 +151,7 @@ export default function ContributorsPage() {
               {/* Heading */}
               <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
                 Meet the people
-                <span className="mt-1 block bg-gradient-to-r from-red-500 via-green-500 to-yellow-300 bg-clip-text font-extrabold text-transparent">
+                <span className="headline-highlight mt-1 block font-extrabold">
                   behind the work.
                 </span>
               </h1>
@@ -187,13 +187,13 @@ export default function ContributorsPage() {
             {/* RIGHT — Globe */}
             <div className="relative flex h-[480px] items-center justify-center lg:h-[620px]">
               {/* Ambient glow */}
-              <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/[0.08] blur-[100px]" />
+              <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-teal/[0.08] blur-[100px]" />
 
               {/* Globe */}
               <div className="relative z-10 h-full w-full">
                 <Globe3D
                   config={{
-                    atmosphereColor: '#4da6ff',
+                    atmosphereColor: '#2AABBF',
                     atmosphereIntensity: 20,
                     bumpScale: 5,
                     autoRotateSpeed: 0.3,
@@ -426,12 +426,12 @@ function ContributorListItem({
                 width={44}
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-primary/10 text-xs font-bold text-primary">
+              <div className="flex h-full w-full items-center justify-center bg-primary/10 text-xs font-bold text-foreground">
                 {initials(person.name)}
               </div>
             )}
           </div>
-          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-card bg-emerald-500" />
+          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-card bg-success" />
         </div>
 
         <div className="min-w-0">
@@ -494,7 +494,7 @@ function ContributorCard({
         'border-border bg-card shadow-sm',
         'transition-all duration-500 hover:-translate-y-2 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/20',
         highlighted && [
-          'border-primary ring-2 ring-primary/60 shadow-[0_0_40px_rgba(59,130,246,0.35)] bg-primary/[0.08]',
+          'border-primary ring-2 ring-primary/60 shadow-[0_0_40px_rgba(42,171,191,0.35)] bg-primary/[0.08]',
         ],
       )}
       role="article"
@@ -517,17 +517,17 @@ function ContributorCard({
                   width={64}
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-primary/15 text-base font-bold text-primary">
+                <div className="flex h-full w-full items-center justify-center bg-primary/15 text-base font-bold text-foreground">
                   {initials(person.name)}
                 </div>
               )}
             </div>
-            <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-background bg-emerald-500 shadow-sm" />
+            <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-background bg-success shadow-sm" />
           </div>
 
           {/* Names wrap rather than being cut off */}
           <div className="min-w-0">
-            <h3 className="break-words text-lg font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary">
+            <h3 className="break-words text-lg font-bold leading-snug tracking-tight text-foreground decoration-brand-teal decoration-2 underline-offset-4 transition-colors group-hover:text-link group-hover:underline">
               {person.name}
             </h3>
             <div className="mt-0.5">
@@ -545,7 +545,7 @@ function ContributorCard({
             <div className="flex flex-wrap gap-1.5">
               {roles.map((role) => (
                 <Badge
-                  className="rounded-lg border-border bg-muted px-2.5 py-1 text-xs font-normal text-muted-foreground/90 transition-colors group-hover:border-primary/20"
+                  className="rounded-lg border-border bg-muted px-2.5 py-1 text-xs font-normal text-muted-foreground transition-colors group-hover:border-primary/20"
                   data-testid="role"
                   key={role}
                   variant="outline"
@@ -600,7 +600,7 @@ function Markers({ person }: { person: Contributor }) {
     <div className="flex shrink-0 items-center gap-1.5">
       {markers.map(({ label, Icon }) => (
         <Badge
-          className="flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-gradient-to-r from-primary/20 to-purple-500/20 px-3 py-1 text-xs font-bold text-primary shadow-sm"
+          className="flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-gradient-to-r from-primary/20 to-brand-orange/20 px-3 py-1 text-xs font-bold text-foreground shadow-sm"
           key={label}
           variant="secondary"
         >
@@ -613,7 +613,7 @@ function Markers({ person }: { person: Contributor }) {
 }
 
 const linkClass =
-  'flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:bg-primary/10 hover:text-primary hover:border-primary/30 transition-all';
+  'flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:bg-primary/10 hover:text-foreground hover:border-primary/30 transition-all';
 
 function ContactLinks({ person }: { person: Contributor }) {
   return (
