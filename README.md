@@ -18,9 +18,9 @@
 The source of the website of [ELIXIR On-Cloud][website]: a Toolkit of
 standards-based products and architecture patterns for federated analytics in
 biomedical research, healthcare and beyond, the Trust they build on (open
-standards for authentication and authorisation, and the identity providers),
+standards and trusted providers for identity, access, accounting and audit),
 and a Testbed, a live federation across ELIXIR Nodes and partners to try them
-on. ELIXIR On-Cloud is a [Driver Project][ga4gh-driver-projects] of the Global
+on. ELIXIR On-Cloud is a [Driver Project][ga4gh-driver-project] of the Global
 Alliance for Genomics and Health (GA4GH), governed by the ELIXIR Compute
 Platform; the website presents its Toolkit, Trust and Testbed, projects,
 contributors and funders.
@@ -119,6 +119,13 @@ page filters by both, and by "ELIXIR On-Cloud products" (all that aren't
 partner products). Each stat in its header opens the listing with its
 filters set.
 
+The home page's texts are those of the promotion materials (the wording
+sheet of the [brand kit][brand-kit]): the positioning line, the mission as
+the headline, "Federating" with the animated words Trust, Discovery,
+Orchestration and Governance, the vision as the subtitle, and the four
+commitments with their qualifiers. Change them there first, then here
+(`src/components/home/index.tsx`). The site claims nothing about FAIR.
+
 Every page sets its own title and description for search engines and link
 previews: in the `metadata` export of its `page.tsx`, or of the route's
 `layout.tsx` for pages that are client components (`'use client'`). Titles
@@ -168,7 +175,7 @@ token pairs used together reach the WCAG contrast for text (4.5:1).
 | Grey       | `#4D4848` | body text                                      | body text (`text-muted-foreground`) / –                                       |
 | Orange     | `#F47D20` | action, highlights, figures; never small text  | underline of headline highlights, warnings / highlight text, warnings         |
 | Teal       | `#2AABBF` | federation, Compute category, links and arrows | "live" and success marks / primary buttons, links, focus ring, highlight text |
-| Olive      | `#BEBF32` | sparingly (ELIXIR accent)                      | sparingly / one of the FAIR words                                             |
+| Olive      | `#BEBF32` | sparingly (ELIXIR accent)                      | sparingly / one of the animated words on the home page                        |
 | Paper      | `#FAF9F6` | light content areas                            | page background / –                                                           |
 | Tint       | `#EEF2F4` | cards on paper                                 | cards and popovers / –                                                        |
 | Muted      | `#8A9BA6` | captions on paper                              | decorative lines and marks, terminal comments                                 |
@@ -179,9 +186,9 @@ reason:
 
 - Orange, teal and olive have less than 3:1 on light backgrounds, so they are
   text colours only on dark backgrounds. In light mode, links, primary
-  buttons and the focus ring are royal blue, the FAIR words on the home page
-  are royal blue, and highlighted headline words (`.headline-highlight`) are
-  royal blue with an orange underline.
+  buttons and the focus ring are royal blue, the animated words on the home
+  page are royal blue, and highlighted headline words (`.headline-highlight`)
+  are royal blue with an orange underline.
 - Muted (`#8A9BA6`) has 2.8:1 on paper, too little for captions; captions on
   paper are grey.
 - Muted areas, chips, placeholders and hover states are the 25 % tint of
@@ -215,6 +222,13 @@ licence (the logos are trademarks of ELIXIR, `LicenseRef-ELIXIR-Trademark.txt`):
 
 Never recolour, stretch or convert the logo files; take other variants or
 sizes from the release ZIP.
+
+**Icons:** the commitments on the home page use the commitment icons of the
+brand kit ([v1.1.0][brand-kit]: `open`, `standards`, `vendor`, `agent`; CC BY
+4.0, © ELIXIR On-Cloud), with the same paths, drawn in `currentColor` so that
+they take the palette colour of the theme: royal blue in light mode, teal in
+dark mode, both colours the kit ships the icons in
+([`src/components/home/commitment-icons.tsx`](src/components/home/commitment-icons.tsx)).
 
 **Web exception, lockup size:** the kit's minimum width for the lockup is
 300 px. The site shows it smaller: about 159 px wide (44 px high) in the
@@ -461,5 +475,5 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [brand-kit]: https://github.com/elixir-cloud-aai/brand/releases/tag/v1.1.0
 [contributors]: https://elixir-on.cloud/contributors
 [elixir-brand]: https://elixir-europe.org/sites/default/files/documents/elixir-brand-guidelines-2025.pdf
-[ga4gh-driver-projects]: https://www.ga4gh.org/our-community/driver-projects/
+[ga4gh-driver-project]: https://www.ga4gh.org/driver_project/elixir-cloud-and-aai/
 [website]: https://elixir-on.cloud/
