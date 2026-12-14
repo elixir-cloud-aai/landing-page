@@ -27,6 +27,7 @@ interface NavbarProps {
 // online but out of the navigation until there is more to show.
 const links = [
   { name: 'Toolkit', path: '/toolkit' },
+  { name: 'Trust', path: '/trust' },
   { name: 'Testbed', path: '/testbed' },
 ];
 

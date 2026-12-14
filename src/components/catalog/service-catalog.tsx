@@ -2,17 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  BookOpen,
-  Check,
-  Clock,
-  ExternalLink,
-  Globe,
-  Package,
-} from 'lucide-react';
-import { FaGithub, FaGitlab } from 'react-icons/fa6';
-import { cn } from '@/lib/utils';
-import { isGitlabUrl, Monogram, OwnerChip } from './shared';
+import { Clock, ExternalLink, Globe, Package } from 'lucide-react';
+import { InfoCard } from './info-card';
+import { linkButton, OwnerChip, primaryButton } from './shared';
 import type { Service } from './types';
 
 export function StatusBadge({ status }: { status: Service['status'] }) {
@@ -38,69 +30,47 @@ export function StatusBadge({ status }: { status: Service['status'] }) {
   return null;
 }
 
-const linkButton =
-  'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted';
-
 export function ServiceCard({ service }: { service: Service }) {
-  const repoIsGitlab = isGitlabUrl(service.repoUrl);
+  const hasFooter = service.owners.length > 0 || service.nodes.length > 0;
 
   return (
-    <article
-      className={cn(
-        'flex min-w-0 scroll-mt-28 flex-col [overflow-wrap:anywhere] rounded-2xl border bg-card text-card-foreground shadow-sm transition-[border-color,box-shadow] duration-200 hover:shadow-lg target:ring-2 target:ring-primary/30',
-        service.status === 'Onboarding'
-          ? 'border-dashed hover:border-warning/50'
-          : 'hover:border-primary/40',
-      )}
-      id={service.id}
-    >
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-start gap-4">
-          <Monogram name={service.name} />
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <h3 className="text-lg font-semibold tracking-tight">
-                {service.name}
-              </h3>
-              <StatusBadge status={service.status} />
-            </div>
-            <p className="mt-0.5 text-sm font-medium text-primary">
-              {service.tagline}
-            </p>
-          </div>
-        </div>
-
-        <p className="mt-4 text-sm leading-6 text-muted-foreground">
-          {service.blurb}
-        </p>
-
-        {!!service.features.length && (
-          <ul className="mt-5 space-y-2">
-            {service.features.slice(0, 3).map((feature) => (
-              <li className="flex items-start gap-2.5 text-sm" key={feature}>
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />
-                <span className="min-w-0 leading-5 text-foreground/80">
-                  {feature}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {service.relatedProductId && (
-          <Link
-            className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-            href={`/toolkit#${service.relatedProductId}`}
+    <InfoCard
+      action={
+        service.deploymentUrl ? (
+          <a
+            className={primaryButton}
+            href={service.deploymentUrl}
+            rel="noopener noreferrer"
+            target="_blank"
           >
-            <Package className="h-4 w-4" />
-            About the software
-          </Link>
-        )}
-
-        {/* Pushes the owner down, in line across the cards of a row */}
-        <div aria-hidden="true" className="min-h-5 flex-1" />
-        {(service.owners.length > 0 || service.nodes.length > 0) && (
-          <div className="border-t pt-4">
+            <Globe className="h-4 w-4" />
+            Open service
+            <ExternalLink className="h-3 w-3 opacity-70" />
+          </a>
+        ) : service.trackingUrl ? (
+          <a
+            className={linkButton}
+            href={service.trackingUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <Clock className="h-4 w-4" />
+            Track deployment
+          </a>
+        ) : (
+          <span className="text-xs text-muted-foreground">
+            Public endpoint coming soon
+          </span>
+        )
+      }
+      badge={<StatusBadge status={service.status} />}
+      blurb={service.blurb}
+      dashed={service.status === 'Onboarding'}
+      docsUrl={service.docsUrl}
+      features={service.features}
+      footer={
+        hasFooter && (
+          <>
             {service.owners.length > 0 && (
               <>
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -132,68 +102,24 @@ export function ServiceCard({ service }: { service: Service }) {
                 {node.name}
               </a>
             ))}
-          </div>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2 border-t px-6 py-4">
-        {service.deploymentUrl ? (
-          <a
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-            href={service.deploymentUrl}
-            rel="noopener noreferrer"
-            target="_blank"
+          </>
+        )
+      }
+      id={service.id}
+      name={service.name}
+      related={
+        service.relatedProductId && (
+          <Link
+            className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            href={`/toolkit#${service.relatedProductId}`}
           >
-            <Globe className="h-4 w-4" />
-            Open service
-            <ExternalLink className="h-3 w-3 opacity-70" />
-          </a>
-        ) : service.trackingUrl ? (
-          <a
-            className={linkButton}
-            href={service.trackingUrl}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <Clock className="h-4 w-4" />
-            Track deployment
-          </a>
-        ) : (
-          <span className="text-xs text-muted-foreground">
-            Public endpoint coming soon
-          </span>
-        )}
-        <div className="ml-auto flex gap-2">
-          {service.docsUrl && (
-            <a
-              aria-label={`${service.name} documentation`}
-              className={linkButton}
-              href={service.docsUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <BookOpen className="h-4 w-4" />
-              Docs
-            </a>
-          )}
-          {service.repoUrl && (
-            <a
-              aria-label={`${service.name} source code`}
-              className={linkButton}
-              href={service.repoUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {repoIsGitlab ? (
-                <FaGitlab className="h-4 w-4" />
-              ) : (
-                <FaGithub className="h-4 w-4" />
-              )}
-              Code
-            </a>
-          )}
-        </div>
-      </div>
-    </article>
+            <Package className="h-4 w-4" />
+            About the software
+          </Link>
+        )
+      }
+      repoUrl={service.repoUrl}
+      tagline={service.tagline}
+    />
   );
 }

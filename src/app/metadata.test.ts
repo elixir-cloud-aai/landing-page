@@ -9,6 +9,7 @@ import * as privacy from './privacy/page';
 import * as projects from './projects/page';
 import * as testbed from './testbed/page';
 import * as toolkit from './toolkit/page';
+import * as trust from './trust/page';
 
 // The metadata of every route, from its page or, for client-side pages, from
 // the route's layout.
@@ -21,6 +22,7 @@ const routes: [string, Metadata][] = [
   ['/projects', projects.metadata],
   ['/testbed', testbed.metadata],
   ['/toolkit', toolkit.metadata],
+  ['/trust', trust.metadata],
 ];
 
 // Every route of the app, from its page.tsx files

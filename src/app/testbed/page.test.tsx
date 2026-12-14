@@ -1,10 +1,18 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { ElixirNode } from '@/components/catalog/types';
 import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
+import { redirectFromHash } from '@/lib/hash-redirect';
 import { CONTACT_EMAIL } from '@/lib/site';
 import TestbedPage, { metadata } from './page';
+
+// Spy on the redirect; the real one still runs (and does nothing without
+// the #aaai hash).
+vi.mock('@/lib/hash-redirect', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/hash-redirect')>();
+  return { redirectFromHash: vi.fn(actual.redirectFromHash) };
+});
 
 const nodes = nodesData.nodes as ElixirNode[];
 
@@ -113,13 +121,12 @@ describe('Testbed page', () => {
     );
     expect(stats).toEqual([
       ['Core services', '2'],
-      ['AAAI providers', '1'],
       ['Nodes', String(nodes.length)],
     ]);
     expect(nodes).toHaveLength(5);
   });
 
-  it('has the three sections in order', () => {
+  it('has the two sections in order', () => {
     render(<TestbedPage />);
     // The labelled sections, i.e. without the feedback note at the end
     expect(
@@ -127,7 +134,36 @@ describe('Testbed page', () => {
         .getAllByRole('region')
         .map((section) => section.getAttribute('aria-labelledby'))
         .map((id) => document.getElementById(id!)!.textContent),
-    ).toEqual(['Core services', 'AAAI providers', 'Nodes']);
+    ).toEqual(['Core services', 'Nodes']);
+  });
+
+  // The AAAI providers moved to the Trust page
+  it('no longer shows the AAAI providers', () => {
+    const { container } = render(<TestbedPage />);
+    expect(container.querySelector('#aaai')).toBeNull();
+    expect(container).not.toHaveTextContent(/AAAI|Life Science Login logo/);
+    expect(screen.queryByText('Provider liaison')).toBeNull();
+  });
+
+  // Old links and bookmarks to /testbed#aaai go to the providers on Trust
+  it('sends the old #aaai anchor to the Trust page', () => {
+    render(<TestbedPage />);
+    expect(redirectFromHash).toHaveBeenCalledWith(
+      window.location,
+      '#aaai',
+      '/trust#aaai',
+    );
+  });
+
+  // Also when the hash changes without a page load
+  it('checks the anchor again when the hash changes', () => {
+    const { unmount } = render(<TestbedPage />);
+    vi.mocked(redirectFromHash).mockClear();
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(redirectFromHash).toHaveBeenCalledTimes(1);
+    unmount();
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(redirectFromHash).toHaveBeenCalledTimes(1);
   });
 
   it('no longer links Node services to the removed Services page', () => {
@@ -136,45 +172,11 @@ describe('Testbed page', () => {
   });
 });
 
-describe('Testbed page: AAAI providers', () => {
-  it('shows Life Science Login like a Node, with its liaison', () => {
+describe('Testbed page: card heights', () => {
+  // One height for all Node cards; the core service cards are another type
+  it('marks the Node cards, not the core service cards', () => {
     render(<TestbedPage />);
-    const cards = region('AAAI providers').getAllByRole('article');
-    expect(cards).toHaveLength(1);
-    const card = within(cards[0]);
-    expect(card.getByRole('heading', { level: 3 })).toHaveTextContent(
-      'Life Science Login',
-    );
-    expect(card.getByAltText('Life Science Login logo')).toHaveAttribute(
-      'src',
-      expect.stringContaining('ls-login.png'),
-    );
-    expect(card.getByAltText('Flag of European Union')).toHaveAttribute(
-      'src',
-      expect.stringContaining('eu.svg'),
-    );
-    expect(card.getByText('Life Science-RI')).toBeInTheDocument();
-    expect(card.getByText('Live')).toBeInTheDocument();
-    expect(card.getByText('Provider liaison')).toBeInTheDocument();
-    expect(card.getByText('Jan Pavlíček')).toBeInTheDocument();
-    expect(
-      card.getByRole('link', { name: 'lifescience-ri.eu' }),
-    ).toHaveAttribute('href', 'https://lifescience-ri.eu/');
-    expect(card.getByRole('link', { name: 'Contact' })).toHaveAttribute(
-      'href',
-      'mailto:cloud-service@elixir-europe.org',
-    );
-  });
-
-  // One height for all cards of the Node type, in both sections; the core
-  // service cards are another type
-  it('gives the provider and Node cards one height', () => {
-    render(<TestbedPage />);
-    const marked = [
-      ...region('AAAI providers').getAllByRole('article'),
-      ...nodeCards(),
-    ];
-    marked.forEach((card) =>
+    nodeCards().forEach((card) =>
       expect(card).toHaveAttribute('data-same-height', 'node-card'),
     );
     coreCards().forEach((card) =>
@@ -182,11 +184,10 @@ describe('Testbed page: AAAI providers', () => {
     );
   });
 
-  it('keeps "Node liaison" on the Node cards', () => {
+  it('labels the liaisons of the Nodes as "Node liaison"', () => {
     render(<TestbedPage />);
     nodes.forEach((node) => {
       const card = within(cardFor(node));
-      expect(card.queryByText('Provider liaison')).toBeNull();
       if (node.liaison) {
         expect(card.getByText('Node liaison')).toBeInTheDocument();
       }

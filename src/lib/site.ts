@@ -4,6 +4,8 @@ export const DOCS_HUB_URL = 'https://docs.elixir-on.cloud/';
 // but deeper paths need the prefix
 export const DOCS_OPERATORS_URL =
   'https://docs.elixir-on.cloud/en/latest/operators/';
+export const DOCS_POLICIES_URL =
+  'https://docs.elixir-on.cloud/en/latest/operators/policies/';
 export const WEBSITE_REPO_URL =
   'https://github.com/elixir-cloud-aai/landing-page';
 export const FEEDBACK_URL =
