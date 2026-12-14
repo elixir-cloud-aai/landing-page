@@ -8,32 +8,53 @@ import { MorphingText } from '../ui/morphing-text';
 import Globe3D from '../ui/globe-lazy';
 import { contributorMarkers } from '@/lib/contributor-markers';
 import { DOCS_HUB_URL, GA4GH_DRIVER_PROJECT_URL } from '@/lib/site';
+import {
+  AgentIcon,
+  OpenIcon,
+  StandardsIcon,
+  VendorIcon,
+} from './commitment-icons';
 
-const TAG_LINES = [
-  'Standards first and cloud native.',
-  'Free and open source forever (Apache 2.0).',
-  'Reference federation across ELIXIR Nodes and partners.',
+// The four commitments of the brand kit, in its order (2 x 2: Open-source and
+// Standards-based first), with their qualifiers and icons
+const COMMITMENTS = [
+  {
+    title: 'Open-source',
+    qualifier: 'permissive · no copyleft',
+    Icon: OpenIcon,
+  },
+  {
+    title: 'Standards-based',
+    qualifier: 'GA4GH · OIDC/OAuth',
+    Icon: StandardsIcon,
+  },
+  {
+    title: 'Vendor-agnostic',
+    qualifier: 'any cloud · any implementation',
+    Icon: VendorIcon,
+  },
+  {
+    title: 'Agent-ready',
+    qualifier: 'open specs · discoverable services',
+    Icon: AgentIcon,
+  },
 ];
 
+// "Federating" stays; the words after it morph. "Federating", not
+// "Federated": the federation is work in progress.
 const texts = [
-  <span className="text-brand-royal dark:text-brand-orange" key="findable">
-    Findable
+  <span className="text-brand-royal dark:text-brand-orange" key="trust">
+    Trust
   </span>,
-  <span className="text-brand-royal dark:text-brand-teal" key="accessible">
-    Accessible
+  <span className="text-brand-royal dark:text-brand-teal" key="discovery">
+    Discovery
   </span>,
-  <span className="text-brand-royal dark:text-brand-olive" key="interoperable">
-    Interoperable
+  <span className="text-brand-royal dark:text-brand-olive" key="orchestration">
+    Orchestration
   </span>,
-  <span className="text-brand-royal dark:text-white" key="reusable">
-    Reusable
+  <span className="text-brand-royal dark:text-white" key="governance">
+    Governance
   </span>,
-  <div className="flex" key="fair">
-    <span className="text-brand-royal dark:text-brand-orange">F</span>
-    <span className="text-brand-royal dark:text-brand-teal">A</span>
-    <span className="text-brand-royal dark:text-brand-olive">I</span>
-    <span className="text-brand-royal dark:text-white">R</span>
-  </div>,
 ];
 
 // Defined once so the globe doesn't get a new config object on every render.
@@ -50,10 +71,14 @@ const secondaryCta =
 const primaryCta =
   'inline-flex items-center justify-center rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/90';
 
+// "Federating" and the morphing words share one size
+const federatingSize =
+  'text-[clamp(2.7rem,8vw,6.5rem)] font-semibold tracking-[-0.08em] lg:text-[7rem]';
+
 const Home: FC = () => {
   const renderTextLoop = () => (
     <MorphingText
-      className="text-[clamp(2.7rem,8vw,6.5rem)] text-left font-semibold tracking-[-0.08em] md:h-28 lg:text-[7rem]"
+      className={cn(federatingSize, 'text-left md:h-28')}
       texts={texts}
     />
   );
@@ -82,16 +107,25 @@ const Home: FC = () => {
                 </div>
 
                 <div className="mt-8 space-y-6">
-                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground sm:tracking-[0.35em]">
-                    FAIR data infrastructure for life sciences
+                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                    A service of the ELIXIR Compute Platform · GA4GH Driver
+                    Project
                   </p>
-                  <h1 className="max-w-4xl break-words text-[2.5rem] font-semibold leading-[0.95] tracking-[-0.05em] sm:text-5xl sm:tracking-[-0.07em] text-heading md:text-7xl lg:text-[5.8rem]">
-                    Making Cloud Infrastructure for the Life Sciences
-                    <span className="mt-5 block">{renderTextLoop()}</span>
+                  {/* The mission, then "Federating" with the morphing words
+                      in display size */}
+                  <h1 className="max-w-4xl break-words text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.04em] text-heading sm:text-5xl md:text-6xl">
+                    Blueprints for standards-based compute federation in the
+                    life sciences
+                    <span
+                      className={cn(federatingSize, 'mt-8 block leading-[1]')}
+                    >
+                      Federating
+                    </span>
+                    <span className="block">{renderTextLoop()}</span>
                   </h1>
                   <p className="max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
-                    A framework of services, tools, patterns and standards for
-                    securely federating your research infrastructures.
+                    Analyses travel to the data, wherever it lives – and its
+                    owners stay in control.
                   </p>
                 </div>
 
@@ -140,7 +174,7 @@ const Home: FC = () => {
 
         <ZoomIn>
           <section className="pb-8 pt-12 md:pt-16">
-            <div className="grid gap-8 rounded-2xl bg-card/85 border border-border p-6 dark:border-white/10 dark:bg-brand-royal-deep/70 dark:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.75)] md:p-10 lg:grid-cols-[1.25fr_0.75fr] dark:border-white/10 dark:bg-brand-royal-deep/60">
+            <div className="grid gap-8 rounded-2xl bg-card/85 border border-border p-6 dark:border-white/10 dark:bg-brand-royal-deep/70 dark:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.75)] md:p-10 lg:grid-cols-[1.1fr_0.9fr] dark:border-white/10 dark:bg-brand-royal-deep/60">
               <div className="space-y-5">
                 {/* No title: it would repeat the page */}
                 <h2 className="text-sm font-medium uppercase tracking-[0.32em] text-link">
@@ -177,16 +211,25 @@ const Home: FC = () => {
                 </a>
               </div>
 
-              <div className="grid gap-3 self-center text-sm text-muted-foreground">
-                {TAG_LINES.map((line) => (
-                  <div
-                    className="rounded-2xl border border-border bg-muted px-5 py-4 dark:border-white/10 dark:bg-white/5"
-                    key={line}
+              <ul
+                aria-label="Commitments"
+                className="grid gap-3 self-center sm:grid-cols-2"
+              >
+                {COMMITMENTS.map(({ title, qualifier, Icon }) => (
+                  <li
+                    className="flex gap-3 rounded-2xl border border-border bg-muted px-5 py-4 dark:border-white/10 dark:bg-white/5"
+                    key={title}
                   >
-                    {line}
-                  </div>
+                    <Icon className="mt-0.5 h-6 w-6 shrink-0 text-heading dark:text-brand-teal" />
+                    <div>
+                      <p className="font-semibold text-heading">{title}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {qualifier}
+                      </p>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </section>
         </ZoomIn>
