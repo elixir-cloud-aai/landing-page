@@ -14,6 +14,12 @@ export const DISCUSSIONS_URL =
   'https://github.com/elixir-cloud-aai/elixir-cloud-aai/discussions';
 export const GA4GH_DRIVER_PROJECT_URL =
   'https://www.ga4gh.org/driver_project/elixir-cloud-and-aai-for-human-data/';
+/**
+ * Releases of the promotion materials (flyer, poster, slide deck and brand
+ * kit): the releases page, not a fixed tag, so the link follows new releases.
+ */
+export const BRAND_RELEASES_URL =
+  'https://github.com/elixir-cloud-aai/brand/releases';
 export const CONTACT_EMAIL = 'cloud-service@elixir-europe.org';
 export const SLACK_URL =
   'https://join.slack.com/t/elixir-cloud/shared_invite/zt-1uvebyx1e-NcC0Hof2guT9df~haBdQaw';
