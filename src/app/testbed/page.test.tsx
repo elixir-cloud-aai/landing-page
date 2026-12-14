@@ -155,6 +155,17 @@ describe('Testbed page', () => {
     );
   });
 
+  // Also when the hash changes without a page load
+  it('checks the anchor again when the hash changes', () => {
+    const { unmount } = render(<TestbedPage />);
+    vi.mocked(redirectFromHash).mockClear();
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(redirectFromHash).toHaveBeenCalledTimes(1);
+    unmount();
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(redirectFromHash).toHaveBeenCalledTimes(1);
+  });
+
   it('no longer links Node services to the removed Services page', () => {
     const { container } = render(<TestbedPage />);
     expect(container.querySelector('a[href^="/services"]')).toBeNull();
