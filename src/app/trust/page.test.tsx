@@ -64,9 +64,16 @@ describe('Trust page: AAAI standards', () => {
     ).toEqual(standards.map((standard) => standard.name));
   });
 
-  it('includes the standards the issue asks for', () => {
+  it('includes the standards of the issue and those in use today', () => {
     expect(standards.map((standard) => standard.id)).toEqual(
-      expect.arrayContaining(['oidc', 'oauth2', 'authzen', 'tes-authzen']),
+      expect.arrayContaining([
+        'oidc',
+        'oauth2',
+        'jwt-access-tokens',
+        'aarc-g002',
+        'authzen',
+        'tes-authzen',
+      ]),
     );
   });
 
