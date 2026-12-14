@@ -29,8 +29,8 @@ import {
 import { useUrlFilters } from '@/lib/use-url-filters';
 import { cn } from '@/lib/utils';
 
-// The logo of each programme (`category`)
-const LOGOS = Object.fromEntries(
+// Each programme (`category`) by name, for its logo
+const PROGRAMME_BY_NAME = Object.fromEntries(
   PROGRAMMES.map((programme) => [programme.name, programme]),
 );
 
@@ -199,7 +199,7 @@ export default function FundingPage() {
 /* Helper Components */
 
 function FundingCard({ item }: { item: Grant }) {
-  const programme = LOGOS[item.category];
+  const programme = PROGRAMME_BY_NAME[item.category];
   const logo = programme?.logo;
   const type = grantType(item);
 

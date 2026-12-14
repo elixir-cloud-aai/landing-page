@@ -8,9 +8,9 @@ export const HORIZON_EUROPE = 'Horizon Europe';
 export type Programme = typeof ELIXIR | typeof GSOC | typeof HORIZON_EUROPE;
 
 // A grant of the Funding page. `category` is the funding programme ("ELIXIR",
-// "Google Summer of Code" or "Horizon Europe"): the card's title and filter. `funder` is the
-// detailed grant type, e.g. "ELIXIR Strategic Implementation Study", shown
-// under the title when it adds to it.
+// "Google Summer of Code" or "Horizon Europe"): the card's title and
+// filter. `funder` is the detailed grant type, e.g. "ELIXIR Strategic
+// Implementation Study", shown under the title when it adds to it.
 export type Grant = {
   id: string;
   funder: string;
