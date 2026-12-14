@@ -145,9 +145,11 @@ describe('Contributors page', () => {
       screen.getByPlaceholderText('Search contributors...'),
       'Pavel Nikonorov',
     );
-    expect(
-      within(tileOf('Pavel Nikonorov')).getByRole('link', { name: 'Website' }),
-    ).toHaveAttribute('href', 'https://www.jandigitrust.org/');
+    const website = () =>
+      within(tileOf('Pavel Nikonorov')).getByRole('link', { name: 'Website' });
+    expect(website()).toHaveAttribute('href', 'https://www.jandigitrust.org/');
+    await user.click(screen.getByRole('button', { name: 'List view' }));
+    expect(website()).toHaveAttribute('href', 'https://www.jandigitrust.org/');
   });
 
   it('shows no website icon without a website', () => {

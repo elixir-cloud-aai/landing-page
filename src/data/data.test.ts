@@ -214,6 +214,15 @@ describe('funding.json', () => {
 });
 
 describe('contributor.json', () => {
+  // The cards link these by icon
+  it('links GitHub, LinkedIn and websites over https', () => {
+    contributors.forEach((c) => {
+      expectHttpsOrNull(c.github);
+      expectHttpsOrNull(c.linkedin);
+      expectHttpsOrNull(c.website);
+    });
+  });
+
   it('only references images that exist', () => {
     const missing = contributors
       .map((c) => c.image)
