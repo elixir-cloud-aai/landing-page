@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FC } from 'react';
-import { Mail, MessageSquarePlus } from 'lucide-react';
+import { ExternalLink, Mail, MessageSquarePlus } from 'lucide-react';
 import { FaGithub, FaSlack } from 'react-icons/fa6';
 import * as CookieConsentApi from 'vanilla-cookieconsent';
 import {
@@ -30,7 +30,8 @@ const columns = [
       { label: 'Contributors', href: '/contributors' },
       { label: 'Funding', href: '/funding' },
       {
-        label: 'Promotion materials: flyer, poster, slide deck and brand kit',
+        // Flyer, poster, slide deck and brand kit
+        label: 'Promotion materials',
         href: BRAND_RELEASES_URL,
         external: true,
       },
@@ -96,13 +97,15 @@ const Footer: FC = () => {
               {column.links.map((link) => (
                 <li key={link.label}>
                   {link.external ? (
+                    // With the external-link symbol of "Docs" in the header
                     <a
-                      className={linkClass}
+                      className={`${linkClass} inline-flex items-center gap-1`}
                       href={link.href}
                       rel="noopener noreferrer"
                       target="_blank"
                     >
                       {link.label}
+                      <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   ) : (
                     <Link className={linkClass} href={link.href}>

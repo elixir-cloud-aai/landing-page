@@ -122,8 +122,7 @@ describe.each([
 });
 
 describe('Footer', () => {
-  const PROMOTION_MATERIALS =
-    'Promotion materials: flyer, poster, slide deck and brand kit';
+  const PROMOTION_MATERIALS = 'Promotion materials';
   const column = (name: string) =>
     within(screen.getByRole('navigation', { name }))
       .getAllByRole('link')
@@ -162,6 +161,21 @@ describe('Footer', () => {
       'https://github.com/elixir-cloud-aai/brand/releases',
     );
     expect(links[0]).toHaveAttribute('href', BRAND_RELEASES_URL);
+  });
+
+  it('marks external links with the symbol of "Docs" in the header', () => {
+    render(<Footer />);
+    ['Promotion materials', 'Documentation'].forEach((name) => {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link.querySelector('svg.lucide-external-link')).not.toBeNull();
+    });
+    // Links within the site have none
+    expect(
+      screen
+        .getByRole('link', { name: 'Contributors' })
+        .querySelector('svg.lucide-external-link'),
+    ).toBeNull();
   });
 
   it('links the privacy policy and offers cookie settings', () => {
