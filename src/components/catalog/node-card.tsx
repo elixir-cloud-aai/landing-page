@@ -57,7 +57,7 @@ export function NodeCard({
             />
           </div>
         ) : (
-          <span className="text-center text-base font-semibold text-slate-800">
+          <span className="text-center text-base font-semibold text-brand-royal">
             {node.institute ?? node.name}
           </span>
         )}
@@ -82,8 +82,8 @@ export function NodeCard({
             className={cn(
               'shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
               node.status === 'live'
-                ? 'bg-success/15 text-green-700 dark:text-green-300'
-                : 'bg-warning/15 text-amber-700 dark:text-amber-300',
+                ? 'bg-success/15 text-foreground'
+                : 'bg-warning/15 text-foreground',
             )}
           >
             {node.status === 'live' ? 'Live' : 'Onboarding'}
