@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -181,12 +182,37 @@ describe('nodes.json', () => {
 });
 
 describe('funding.json', () => {
+  // Dates from CORDIS, https://cordis.europa.eu/project/id/101131096
+  it('lists ELIXIR-STEERS as CORDIS has it', () => {
+    const steers = funding.find((grant) => grant.project === 'ELIXIR-STEERS');
+    expect(steers).toMatchObject({
+      funder: 'Horizon Europe Research Infrastructures (grant 101131096)',
+      category: 'Horizon Europe',
+      recipients: ['ELIXIR Compute Platform'],
+      startDate: '2024-02-01',
+      endDate: '2027-01-31',
+      formattedDuration: '1 February 2024 - 31 January 2027',
+    });
+  });
+
   it.each(PROGRAMMES.map(({ name, logo }) => [name, logo]))(
     'has the logo of %s',
     (_, logo) => {
       expect(publicFile(logo), logo).toBe(true);
     },
   );
+
+  // The EU emblem must stay the European Commission's official file,
+  // unmodified: its SHA-256 (the "Funded by the European Union" PNG,
+  // English, positive, of the Commission's download centre)
+  it('serves the official EU emblem, unmodified', () => {
+    const file = readFileSync(
+      join(process.cwd(), 'public', 'eu-funded-en.png'),
+    );
+    expect(createHash('sha256').update(file).digest('hex')).toBe(
+      'd075e964f944e97fbc543ef883415da8397a1fe148c324724612109dc7735375',
+    );
+  });
 
   it.each(PROGRAMMES.map(({ name }) => [name]))('has grants of %s', (name) => {
     expect(funding.some((grant) => grant.category === name)).toBe(true);

@@ -29,9 +29,9 @@ import {
 import { useUrlFilters } from '@/lib/use-url-filters';
 import { cn } from '@/lib/utils';
 
-// The logo of each programme (`category`)
-const LOGOS = Object.fromEntries(
-  PROGRAMMES.map(({ name, logo }) => [name, logo]),
+// Each programme (`category`) by name, for its logo
+const PROGRAMME_BY_NAME = Object.fromEntries(
+  PROGRAMMES.map((programme) => [programme.name, programme]),
 );
 
 // One filter per programme, in the order of PROGRAMMES
@@ -199,7 +199,8 @@ export default function FundingPage() {
 /* Helper Components */
 
 function FundingCard({ item }: { item: Grant }) {
-  const logo = LOGOS[item.category];
+  const programme = PROGRAMME_BY_NAME[item.category];
+  const logo = programme?.logo;
   const type = grantType(item);
 
   return (
@@ -214,14 +215,23 @@ function FundingCard({ item }: { item: Grant }) {
         {/* Programme: logo, title and detailed grant type. The logo tile
             stays white, as the logos are made for light backgrounds. */}
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border bg-white p-1.5">
+          <div
+            className={cn(
+              'flex shrink-0 items-center justify-center rounded-xl border bg-white p-1.5',
+              // Logos with lettering: taller, so the lettering stays legible
+              programme?.wide ? 'h-12 w-auto' : 'h-9 w-9',
+            )}
+          >
             {logo && (
               <Image
-                alt={`${item.category} logo`}
-                className="h-full w-full object-contain"
-                height={24}
+                alt={programme?.alt ?? `${item.category} logo`}
+                className={cn(
+                  'h-full object-contain',
+                  programme?.wide ? 'w-auto' : 'w-full',
+                )}
+                height={programme?.wide ? 36 : 24}
                 src={logo}
-                width={24}
+                width={programme?.wide ? 162 : 24}
               />
             )}
           </div>

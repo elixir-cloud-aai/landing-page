@@ -2,14 +2,15 @@ import fundingData from '@/data/funding.json';
 
 export const ELIXIR = 'ELIXIR';
 export const GSOC = 'Google Summer of Code';
+export const HORIZON_EUROPE = 'Horizon Europe';
 
 /** A funding programme: the `category` of a grant. */
-export type Programme = typeof ELIXIR | typeof GSOC;
+export type Programme = typeof ELIXIR | typeof GSOC | typeof HORIZON_EUROPE;
 
-// A grant of the Funding page. `category` is the funding programme ("ELIXIR"
-// or "Google Summer of Code"): the card's title and filter. `funder` is the
-// detailed grant type, e.g. "ELIXIR Strategic Implementation Study", shown
-// under the title when it adds to it.
+// A grant of the Funding page. `category` is the funding programme ("ELIXIR",
+// "Google Summer of Code" or "Horizon Europe"): the card's title and
+// filter. `funder` is the detailed grant type, e.g. "ELIXIR Strategic
+// Implementation Study", shown under the title when it adds to it.
 export type Grant = {
   id: string;
   funder: string;
@@ -22,10 +23,26 @@ export type Grant = {
 };
 
 // The funding programmes (`category`), in the order of the filters, with
-// their logos in `public/`. A new programme needs an entry here.
-export const PROGRAMMES: readonly { name: Programme; logo: string }[] = [
+// their logos in `public/`. A new programme needs an entry here. `alt`
+// replaces the default alt text "<name> logo"; `wide` gives a logo with
+// lettering a wide tile instead of the square one.
+export const PROGRAMMES: readonly {
+  name: Programme;
+  logo: string;
+  alt?: string;
+  wide?: boolean;
+}[] = [
   { name: ELIXIR, logo: '/elixir.png' },
   { name: GSOC, logo: '/gsoc.svg' },
+  // The EU emblem with "Funded by the European Union", as the EU's visual
+  // identity rules ask of funded projects: the official file of the
+  // European Commission, unmodified
+  {
+    name: HORIZON_EUROPE,
+    logo: '/eu-funded-en.png',
+    alt: 'Funded by the European Union',
+    wide: true,
+  },
 ];
 
 const compareText = (a: string, b: string) =>
