@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowDown, ExternalLink, Network } from 'lucide-react';
 import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
+import { HashRedirect } from '@/components/catalog/hash-redirect';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
 import { SameHeight } from '@/components/catalog/same-height';
 import { ServiceCard } from '@/components/catalog/service-catalog';
@@ -33,6 +34,8 @@ const coreServices = CORE_SERVICE_IDS.map((id) =>
 export default function TestbedPage() {
   return (
     <div className="bg-background">
+      {/* The AAAI providers moved to the Trust page */}
+      <HashRedirect hash="#aaai" to="/trust#aaai" />
       <PageHero
         actions={
           <>

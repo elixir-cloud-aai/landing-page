@@ -1,10 +1,18 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { ElixirNode } from '@/components/catalog/types';
 import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
+import { redirectFromHash } from '@/lib/hash-redirect';
 import { CONTACT_EMAIL } from '@/lib/site';
 import TestbedPage, { metadata } from './page';
+
+// Spy on the redirect; the real one still runs (and does nothing without
+// the #aaai hash).
+vi.mock('@/lib/hash-redirect', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/hash-redirect')>();
+  return { redirectFromHash: vi.fn(actual.redirectFromHash) };
+});
 
 const nodes = nodesData.nodes as ElixirNode[];
 
@@ -135,6 +143,16 @@ describe('Testbed page', () => {
     expect(container.querySelector('#aaai')).toBeNull();
     expect(container).not.toHaveTextContent(/AAAI|Life Science Login logo/);
     expect(screen.queryByText('Provider liaison')).toBeNull();
+  });
+
+  // Old links and bookmarks to /testbed#aaai go to the providers on Trust
+  it('sends the old #aaai anchor to the Trust page', () => {
+    render(<TestbedPage />);
+    expect(redirectFromHash).toHaveBeenCalledWith(
+      window.location,
+      '#aaai',
+      '/trust#aaai',
+    );
   });
 
   it('no longer links Node services to the removed Services page', () => {
