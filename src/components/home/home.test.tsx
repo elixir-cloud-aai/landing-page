@@ -95,7 +95,7 @@ describe('Home page', () => {
     [
       'Standards first and cloud native.',
       'Free and open source forever (Apache 2.0).',
-      'Reference federation across ELIXIR Nodes.',
+      'Reference federation across ELIXIR Nodes and partners.',
     ].forEach((line) => expect(screen.getByText(line)).toBeInTheDocument());
   });
 });

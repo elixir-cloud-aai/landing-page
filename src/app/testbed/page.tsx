@@ -11,7 +11,7 @@ import type { ElixirNode, Service } from '@/components/catalog/types';
 import { DOCS_OPERATORS_URL } from '@/lib/site';
 
 const DESCRIPTION =
-  'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes.';
+  'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes and partners.';
 
 export const metadata: Metadata = {
   title: 'Testbed',

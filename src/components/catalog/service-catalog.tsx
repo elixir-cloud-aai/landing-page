@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Clock, ExternalLink, Globe, Package } from 'lucide-react';
+import { flagCode } from '@/lib/nodes';
 import { InfoCard } from './info-card';
 import { linkButton, OwnerChip, primaryButton } from './shared';
 import type { Service } from './types';
@@ -96,7 +97,7 @@ export function ServiceCard({ service }: { service: Service }) {
                   alt=""
                   className="h-4 w-6 shrink-0 rounded-[2px] object-cover ring-1 ring-border"
                   height={16}
-                  src={`/flags/${node.code.toLowerCase()}.svg`}
+                  src={`/flags/${flagCode(node)}.svg`}
                   width={24}
                 />
                 {node.name}

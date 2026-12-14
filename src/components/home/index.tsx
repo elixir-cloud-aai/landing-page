@@ -12,7 +12,7 @@ import { DOCS_HUB_URL, GA4GH_DRIVER_PROJECT_URL } from '@/lib/site';
 const TAG_LINES = [
   'Standards first and cloud native.',
   'Free and open source forever (Apache 2.0).',
-  'Reference federation across ELIXIR Nodes.',
+  'Reference federation across ELIXIR Nodes and partners.',
 ];
 
 const texts = [

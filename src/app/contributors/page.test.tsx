@@ -137,6 +137,29 @@ describe('Contributors page', () => {
     expect(screen.queryByText(/^Contributor$/)).toBeNull();
   });
 
+  // Pavel Nikonorov isn't on the first page: search for him
+  it('links websites by icon', async () => {
+    const user = userEvent.setup();
+    render(<ContributorsPage />);
+    await user.type(
+      screen.getByPlaceholderText('Search contributors...'),
+      'Pavel Nikonorov',
+    );
+    const website = () =>
+      within(tileOf('Pavel Nikonorov')).getByRole('link', { name: 'Website' });
+    expect(website()).toHaveAttribute('href', 'https://www.jandigitrust.org/');
+    await user.click(screen.getByRole('button', { name: 'List view' }));
+    expect(website()).toHaveAttribute('href', 'https://www.jandigitrust.org/');
+  });
+
+  it('shows no website icon without a website', () => {
+    render(<ContributorsPage />);
+    const person = find((p) => !p.website);
+    expect(
+      within(tileOf(person.name)).queryByRole('link', { name: 'Website' }),
+    ).toBeNull();
+  });
+
   it('shows the same details in the list view', async () => {
     const user = userEvent.setup();
     render(<ContributorsPage />);

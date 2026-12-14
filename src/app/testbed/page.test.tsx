@@ -4,6 +4,7 @@ import type { ElixirNode } from '@/components/catalog/types';
 import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
 import { redirectFromHash } from '@/lib/hash-redirect';
+import { flagCode } from '@/lib/nodes';
 import { CONTACT_EMAIL } from '@/lib/site';
 import TestbedPage, { metadata } from './page';
 
@@ -102,6 +103,7 @@ describe('Testbed page', () => {
   it('shows the title, description and stats of the Testbed', () => {
     const { container } = render(<TestbedPage />);
     expect(metadata.title).toBe('Testbed');
+    expect(metadata.description).toMatch(/ELIXIR Nodes and partners\.$/);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       "ELIXIR On-Cloud's Testbed",
     );
@@ -109,7 +111,7 @@ describe('Testbed page', () => {
     expect(container).not.toHaveTextContent(/\bdemo\b|sandbox/i);
     expect(
       screen.getByText(
-        'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes.',
+        'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes and partners.',
       ),
     ).toBeInTheDocument();
     // Each stat is a <dd> value after its <dt> label (shown in reverse)
@@ -123,7 +125,7 @@ describe('Testbed page', () => {
       ['Core services', '2'],
       ['Nodes', String(nodes.length)],
     ]);
-    expect(nodes).toHaveLength(5);
+    expect(nodes).toHaveLength(6);
   });
 
   it('has the two sections in order', () => {
@@ -210,7 +212,12 @@ describe('Testbed page: Nodes', () => {
     render(<TestbedPage />);
     nodes.forEach((node) => {
       const card = within(cardFor(node));
-      expect(card.getByAltText(`Flag of ${node.country}`)).toBeInTheDocument();
+      expect(card.getByAltText(`Flag of ${node.country}`)).toHaveAttribute(
+        'src',
+        `/flags/${flagCode(node)}.svg`,
+      );
+      // Next to the flag: the location, else the Node's name
+      expect(card.getByText(node.location ?? node.name)).toBeInTheDocument();
       expect(
         card.getByText(node.status === 'live' ? 'Live' : 'Onboarding'),
       ).toBeInTheDocument();
@@ -229,6 +236,42 @@ describe('Testbed page: Nodes', () => {
         `mailto:${node.contact?.email ?? CONTACT_EMAIL}`,
       );
     });
+  });
+
+  // Not an ELIXIR Node: no "ELIXIR" on its card
+  it('shows the JAN DIGITRUST Node with its location', () => {
+    render(<TestbedPage />);
+    const article = region('Nodes')
+      .getAllByRole('article')
+      .find((a) => a.id === 'jan-digitrust')!;
+    const card = within(article);
+    expect(card.getByRole('heading', { level: 3 })).toHaveTextContent(
+      'JAN DIGITRUST',
+    );
+    expect(card.getByAltText('JAN DIGITRUST logo')).toHaveAttribute(
+      'src',
+      '/nodes/jan-digitrust.png',
+    );
+    expect(card.getByAltText('Flag of France')).toHaveAttribute(
+      'src',
+      '/flags/fr.svg',
+    );
+    expect(card.getByText('Nebius eu-west-1')).toBeInTheDocument();
+    expect(card.getByText('Live')).toBeInTheDocument();
+    expect(card.getByText('Node liaison')).toBeInTheDocument();
+    expect(card.getByText('Pavel Nikonorov')).toBeInTheDocument();
+    // The liaison's image is decorative: the name follows
+    expect(
+      article.querySelector('img[src="/contributors/pavel_nikonorov.jpg"]'),
+    ).not.toBeNull();
+    expect(
+      card.getByRole('link', { name: 'jandigitrust.org' }),
+    ).toHaveAttribute('href', 'https://www.jandigitrust.org/');
+    expect(card.getByRole('link', { name: 'Contact' })).toHaveAttribute(
+      'href',
+      'mailto:pavel@jandigitrust.org',
+    );
+    expect(article).not.toHaveTextContent(/ELIXIR/i);
   });
 
   // /nodes redirects here, and the browser keeps the #fragment: old links
