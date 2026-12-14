@@ -10,6 +10,7 @@ export type Contributor = {
   email?: string | null;
   github?: string | null;
   linkedin?: string | null;
+  website?: string | null;
 };
 
 // The ELIXIR Nodes that contributors are affiliated with, and the flag

@@ -56,6 +56,8 @@ entry in `NODE_FLAGS` in
 leads (Lead filter and badge). Node names must match it exactly. All other
 entries, e.g. `GSoC '21 Contributor`, are listed as roles; those with
 `GSoC` set the GSoC filter and badge. Contributors are listed by name.
+Each card links `github`, `linkedin`, `website` and `email` by icon,
+where set.
 
 In `nodes.json`, `code` is the Node's country code (its flag in
 `public/flags/` and its anchor on the Testbed page, e.g. `#cz`). A Node that
