@@ -29,7 +29,10 @@ The three pillars have one name each: **Toolkit** (the products, i.e.
 services, clients and tools, page `/toolkit`), **Trust** (the AAAI standards
 and providers, page `/trust`) and **Testbed** (the live federation, page
 `/testbed`); single items of the Toolkit are still "products". The old pages
-`/products`, `/demo`, `/services` and `/nodes` redirect to them.
+`/products`, `/demo`, `/services` and `/nodes` redirect to them. The old
+anchor `/testbed#aaai` goes to `/trust#aaai`; browsers don't send the hash
+to the server, so the Testbed page redirects in the browser
+(`HashRedirect` in `src/components/catalog/hash-redirect.tsx`).
 
 The website is built with [Next.js](https://nextjs.org/) and
 [React](https://react.dev/). Every page is rendered statically at build time;
