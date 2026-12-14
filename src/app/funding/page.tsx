@@ -217,8 +217,9 @@ function FundingCard({ item }: { item: Grant }) {
         <div className="flex items-center gap-2.5">
           <div
             className={cn(
-              'flex h-9 shrink-0 items-center justify-center rounded-xl border bg-white p-1.5',
-              programme?.wide ? 'w-auto' : 'w-9',
+              'flex shrink-0 items-center justify-center rounded-xl border bg-white p-1.5',
+              // Logos with lettering: taller, so the lettering stays legible
+              programme?.wide ? 'h-12 w-auto' : 'h-9 w-9',
             )}
           >
             {logo && (
@@ -228,9 +229,9 @@ function FundingCard({ item }: { item: Grant }) {
                   'h-full object-contain',
                   programme?.wide ? 'w-auto' : 'w-full',
                 )}
-                height={24}
+                height={programme?.wide ? 36 : 24}
                 src={logo}
-                width={programme?.wide ? 108 : 24}
+                width={programme?.wide ? 162 : 24}
               />
             )}
           </div>

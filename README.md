@@ -85,20 +85,20 @@ has such a logo yet: the folder `public/standards/` is created with the
 first one, and the data test's check that the logo file exists applies from
 then on.
 
-In `funding.json`, `category` is the funding programme, `ELIXIR`,
-`Google Summer of Code` or `Horizon Europe`: it titles the grant's card, sets its logo and is
-its filter. `funder` is the detailed grant type, e.g. `ELIXIR Strategic
-Implementation Study`, shown under the title unless it equals the
+In `funding.json`, `category` is the funding programme, `ELIXIR`, `Google
+Summer of Code` or `Horizon Europe`: it titles the grant's card, sets its
+logo and is its filter. `funder` is the detailed grant type, e.g. `ELIXIR
+Strategic Implementation Study`, shown under the title unless it equals the
 programme; it starts with the programme's name. Dates are `YYYY-MM-DD`;
 grants are listed by end date (newest first), then start date (oldest
-first), then name. `formattedDuration` is
-the period as shown on the card; keep it in step with the dates. A new
-programme needs its logo in `public/` and an entry in `PROGRAMMES` in
-[`src/lib/funding.ts`](src/lib/funding.ts); a logo with lettering gets a
-wide tile (`wide`) and, where the lettering says more than the name, its
-own alt text (`alt`). EU-funded grants (`Horizon Europe`) show the EU
-emblem with "Funded by the European Union" (`public/eu-funded-en.png`), as
-the EU's visual identity rules ask: the European Commission's official file,
+first), then name. `formattedDuration` is the period as shown on the card;
+keep it in step with the dates. A new programme needs its logo in `public/`
+and an entry in `PROGRAMMES` in [`src/lib/funding.ts`](src/lib/funding.ts);
+a logo with lettering gets a wide, taller tile (`wide`), so the lettering
+stays legible, and, where the lettering says more than the name, its own alt
+text (`alt`). EU-funded grants (`Horizon Europe`) show the EU emblem with
+"Funded by the European Union" (`public/eu-funded-en.png`), as the EU's
+visual identity rules ask: the European Commission's official file,
 unmodified and not covered by this repository's licence.
 
 GSoC grants and `GSoC 'YY Contributor` roles must match: every recipient

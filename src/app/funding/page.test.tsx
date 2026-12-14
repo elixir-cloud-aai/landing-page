@@ -79,7 +79,9 @@ describe('Funding page', () => {
     const logo = within(card).getByRole('img');
     expect(logo).toHaveAttribute('alt', 'Funded by the European Union');
     expect(logo).toHaveAttribute('src', '/eu-funded-en.png');
-    expect(logo.parentElement).toHaveClass('w-auto');
+    // Wider and taller than the square tiles, for legible lettering
+    expect(logo.parentElement).toHaveClass('h-12', 'w-auto');
+    expect(logo.parentElement).not.toHaveClass('h-9');
     expect(logo.parentElement).not.toHaveClass('w-9');
   });
 
