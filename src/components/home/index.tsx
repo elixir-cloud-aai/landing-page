@@ -151,7 +151,9 @@ const Home: FC = () => {
                   <h2 className="mb-4 text-2xl font-semibold text-heading">
                     All over the world
                   </h2>
-                  <p className="max-w-lg text-balance text-muted-foreground">
+                  {/* Above the globe, whose canvas overlaps the text from sm
+                      up and would otherwise take the clicks */}
+                  <p className="relative z-10 max-w-lg text-balance text-muted-foreground">
                     Meet the{' '}
                     <Link
                       className="font-medium text-primary hover:underline"

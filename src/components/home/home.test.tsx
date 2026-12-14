@@ -91,9 +91,12 @@ describe('Home page', () => {
     const card = screen
       .getByRole('heading', { name: 'All over the world' })
       .closest('div')!;
-    expect(
-      within(card).getByRole('link', { name: 'contributors' }),
-    ).toHaveAttribute('href', '/contributors');
+    const link = within(card).getByRole('link', { name: 'contributors' });
+    expect(link).toHaveAttribute('href', '/contributors');
+    // The globe's canvas overlaps the text from sm up and would take the
+    // clicks: the text has to sit above it
+    const text = link.closest('p')!;
+    expect(text).toHaveClass('relative', 'z-10');
   });
 
   it('describes the project focus without a separate title', () => {
