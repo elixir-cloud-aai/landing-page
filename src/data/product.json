@@ -28,7 +28,7 @@
     {
       "id": "protes",
       "name": "proTES",
-      "tagline": "GA4GH TES gateway for federated compute",
+      "tagline": "GA4GH TES gateway for federations",
       "blurb": "A gateway that gives clients one GA4GH TES endpoint for a network of TES instances, and forwards each task to an instance that its plugins choose.",
       "features": [
         "Implements the GA4GH TES API",
@@ -103,7 +103,7 @@
     {
       "id": "cloud-components",
       "name": "Cloud Components",
-      "tagline": "Web components for GA4GH API front ends",
+      "tagline": "Web components for GA4GH front ends",
       "blurb": "A library of web components that lets developers add views and forms for GA4GH and ELIXIR On-Cloud API services to any web front end, in any framework or in plain HTML.",
       "features": [
         "Works with the GA4GH Service Registry, TRS, WES and DRS APIs and ELIXIR On-Cloud Services",
