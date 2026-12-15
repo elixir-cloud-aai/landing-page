@@ -56,8 +56,8 @@ const Footer: FC = () => {
             />
           </Link>
           <p className="max-w-xs text-xs leading-5">
-            Federated, GA4GH standards-based cloud infrastructure for the life
-            sciences, built by the ELIXIR community.
+            Blueprints for standards-based compute federation in the life
+            sciences.
           </p>
           <div className="flex items-center gap-1">
             <a

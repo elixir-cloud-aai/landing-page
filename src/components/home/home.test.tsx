@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { GA4GH_DRIVER_PROJECT_URL } from '@/lib/site';
+import { metadata } from '@/app/page';
 import Home from '.';
 
 // The globe needs WebGL, which jsdom lacks
@@ -49,6 +50,16 @@ describe('Home page', () => {
     });
     // "Federating", not "Federated": the federation is work in progress
     expect(screen.queryByText(/Federated/)).toBeNull();
+  });
+
+  it('says the mission and the vision in search results and link previews', () => {
+    expect(metadata.title).toEqual({
+      absolute:
+        'ELIXIR On-Cloud: blueprints for compute federation in the life sciences',
+    });
+    expect(metadata.description).toBe(
+      'Blueprints for standards-based compute federation in the life sciences. Analyses travel to the data, wherever it lives – and its owners stay in control.',
+    );
   });
 
   it('shows the vision as the subtitle', () => {

@@ -178,6 +178,16 @@ describe('Footer', () => {
     ).toBeNull();
   });
 
+  it('states the mission under the logo', () => {
+    render(<Footer />);
+    expect(
+      screen.getByText(
+        'Blueprints for standards-based compute federation in the life sciences.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Federated/)).toBeNull();
+  });
+
   it('links the privacy policy and offers cookie settings', () => {
     render(<Footer />);
     expect(
