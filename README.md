@@ -527,8 +527,8 @@ This repository is licensed under [Apache 2.0](LICENSE), except:
 - the fonts in [`src/fonts/`](src/fonts/): SIL Open Font License 1.1, with
   the licence next to each font (`OFL.txt`);
 - third-party logos and images in [`public/`](public/) (for example
-  `elixir.png`, `gsoc.svg`, `nodes/`, `aaai/`, `flags/`) and the contributor
-  photos in `public/contributors/`: the rights stay with their owners.
+  `funding/`, `nodes/`, `aaai/`, `flags/`) and the contributor photos in
+  `public/contributors/`: the rights stay with their owners.
 
 ## Contributing
 

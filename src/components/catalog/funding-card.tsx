@@ -30,8 +30,9 @@ function Acknowledgement({
   return (
     <>
       {euEmblem && (
-        // On white in both themes, as the official file is made for it
-        <div className="mb-3 w-fit rounded-md bg-white p-1">
+        // On white in both themes, as the official file is made for it, with
+        // the free space around the flag that the EU asks for
+        <div className="mb-4 mt-3 w-fit rounded-md bg-white p-1">
           <Image
             alt={EU_EMBLEM.alt}
             className="max-w-none object-contain"

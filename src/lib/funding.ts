@@ -51,13 +51,14 @@ export const PROGRAMMES: readonly { name: Programme; logo: string | null }[] = [
 // The EU emblem with its funding statement: the European Commission's official
 // file, unmodified. The flag takes 86% of the file's height. It must be at
 // least 1 cm (37.8 px) high and at least as large as any other logo next to it
-// (here 64 px tiles with 50 px of logo in them, at most 38 px high). See
+// (on the same card: in a 64 px tile, where a 4:3 logo is 38 px high), keep
+// half its height free of text, and fit a card on a 320 px phone. See
 // https://commission.europa.eu/document/download/3192a0ef-6bda-4e1a-81ca-65ade2ffad73_en?filename=eu-emblem-rules_en.pdf
 export const EU_EMBLEM = {
   src: '/funding/eu-funded-en.png',
   alt: 'Funded by the European Union',
-  width: 233,
-  height: 52,
+  width: 210,
+  height: 47,
 } as const;
 
 const compareText = (a: string, b: string) =>

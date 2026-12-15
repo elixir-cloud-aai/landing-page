@@ -156,6 +156,9 @@ describe('EU_EMBLEM', () => {
     // 50 px that a 64 px tile leaves
     expect(flag).toBeGreaterThan(37.8);
     expect(flag).toBeGreaterThan(50 * (3 / 4));
+    // With its white border (p-1) inside a card on a 320 px phone: 24 px
+    // page margin, 1 px border and 24 px padding on each side
+    expect(width + 2 * 4).toBeLessThanOrEqual(320 - 2 * (24 + 1 + 24));
   });
 });
 
