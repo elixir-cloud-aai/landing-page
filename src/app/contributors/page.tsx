@@ -10,7 +10,8 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { CardGrid } from '@/components/catalog/card';
+import { CardGrid, PersonPhoto } from '@/components/catalog/card';
+import { CARD_COLUMNS } from '@/lib/card-text';
 import {
   Affiliation,
   ContributorButtons,
@@ -18,7 +19,7 @@ import {
   contributorId,
   ContributorTags,
 } from '@/components/catalog/contributor-card';
-import { FilterChips, initials } from '@/components/catalog/shared';
+import { FilterChips } from '@/components/catalog/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -35,12 +36,12 @@ import {
   isOSS,
   nodesRepresented,
   contributors as people,
+  tags,
 } from '@/lib/contributors';
 import { AnimatedGridPattern } from '@/components/ui/animated-grid-pattern';
 import { cn } from 'cn';
 import Globe3D from '@/components/ui/globe-lazy';
 import { contributorMarkers } from '@/lib/contributor-markers';
-import Image from 'next/image';
 
 // The filters, in display order: affiliations, then roles
 const filters = [
@@ -86,7 +87,7 @@ export default function ContributorsPage() {
       const matchesSearch =
         !q ||
         person.name.toLowerCase().includes(q) ||
-        person.roles?.some((role) => role.toLowerCase().includes(q));
+        tags(person).some((tag) => tag.toLowerCase().includes(q));
 
       return matchesSearch && matchesAny(selected, filterIds(person));
     });
@@ -316,7 +317,7 @@ export default function ContributorsPage() {
           <div className="space-y-8">
             {/* Grid or List Layout */}
             {viewMode === 'grid' ? (
-              <CardGrid columns={3}>
+              <CardGrid columns={CARD_COLUMNS.contributors}>
                 {visibleContributors.map((person) => (
                   <ContributorCard
                     highlighted={highlightedContributor === person.name}
@@ -397,25 +398,7 @@ function ContributorListItem({
       role="article"
     >
       <div className="flex min-w-0 items-center gap-3.5">
-        <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border bg-muted">
-          {person.image ? (
-            // Decorative: the name follows
-            <Image
-              alt=""
-              className="h-full w-full object-cover"
-              height={44}
-              src={person.image}
-              width={44}
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="flex h-full w-full items-center justify-center text-xs font-semibold text-muted-foreground"
-            >
-              {initials(person.name)}
-            </div>
-          )}
-        </div>
+        <PersonPhoto name={person.name} photo={person.image ?? null} />
         <div className="min-w-0">
           <h3 className="break-words text-sm font-semibold text-card-foreground">
             {person.name}

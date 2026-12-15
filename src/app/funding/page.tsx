@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { Award, HeartHandshake, Search, X } from 'lucide-react';
 
 import { CardGrid } from '@/components/catalog/card';
+import { CARD_COLUMNS } from '@/lib/card-text';
 import { FundingCard } from '@/components/catalog/funding-card';
 import { FilterChips } from '@/components/catalog/shared';
 import { Badge } from '@/components/ui/badge';
@@ -37,6 +38,7 @@ export default function FundingPage() {
       const matchesSearch =
         !q ||
         item.project.toLowerCase().includes(q) ||
+        item.title?.toLowerCase().includes(q) ||
         item.funder.toLowerCase().includes(q) ||
         item.recipients.some((r) => r.toLowerCase().includes(q));
 
@@ -143,7 +145,7 @@ export default function FundingPage() {
 
         {/* Funding Cards Grid */}
         {filteredGrants.length > 0 ? (
-          <CardGrid columns={3}>
+          <CardGrid columns={CARD_COLUMNS.funding}>
             {filteredGrants.map((item) => (
               <FundingCard grant={item} key={item.id} />
             ))}

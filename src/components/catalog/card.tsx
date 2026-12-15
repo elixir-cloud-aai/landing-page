@@ -112,6 +112,36 @@ export function Card({
 // - photo: a person's photo, round
 export type LogoKind = 'tile' | 'wide' | 'photo';
 
+// The width of the wide logo tile, in px
+const WIDE_LOGO_PX = 156;
+
+/** A person's photo, round and decorative (the name follows), else initials */
+export function PersonPhoto({
+  name,
+  photo,
+}: {
+  name: string;
+  photo: string | null;
+}) {
+  return (
+    <div
+      className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border bg-muted"
+      data-logo="photo"
+    >
+      {photo ? (
+        <Image alt="" className="object-cover" fill sizes="44px" src={photo} />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex h-full w-full items-center justify-center text-sm font-semibold text-muted-foreground"
+        >
+          {initials(name)}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Logos are made for white backgrounds, so they sit on white in both themes
 function LogoTile({
   name,
@@ -125,24 +155,7 @@ function LogoTile({
   kind: LogoKind;
 }) {
   if (kind === 'photo') {
-    return (
-      <div
-        className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border bg-muted"
-        data-logo="photo"
-      >
-        {logo ? (
-          // Decorative: the name is the card's title
-          <Image alt="" className="object-cover" fill sizes="44px" src={logo} />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="flex h-full w-full items-center justify-center text-sm font-semibold text-muted-foreground"
-          >
-            {initials(name)}
-          </div>
-        )}
-      </div>
-    );
+    return <PersonPhoto name={name} photo={logo} />;
   }
   if (!logo) {
     return <Monogram name={name} />;
@@ -151,16 +164,17 @@ function LogoTile({
     <div
       className={cn(
         'relative h-11 shrink-0 rounded-xl border bg-white p-1.5',
-        kind === 'wide' ? 'w-[156px]' : 'w-11',
+        kind !== 'wide' && 'w-11',
       )}
       data-logo={kind}
+      style={kind === 'wide' ? { width: WIDE_LOGO_PX } : undefined}
     >
       <div className="relative h-full w-full">
         <Image
           alt={alt ?? `${name} logo`}
           className="object-contain"
           fill
-          sizes={kind === 'wide' ? '156px' : '44px'}
+          sizes={kind === 'wide' ? `${WIDE_LOGO_PX}px` : '44px'}
           src={logo}
         />
       </div>

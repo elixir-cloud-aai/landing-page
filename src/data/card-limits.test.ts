@@ -7,9 +7,13 @@ import type {
 } from '@/components/catalog/types';
 import {
   CARD_COLUMNS,
+  CARD_LIMITS,
   type CardColumns,
   cardTextProblems,
+  cardTextWidths,
+  lineCount,
 } from '@/lib/card-text';
+import { grants } from '@/lib/funding';
 import { operatorOf } from '@/lib/nodes';
 import { CORE_SERVICE_IDS } from '@/lib/site';
 import nodesData from './nodes.json';
@@ -70,4 +74,18 @@ describe('core services', () => {
       expect(service.owners).toHaveLength(1);
     },
   );
+});
+
+// Grants: the description, where there is one, as on the other cards
+describe('cards of the grants', () => {
+  it('keep their descriptions to the line limit', () => {
+    const width = cardTextWidths(CARD_COLUMNS.funding).description;
+    grants.forEach(({ id, description }) => {
+      if (description) {
+        expect(lineCount(description, width), id).toBeLessThanOrEqual(
+          CARD_LIMITS.descriptionLines,
+        );
+      }
+    });
+  });
 });

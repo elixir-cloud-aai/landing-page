@@ -50,6 +50,8 @@ export const CARD_COLUMNS = {
   coreServices: 2,
   standards: 2,
   nodes: 3,
+  funding: 3,
+  contributors: 3,
 } as const satisfies Record<string, CardColumns>;
 
 /** The width in px of a text in one line */

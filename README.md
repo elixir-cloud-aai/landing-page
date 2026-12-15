@@ -61,7 +61,7 @@ and External filters. A new Node needs its flag in `public/flags/` and an
 entry in `NODE_FLAGS` in
 [`src/lib/contributors.ts`](src/lib/contributors.ts), which also lists the
 leads (Lead filter and tag). Node names must match it exactly. All other
-entries, e.g. `GSoC '21 Contributor`, are roles; those with `GSoC` set the
+entries, for example `GSoC '21 Contributor`, are roles; those with `GSoC` set the
 GSoC filter. `active: true` marks who contributes now (tag and filter
 "Active"); without it, nobody shows as active. The card's one tag list is
 "Active", "Lead", then the roles. Contributors are listed by name. Each card
@@ -95,11 +95,10 @@ In `funding.json`, `category` is the funding programme, `ELIXIR`, `Google
 Summer of Code` or `Horizon Europe`: it sets the card's logo, is a tag and its
 filter. `project` is the official title; an optional short `title` heads the
 card instead, with `project` under it. Without `title`, `funder`, the detailed
-grant type (e.g. `ELIXIR Strategic Implementation Study`, starting with the
+grant type (for example `ELIXIR Strategic Implementation Study`, starting with the
 programme's name), is the subtitle, or the programme where they are equal.
-`recipients` are people (e.g. a GSoC contributor, with their photo where they
-are on the Contributors page) or organisations. `description` (at most four
-lines) and `links` (official pages, `{ "label", "url" }`, https only) are
+`recipients` are people (for example a GSoC contributor, with their photo where they
+are on the Contributors page) or organisations. `description` (at most four lines, checked by the data tests) and `links` (official pages, `{ "label", "url" }`, https only) are
 optional. The tags are the programme and the start year. Dates are `YYYY-MM-DD`;
 grants are listed by end date (newest first), then start date (oldest
 first), then name. `formattedDuration` is the period as shown on the card;
@@ -151,13 +150,13 @@ skipping it.
 | Funding      | header (programme logo, title, subtitle), period, description, tags, contact (recipients), buttons        | Funding grants                                             |
 | Person       | header (photo, name, affiliation with flag), tags, buttons (Email, LinkedIn, GitHub)                      | Contributors                                               |
 
-Every card but a contributor's has a contact section: people under a role
-label (Maintainer, Service owner, Node liaison, Provider liaison, Recipient),
-or "External" where ELIXIR
-On-Cloud doesn't control what the card describes, and the buttons in the last
-section: links on the left, the main action on the right. Tags (with a search
-box and filters) are only for listings that can grow long: Toolkit products and
-AAAI standards. The operator of a core service is the Node it names in
+Every card ends with the buttons: links on the left, the main action on the
+right. Every card but a contributor's has a contact section before them:
+people under a role label (Maintainer, Service owner, Node liaison, Provider
+liaison, Recipient), or "External" where ELIXIR On-Cloud doesn't control what
+the card describes. Tags (with a search box and filters) are only for listings
+that can grow long: Toolkit products, AAAI standards, grants and contributors.
+The operator of a core service is the Node it names in
 `nodes` (exactly one), shown as on the Node cards.
 
 The texts of Resource cards must fit their sections at common laptop widths

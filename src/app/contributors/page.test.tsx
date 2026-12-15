@@ -165,6 +165,17 @@ describe('Contributors page', () => {
     ).toEqual(['Email', 'LinkedIn', 'GitHub']);
   });
 
+  it('finds leads by their "Lead" tag', async () => {
+    const user = userEvent.setup();
+    render(<ContributorsPage />);
+    await user.type(
+      screen.getByPlaceholderText('Search contributors...'),
+      'lead',
+    );
+    const lead = find(isLead);
+    expect(tileOf(lead.name)).toBeTruthy();
+  });
+
   it('shows no website link', () => {
     render(<ContributorsPage />);
     tiles().forEach((tile) =>
