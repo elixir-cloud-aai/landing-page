@@ -152,6 +152,16 @@ describe('StandardCatalog', () => {
         .filter((s) => s.tags.includes('OpenID Foundation'))
         .map((s) => s.name),
     );
+    // A phrase of one standard's name, tagline and blurb each, in no tag
+    for (const [query, name] of [
+      ['jwt access', 'JWT access tokens'],
+      ['bearer access tokens for every', 'OAuth 2.0'],
+      ['eduperson_entitlement claim', 'AARC-G002'],
+    ]) {
+      await user.clear(screen.getByRole('searchbox'));
+      await user.type(screen.getByRole('searchbox'), query);
+      expect(titles(), query).toEqual([name]);
+    }
     await user.clear(screen.getByRole('searchbox'));
     await user.type(screen.getByRole('searchbox'), 'no such standard');
     expect(titles()).toEqual([]);

@@ -70,9 +70,9 @@ In `nodes.json`, `code` is the Node's country code (its flag in
 `public/flags/` and its anchor on the Testbed page, for example `#cz`). A Node
 that isn't an ELIXIR Node, such as JAN DIGITRUST, has a code of its own and
 the country code of its flag in the optional `flag`; the optional `location`
-(for example a cloud region) replaces the name next to the flag. `liaison` is
-the Node's contact person; their `email`, where set, makes the "Contact"
-button, and nothing stands in for it. The `nodes` of a service in
+(for example a cloud region) replaces the name next to the flag. `liaison`
+(required) is the Node's contact person; their `email`, where set, makes the
+"Contact" button, and nothing stands in for it. The `nodes` of a service in
 `services.json` name a Node by its `code` in `nodes.json`; their `name` and
 `flag` must match that entry (the data tests check this). The `owners` of a
 service name its service owner, who may be someone else than the `liaison` of
