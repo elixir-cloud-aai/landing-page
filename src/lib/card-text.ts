@@ -66,7 +66,7 @@ export function textWidth(text: string, px: number = CARD_TEXT_PX): number {
 /**
  * The number of lines a text takes in the given width, wrapped at spaces
  * (as the browser does, without hyphenation). A word wider than the line
- * counts as one line.
+ * starts on a line of its own and breaks anywhere (`overflow-wrap` of Card).
  */
 export function lineCount(
   text: string,
@@ -89,6 +89,17 @@ export function lineCount(
       } else {
         lines += 1;
         current = w;
+      }
+      if (current > width) {
+        current = 0;
+        for (const char of word) {
+          const c = textWidth(char, px);
+          if (current > 0 && current + c > width) {
+            lines += 1;
+            current = 0;
+          }
+          current += c;
+        }
       }
     });
   return lines;

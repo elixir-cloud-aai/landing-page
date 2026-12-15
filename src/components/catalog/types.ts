@@ -81,7 +81,7 @@ export interface ElixirNode {
   website: string | null;
   logo: string | null;
   // Their email, where set, is the "Contact" button
-  liaison: Owner | null;
+  liaison: Owner;
 }
 
 // An authentication or authorisation standard of the Trust page

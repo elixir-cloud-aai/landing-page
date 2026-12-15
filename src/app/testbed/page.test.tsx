@@ -195,9 +195,8 @@ describe('Testbed page: card layouts', () => {
     render(<TestbedPage />);
     nodes.forEach((node) => {
       const card = within(cardFor(node));
-      if (node.liaison) {
-        expect(card.getByText('Node liaison')).toBeInTheDocument();
-      }
+      expect(card.getByText('Node liaison')).toBeInTheDocument();
+      expect(card.queryByText('External')).toBeNull();
     });
   });
 });
@@ -226,9 +225,7 @@ describe('Testbed page: Nodes', () => {
       expect(
         card.getByText(node.status === 'live' ? 'Live' : 'Onboarding'),
       ).toBeInTheDocument();
-      if (node.liaison) {
-        expect(card.getByText(node.liaison.name)).toBeInTheDocument();
-      }
+      expect(card.getByText(node.liaison.name)).toBeInTheDocument();
       if (node.website) {
         const host = new URL(node.website).hostname.replace(/^www\./, '');
         expect(card.getByRole('link', { name: host })).toHaveAttribute(
@@ -242,7 +239,7 @@ describe('Testbed page: Nodes', () => {
           .queryAllByRole('link', { name: /^Contact/ })
           .map((link) => link.getAttribute('href')),
         node.code,
-      ).toEqual(node.liaison?.email ? [`mailto:${node.liaison.email}`] : []);
+      ).toEqual(node.liaison.email ? [`mailto:${node.liaison.email}`] : []);
     });
   });
 

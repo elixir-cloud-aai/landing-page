@@ -146,6 +146,7 @@ describe('nodes.json', () => {
         expect(publicFile(node.logo), node.logo).toBe(true);
       }
       expectHttpsOrNull(node.website);
+      expect(node.liaison?.name).toBeTruthy();
       expectImageExists(node.liaison);
     },
   );

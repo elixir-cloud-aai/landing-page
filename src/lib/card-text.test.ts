@@ -46,11 +46,16 @@ describe('lineCount', () => {
   it('keeps words joined by a no-break space together', () => {
     const width = textWidth('10 MiB');
     expect(lineCount('10 MiB', width - 1)).toBe(2);
-    expect(lineCount('10\u00a0MiB', width - 1)).toBe(1);
+    expect(lineCount('a 10\u00a0MiB', width)).toBe(2);
+    expect(lineCount('a 10 MiB', textWidth('a 10'))).toBe(2);
   });
 
-  it('counts a word wider than the line as one line', () => {
-    expect(lineCount('extraordinarily', 10)).toBe(1);
+  it('breaks a word wider than the line, as the cards do', () => {
+    const letter = textWidth('m');
+    expect(lineCount('mmmmm', 2 * letter)).toBe(3);
+    // It starts on a line of its own, and the next word follows its end
+    expect(lineCount('m mmmmm', 2 * letter)).toBe(4);
+    expect(lineCount('mmm m', 2 * letter + textWidth(' '))).toBe(2);
     expect(lineCount('', 10)).toBe(1);
   });
 });
