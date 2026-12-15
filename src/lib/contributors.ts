@@ -2,9 +2,11 @@ import contributorData from '@/data/contributor.json';
 
 // A person on the Contributors page. `roles` mixes affiliations (an ELIXIR
 // Node, "OSS Contributor", "External Contributor") with roles proper, e.g.
-// "GSoC '21 Contributor" or "GA4GH Driver Project Champion".
+// "GSoC '21 Contributor" or "GA4GH Driver Project Champion". `active` marks
+// who contributes now (tag and filter "Active"); without it, nobody is.
 export type Contributor = {
   name: string;
+  active?: boolean;
   image?: string | null;
   roles?: string[];
   email?: string | null;
@@ -84,6 +86,11 @@ export function isLead(person: Contributor): boolean {
   return LEADS.includes(person.name);
 }
 
+/** Whether the data marks the contributor as active. */
+export function isActive(person: Contributor): boolean {
+  return person.active === true;
+}
+
 /** Everyone who is neither an OSS contributor nor with ELIXIR. */
 export function isExternal(person: Contributor): boolean {
   return !isOSS(person) && !elixirNode(person);
@@ -107,9 +114,24 @@ export function affiliation(person: Contributor): {
   };
 }
 
-/** The roles to list on the tile: all but the affiliations. */
+/** The roles proper: all but the affiliations. */
 export function roles(person: Contributor): string[] {
   return (person.roles ?? []).filter((role) => !isAffiliation(role));
+}
+
+export const ACTIVE = 'Active';
+export const LEAD = 'Lead';
+
+/**
+ * The card's one tag list: "Active" and "Lead" where they apply, then the
+ * roles. GSoC needs no tag of its own: its roles say it.
+ */
+export function tags(person: Contributor): string[] {
+  return [
+    ...(isActive(person) ? [ACTIVE] : []),
+    ...(isLead(person) ? [LEAD] : []),
+    ...roles(person),
+  ];
 }
 
 /**

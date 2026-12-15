@@ -1,7 +1,14 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import funding from '@/data/funding.json';
-import { grantType, PROGRAMMES, sortGrants } from '@/lib/funding';
+import {
+  grants,
+  grantSubtitle,
+  grantTags,
+  grantTitle,
+  PROGRAMMES,
+  recipientLabel,
+} from '@/lib/funding';
 import FundingPage from './page';
 
 // The grant cards, in display order
@@ -43,27 +50,46 @@ describe('Funding page', () => {
     const titles = cards().map(
       (card) => within(card).getByRole('heading', { level: 3 }).textContent,
     );
-    expect(titles).toEqual(sortGrants(funding).map((grant) => grant.project));
+    expect(titles).toEqual(grants.map(grantTitle));
+    expect(titles).toHaveLength(funding.length);
   });
 
-  it('titles each card with its programme, logo and grant type', () => {
+  it('heads each card with the programme logo, title and subtitle', () => {
     render(<FundingPage />);
-    const sorted = sortGrants(funding);
     cards().forEach((card, index) => {
-      const grant = sorted[index];
-      const header = within(card);
-      expect(
-        header.getByRole('heading', { level: 4 }).textContent,
-        grant.project,
-      ).toBe(grant.category);
+      const grant = grants[index];
+      const header = within(
+        card.querySelector('[data-section="header"]') as HTMLElement,
+      );
+      expect(header.getByRole('heading', { level: 3 }).textContent).toBe(
+        grantTitle(grant),
+      );
+      expect(header.getByText(grantSubtitle(grant))).toBeInTheDocument();
       const programme = PROGRAMMES.find((p) => p.name === grant.category)!;
       expect(header.getByRole('img').getAttribute('alt')).toBe(
         programme.alt ?? `${grant.category} logo`,
       );
-      const type = card.querySelector('[data-testid="grant-type"]');
-      expect(type?.textContent ?? null).toBe(grantType(grant));
-      // The programme is in the title; no badge repeats it
-      expect(header.queryByText(/^(Grant|GSoC)$/)).toBeNull();
+    });
+  });
+
+  it('shows the period, tags and recipients of each grant', () => {
+    render(<FundingPage />);
+    cards().forEach((card, index) => {
+      const grant = grants[index];
+      const section = (name: string) =>
+        within(card.querySelector(`[data-section="${name}"]`) as HTMLElement);
+      expect(section('period').getByText(grant.formattedDuration)).toBeTruthy();
+      expect(
+        section('tags')
+          .getAllByTestId('tag')
+          .map((tag) => tag.textContent),
+      ).toEqual(grantTags(grant));
+      expect(
+        section('contact').getByText(recipientLabel(grant.recipients.length)),
+      ).toBeTruthy();
+      grant.recipients.forEach((name) =>
+        expect(section('contact').getByText(name)).toBeTruthy(),
+      );
     });
   });
 
@@ -76,21 +102,16 @@ describe('Funding page', () => {
         within(c).getByRole('heading', { level: 3 }).textContent ===
         'ELIXIR-STEERS',
     )!;
-    const logo = within(card).getByRole('img');
-    expect(logo).toHaveAttribute('alt', 'Funded by the European Union');
+    const logo = within(card).getByAltText('Funded by the European Union');
     expect(logo).toHaveAttribute('src', '/eu-funded-en.png');
-    // Wider and taller than the square tiles, for legible lettering
-    expect(logo.parentElement).toHaveClass('h-12', 'w-auto');
-    expect(logo.parentElement).not.toHaveClass('h-9');
-    expect(logo.parentElement).not.toHaveClass('w-9');
+    expect(logo.closest('[data-logo]')).toHaveAttribute('data-logo', 'wide');
   });
 
-  // One height for all grant cards, in every row
-  it('gives the grant cards one height', () => {
+  it('puts the cards on the card system', () => {
     render(<FundingPage />);
-    const grids = new Set(cards().map((card) => card.parentElement));
-    expect(grids.size).toBe(1);
-    expect([...grids][0]).toHaveClass('grid', 'auto-rows-fr');
-    cards().forEach((card) => expect(card).toHaveClass('h-full'));
+    cards().forEach((card) => {
+      expect(card).toHaveAttribute('data-card-layout', 'funding');
+      expect(card.parentElement).toHaveAttribute('data-card-grid', '3');
+    });
   });
 });

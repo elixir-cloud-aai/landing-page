@@ -14,6 +14,7 @@ import {
   nodesRepresented,
   roles,
   sortContributors,
+  tags,
 } from '@/lib/contributors';
 import ContributorsPage from './page';
 
@@ -60,12 +61,19 @@ describe('Contributors page', () => {
     expect(stats[2].value).toBe(String(nodesRepresented(contributors).length));
   });
 
-  it('offers the ELIXIR, OSS, External, GSoC and Lead filters', () => {
+  it('offers the ELIXIR, OSS, External, GSoC, Lead and Active filters', () => {
     render(<ContributorsPage />);
     const filters = within(screen.getByRole('group', { name: 'Filter' }))
       .getAllByRole('button')
       .map((button) => button.firstChild?.textContent);
-    expect(filters).toEqual(['ELIXIR', 'OSS', 'External', 'GSoC', 'Lead']);
+    expect(filters).toEqual([
+      'ELIXIR',
+      'OSS',
+      'External',
+      'GSoC',
+      'Lead',
+      'Active',
+    ]);
   });
 
   it('sorts contributors by name', () => {
@@ -103,61 +111,65 @@ describe('Contributors page', () => {
     expect(tile.queryByAltText(/^Flag of/)).toBeNull();
   });
 
-  it('lists only roles, not affiliations', () => {
+  it('lists roles as one tag list, without a title or affiliations', () => {
     render(<ContributorsPage />);
     const person = find((p) => roles(p).length > 0 && !!affiliation(p).flag);
     const tile = within(tileOf(person.name));
-    const listed = tile
-      .getAllByTestId('role')
-      .map((badge) => badge.textContent);
-    expect(listed).toEqual(roles(person));
-    expect(tile.getByText('Roles')).toBeInTheDocument();
+    const listed = tile.getAllByTestId('tag').map((tag) => tag.textContent);
+    expect(listed).toEqual(tags(person));
+    expect(tile.queryByText('Roles')).toBeNull();
   });
 
-  it('marks leads and GSoC contributors with badges', () => {
+  it('tags leads with "Lead", and has no separate GSoC badge', () => {
     render(<ContributorsPage />);
     const lead = find(isLead);
-    expect(within(tileOf(lead.name)).getByText('Lead')).toBeInTheDocument();
+    expect(
+      within(tileOf(lead.name))
+        .getAllByTestId('tag')
+        .map((tag) => tag.textContent),
+    ).toContain('Lead');
     const gsoc = find(isGSoC);
-    expect(within(tileOf(gsoc.name)).getByText('GSoC')).toBeInTheDocument();
-    const neither = find((p) => !isLead(p) && !isGSoC(p));
-    const tile = within(tileOf(neither.name));
-    expect(tile.queryByText('Lead')).toBeNull();
-    expect(tile.queryByText('GSoC')).toBeNull();
+    // The GSoC roles say it, e.g. "GSoC '21 Contributor"
+    expect(within(tileOf(gsoc.name)).queryByText(/^GSoC$/)).toBeNull();
   });
 
-  it('links GitHub profiles by icon, without profile buttons', () => {
+  // Who is active is uniqueg's to record (`active` in contributor.json)
+  it('tags only contributors marked active with "Active"', () => {
     render(<ContributorsPage />);
-    const person = find((p) => !!p.github);
+    const inactive = find((p) => !p.active);
+    expect(within(tileOf(inactive.name)).queryByText('Active')).toBeNull();
+  });
+
+  it('links email, LinkedIn and GitHub as labelled buttons', () => {
+    render(<ContributorsPage />);
+    const person = find((p) => !!p.github && !!p.linkedin && !!p.email);
     const tile = within(tileOf(person.name));
     expect(
-      tile.getByRole('link', { name: 'GitHub profile' }).getAttribute('href'),
-    ).toBe(person.github);
-    expect(screen.queryByText(/View profile/i)).toBeNull();
-    expect(screen.queryByText(/^Contributor$/)).toBeNull();
-  });
-
-  // Pavel Nikonorov isn't on the first page: search for him
-  it('links websites by icon', async () => {
-    const user = userEvent.setup();
-    render(<ContributorsPage />);
-    await user.type(
-      screen.getByPlaceholderText('Search contributors...'),
-      'Pavel Nikonorov',
-    );
-    const website = () =>
-      within(tileOf('Pavel Nikonorov')).getByRole('link', { name: 'Website' });
-    expect(website()).toHaveAttribute('href', 'https://www.jandigitrust.org/');
-    await user.click(screen.getByRole('button', { name: 'List view' }));
-    expect(website()).toHaveAttribute('href', 'https://www.jandigitrust.org/');
-  });
-
-  it('shows no website icon without a website', () => {
-    render(<ContributorsPage />);
-    const person = find((p) => !p.website);
+      tile.getByRole('link', { name: `${person.name} on GitHub` }),
+    ).toHaveAttribute('href', person.github);
     expect(
-      within(tileOf(person.name)).queryByRole('link', { name: 'Website' }),
-    ).toBeNull();
+      tile.getByRole('link', { name: `${person.name} on LinkedIn` }),
+    ).toHaveAttribute('href', person.linkedin);
+    expect(
+      tile
+        .getByRole('link', { name: `Email ${person.name}` })
+        .getAttribute('href'),
+    ).toMatch(/^mailto:/);
+    const buttons = tileOf(person.name).querySelector(
+      '[data-section="buttons"]',
+    )!;
+    expect(
+      within(buttons as HTMLElement)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual(['Email', 'LinkedIn', 'GitHub']);
+  });
+
+  it('shows no website link', () => {
+    render(<ContributorsPage />);
+    tiles().forEach((tile) =>
+      expect(within(tile).queryByRole('link', { name: /website/i })).toBeNull(),
+    );
   });
 
   it('shows the same details in the list view', async () => {
@@ -167,26 +179,26 @@ describe('Contributors page', () => {
     const person = find((p) => isLead(p) && roles(p).length > 0 && !!p.github);
     const item = within(tileOf(person.name));
     expect(
-      item.getByRole('link', { name: 'GitHub profile' }).getAttribute('href'),
-    ).toBe(person.github);
+      item.getByRole('link', { name: `${person.name} on GitHub` }),
+    ).toHaveAttribute('href', person.github);
     expect(item.getByTestId('affiliation').textContent).toBe(
       affiliation(person).label,
     );
-    expect(item.getAllByTestId('role').map((r) => r.textContent)).toEqual(
-      roles(person),
+    expect(item.getAllByTestId('tag').map((t) => t.textContent)).toEqual(
+      tags(person),
     );
-    expect(item.getByText('Lead')).toBeInTheDocument();
-    expect(screen.queryByText(/^Profile$/)).toBeNull();
   });
 
-  // One height for all contributor cards, in every row
-  it('gives the contributor cards one height', () => {
+  it('puts the cards on the card system', () => {
     render(<ContributorsPage />);
-    const grids = new Set(
-      tiles().map((tile) => tile.parentElement?.parentElement),
-    );
-    expect(grids.size).toBe(1);
-    expect([...grids][0]).toHaveClass('grid', 'auto-rows-fr');
-    tiles().forEach((tile) => expect(tile).toHaveClass('h-full'));
+    tiles().forEach((tile) => {
+      expect(tile).toHaveAttribute('data-card-layout', 'person');
+      expect(tile.parentElement).toHaveAttribute('data-card-grid', '3');
+      expect(tile.id).toBe(
+        `contributor-${encodeURIComponent(
+          within(tile).getByRole('heading', { level: 3 }).textContent!,
+        )}`,
+      );
+    });
   });
 });

@@ -5,18 +5,24 @@ import productsData from '@/data/product.json';
 import servicesData from '@/data/services.json';
 import standardsData from '@/data/standards.json';
 import aaaiData from '@/data/aaai.json';
+import { contributors } from '@/lib/contributors';
+import { grants } from '@/lib/funding';
 import { operatorOf } from '@/lib/nodes';
 import {
   ButtonBar,
   Card,
   CARD_ROWS,
   CardGrid,
+  CardPeriod,
   ContactSection,
   EXTERNAL_NOTE,
   OrganisationHeading,
+  ResourceHeader,
   ROW_SPAN,
   ValuePoints,
 } from './card';
+import { ContributorCard } from './contributor-card';
+import { FundingCard } from './funding-card';
 import { NodeCard } from './node-card';
 import { ProductCatalog } from './product-catalog';
 import { ServiceCard } from './service-catalog';
@@ -32,6 +38,8 @@ const services = servicesData.services as Service[];
 const SECTIONS: Record<CardLayout, string[]> = {
   resource: ['header', 'description', 'points', 'tags', 'contact', 'buttons'],
   organisation: ['logo', 'organisation', 'contact', 'buttons'],
+  funding: ['header', 'period', 'description', 'tags', 'contact', 'buttons'],
+  person: ['header', 'tags', 'buttons'],
 };
 
 const sectionsOf = (card: HTMLElement) =>
@@ -62,6 +70,83 @@ describe('Card', () => {
       </Card>,
     );
     expect(screen.getByRole('article')).toHaveClass('border-dashed');
+  });
+
+  it('is highlighted on request', () => {
+    render(
+      <Card highlighted id="x" layout="person">
+        <div />
+      </Card>,
+    );
+    expect(screen.getByRole('article')).toHaveClass('ring-2');
+  });
+});
+
+describe('ResourceHeader', () => {
+  it('shows a logo on a square white tile, with the default alt text', () => {
+    render(<ResourceHeader logo="/x.png" name="FOCA" subtitle="Framework" />);
+    const logo = screen.getByRole('img');
+    expect(logo).toHaveAttribute('alt', 'FOCA logo');
+    expect(logo.closest('[data-logo]')).toHaveAttribute('data-logo', 'tile');
+  });
+
+  it('gives a logo with lettering a wide tile and its own alt text', () => {
+    render(
+      <ResourceHeader
+        logo="/eu.png"
+        logoAlt="Funded by the European Union"
+        logoKind="wide"
+        name="ELIXIR-STEERS"
+        subtitle="Horizon Europe"
+      />,
+    );
+    const logo = screen.getByAltText('Funded by the European Union');
+    expect(logo.closest('[data-logo]')).toHaveAttribute('data-logo', 'wide');
+  });
+
+  it('shows a photo as a round, decorative image, else initials', () => {
+    const { rerender } = render(
+      <ResourceHeader
+        logo="/contributors/ada.jpg"
+        logoKind="photo"
+        name="Ada Lovelace"
+        subtitle="ELIXIR Hub"
+      />,
+    );
+    const photo = document.querySelector('img')!;
+    // Decorative: the name is the title
+    expect(photo).toHaveAttribute('alt', '');
+    expect(photo.closest('[data-logo]')).toHaveAttribute('data-logo', 'photo');
+    rerender(
+      <ResourceHeader
+        logo={null}
+        logoKind="photo"
+        name="Ada Lovelace"
+        subtitle="ELIXIR Hub"
+      />,
+    );
+    expect(screen.getByText('AL')).toBeInTheDocument();
+  });
+
+  it('takes a subtitle with markup, e.g. a flag', () => {
+    render(
+      <ResourceHeader
+        name="Ada Lovelace"
+        subtitle={<span data-testid="sub">ELIXIR Hub</span>}
+      />,
+    );
+    expect(screen.getByTestId('sub')).toHaveTextContent('ELIXIR Hub');
+  });
+});
+
+describe('CardPeriod', () => {
+  it('shows the dates in their own section', () => {
+    render(<CardPeriod>1 February 2024 - 31 January 2027</CardPeriod>);
+    const period = screen.getByText('1 February 2024 - 31 January 2027');
+    expect(period.closest('[data-section]')).toHaveAttribute(
+      'data-section',
+      'period',
+    );
   });
 });
 
@@ -115,6 +200,21 @@ describe('ContactSection', () => {
     expect(screen.queryByRole('link')).toBeNull();
     expect(screen.getByText('Ada Lovelace')).toBeInTheDocument();
     expect(screen.getByText('AL')).toBeInTheDocument();
+  });
+
+  it('lists several people under one label', () => {
+    render(
+      <ContactSection
+        person={[
+          { name: 'ELIXIR Compute Platform', email: null, image: null },
+          { name: 'ELIXIR Tools Platform', email: null, image: null },
+        ]}
+        role="Recipients"
+      />,
+    );
+    expect(screen.getByText('Recipients')).toBeInTheDocument();
+    expect(screen.getByText('ELIXIR Compute Platform')).toBeInTheDocument();
+    expect(screen.getByText('ELIXIR Tools Platform')).toBeInTheDocument();
   });
 
   it('shows the "External" placeholder without a person', () => {
@@ -225,6 +325,26 @@ describe('sections of the cards', () => {
       const { unmount } = render(<NodeCard node={node} />);
       expect(sectionsOf(screen.getByRole('article')), node.code).toEqual(
         SECTIONS.organisation,
+      );
+      unmount();
+    });
+  });
+
+  it('are the same for every grant', () => {
+    grants.forEach((grant) => {
+      const { unmount } = render(<FundingCard grant={grant} />);
+      expect(sectionsOf(screen.getByRole('article')), grant.id).toEqual(
+        SECTIONS.funding,
+      );
+      unmount();
+    });
+  });
+
+  it('are the same for every contributor', () => {
+    contributors.forEach((person) => {
+      const { unmount } = render(<ContributorCard person={person} />);
+      expect(sectionsOf(screen.getByRole('article')), person.name).toEqual(
+        SECTIONS.person,
       );
       unmount();
     });

@@ -5,6 +5,7 @@ import {
   elixirNode,
   emailAddress,
   hasAffiliation,
+  isActive,
   isELIXIR,
   isExternal,
   isGSoC,
@@ -14,6 +15,7 @@ import {
   nodesRepresented,
   roles,
   sortContributors,
+  tags,
 } from './contributors';
 
 const person = (name: string, ...personRoles: string[]): Contributor => ({
@@ -175,5 +177,28 @@ describe('sortContributors', () => {
       person('Zoe'),
     ]);
     expect(sorted.map((p) => p.name)).toEqual(['Álvaro', 'anna', 'Bea', 'Zoe']);
+  });
+});
+
+describe('isActive', () => {
+  it('is true only where the data says so', () => {
+    expect(isActive({ name: 'A', active: true })).toBe(true);
+    expect(isActive({ name: 'B', active: false })).toBe(false);
+    expect(isActive({ name: 'C' })).toBe(false);
+  });
+});
+
+describe('tags', () => {
+  it('are "Active", "Lead", then the roles, without affiliations', () => {
+    expect(tags({ ...nodeMember, name: 'Alex Kanitz', active: true })).toEqual([
+      'Active',
+      'Lead',
+      'ELIXIR Compute Platform: Lead',
+    ]);
+  });
+
+  it('leave out "Active" and "Lead" where they do not apply', () => {
+    expect(tags(ossMember)).toEqual(["GSoC '21 Contributor"]);
+    expect(tags(external)).toEqual([]);
   });
 });

@@ -1,4 +1,5 @@
-// The card system of the Toolkit, Testbed and Trust pages: every card is a
+// The card system of the Toolkit, Testbed, Trust, Funding and Contributors
+// pages: every card is a
 // stack of sections, one per row of its grid. A card spans as many rows of
 // its `CardGrid` as it has sections and passes them on (CSS subgrid), so the
 // n-th section of every card in a row starts at the same height. Each layout
@@ -6,7 +7,14 @@
 // skipping it. See "Cards" in the README.
 import { ReactNode } from 'react';
 import Image from 'next/image';
-import { BookOpen, Check, ExternalLink, Globe, Mail } from 'lucide-react';
+import {
+  BookOpen,
+  Calendar,
+  Check,
+  ExternalLink,
+  Globe,
+  Mail,
+} from 'lucide-react';
 import { FaGithub, FaGitlab } from 'react-icons/fa6';
 import { CARD_LIMITS, type CardColumns } from '@/lib/card-text';
 import { cn } from '@/lib/utils';
@@ -23,13 +31,22 @@ import type { NodeStatus, Owner } from './types';
 // - resource: header, description, value propositions, tags or operator,
 //   contact, buttons (Toolkit products, core services, AAAI standards)
 // - organisation: logo, heading, contact, buttons (Nodes, AAAI providers)
-export const CARD_ROWS = { resource: 6, organisation: 4 } as const;
+// - funding: header, period, description, tags, contact, buttons (grants)
+// - person: header, tags, buttons (contributors)
+export const CARD_ROWS = {
+  resource: 6,
+  organisation: 4,
+  funding: 6,
+  person: 3,
+} as const;
 export type CardLayout = keyof typeof CARD_ROWS;
 
 // Literal class names, so that Tailwind finds them
 export const ROW_SPAN: Record<CardLayout, string> = {
   resource: 'row-span-6',
   organisation: 'row-span-4',
+  funding: 'row-span-6',
+  person: 'row-span-3',
 };
 
 /** The grid of a page section: one column on phones, then two or three */
@@ -58,10 +75,18 @@ interface CardProps {
   layout: CardLayout;
   // A dashed border, e.g. for what is still onboarding
   dashed?: boolean;
+  // A ring, e.g. for the contributor picked on the globe
+  highlighted?: boolean;
   children: ReactNode;
 }
 
-export function Card({ id, layout, dashed = false, children }: CardProps) {
+export function Card({
+  id,
+  layout,
+  dashed = false,
+  highlighted = false,
+  children,
+}: CardProps) {
   return (
     <article
       className={cn(
@@ -72,6 +97,7 @@ export function Card({ id, layout, dashed = false, children }: CardProps) {
         dashed
           ? 'border-dashed hover:border-warning/50'
           : 'hover:border-primary/40',
+        highlighted && 'border-primary ring-2 ring-primary/60',
       )}
       data-card-layout={layout}
       id={id}
@@ -81,19 +107,60 @@ export function Card({ id, layout, dashed = false, children }: CardProps) {
   );
 }
 
+// - tile: a logo on a square tile
+// - wide: a logo with lettering, e.g. the EU emblem with its statement
+// - photo: a person's photo, round
+export type LogoKind = 'tile' | 'wide' | 'photo';
+
 // Logos are made for white backgrounds, so they sit on white in both themes
-function LogoTile({ name, logo }: { name: string; logo: string | null }) {
+function LogoTile({
+  name,
+  logo,
+  alt,
+  kind,
+}: {
+  name: string;
+  logo: string | null;
+  alt?: string;
+  kind: LogoKind;
+}) {
+  if (kind === 'photo') {
+    return (
+      <div
+        className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border bg-muted"
+        data-logo="photo"
+      >
+        {logo ? (
+          // Decorative: the name is the card's title
+          <Image alt="" className="object-cover" fill sizes="44px" src={logo} />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="flex h-full w-full items-center justify-center text-sm font-semibold text-muted-foreground"
+          >
+            {initials(name)}
+          </div>
+        )}
+      </div>
+    );
+  }
   if (!logo) {
     return <Monogram name={name} />;
   }
   return (
-    <div className="relative h-11 w-11 shrink-0 rounded-xl border bg-white p-1.5">
+    <div
+      className={cn(
+        'relative h-11 shrink-0 rounded-xl border bg-white p-1.5',
+        kind === 'wide' ? 'w-[156px]' : 'w-11',
+      )}
+      data-logo={kind}
+    >
       <div className="relative h-full w-full">
         <Image
-          alt={`${name} logo`}
+          alt={alt ?? `${name} logo`}
           className="object-contain"
           fill
-          sizes="44px"
+          sizes={kind === 'wide' ? '156px' : '44px'}
           src={logo}
         />
       </div>
@@ -101,34 +168,56 @@ function LogoTile({ name, logo }: { name: string; logo: string | null }) {
   );
 }
 
-/** Resource layout: logo or initials, title (with a badge) and subtitle */
+/** Logo, photo or initials, title (with a badge) and subtitle */
 export function ResourceHeader({
   name,
   subtitle,
   logo = null,
+  logoAlt,
+  logoKind = 'tile',
   badge,
 }: {
   name: string;
-  // One line at common laptop widths (data tests)
-  subtitle: string;
+  // One line at common laptop widths (data tests), e.g. a tagline or an
+  // affiliation with its flag
+  subtitle: ReactNode;
   logo?: string | null;
+  // Replaces the default alt text "<name> logo"
+  logoAlt?: string;
+  logoKind?: LogoKind;
   badge?: ReactNode;
 }) {
   return (
     <div className="flex items-start gap-4 px-6 pt-6" data-section="header">
-      <LogoTile logo={logo} name={name} />
+      <LogoTile alt={logoAlt} kind={logoKind} logo={logo} name={name} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <h3 className="text-lg font-semibold tracking-tight">{name}</h3>
           {badge}
         </div>
-        <p className="mt-0.5 text-sm font-medium text-primary">{subtitle}</p>
+        <div className="mt-0.5 text-sm font-medium text-primary">
+          {subtitle}
+        </div>
       </div>
     </div>
   );
 }
 
-export function CardDescription({ children }: { children: string }) {
+/** A period, e.g. the dates of a grant, with a calendar icon */
+export function CardPeriod({ children }: { children: ReactNode }) {
+  return (
+    <p
+      className="flex items-center gap-2 px-6 pt-4 text-sm text-muted-foreground"
+      data-section="period"
+    >
+      <Calendar aria-hidden="true" className="h-4 w-4 shrink-0" />
+      <span>{children}</span>
+    </p>
+  );
+}
+
+// An empty row where a card has no description yet
+export function CardDescription({ children }: { children?: string }) {
   return (
     <p
       className="px-6 pt-4 text-sm leading-6 text-muted-foreground"
@@ -173,7 +262,7 @@ export function Tag({
   tone = 'neutral',
 }: {
   children: ReactNode;
-  tone?: 'neutral' | 'teal' | 'olive' | 'outline';
+  tone?: 'neutral' | 'teal' | 'olive' | 'outline' | 'success';
 }) {
   return (
     <span
@@ -185,7 +274,9 @@ export function Tag({
         tone === 'olive' && 'bg-brand-olive/20 font-semibold text-foreground',
         tone === 'outline' &&
           'text-muted-foreground ring-1 ring-inset ring-border',
+        tone === 'success' && 'bg-success/15 font-semibold text-foreground',
       )}
+      data-testid="tag"
     >
       {children}
     </span>
@@ -307,54 +398,68 @@ export function OrganisationHeading({
 
 export const EXTERNAL_NOTE = 'Maintained outside ELIXIR On-Cloud';
 
+function ContactPerson({ person }: { person: Owner }) {
+  return (
+    <div className="flex min-w-0 items-center gap-2.5">
+      {person.image ? (
+        // Decorative: the name follows
+        <Image
+          alt=""
+          className="h-8 w-8 shrink-0 rounded-full object-cover"
+          height={32}
+          src={person.image}
+          width={32}
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground"
+        >
+          {initials(person.name)}
+        </div>
+      )}
+      {person.email ? (
+        <a
+          className="truncate text-sm font-medium text-foreground hover:text-primary"
+          href={`mailto:${person.email}`}
+        >
+          {person.name}
+        </a>
+      ) : (
+        <p className="truncate text-sm font-medium text-foreground">
+          {person.name}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /**
- * One contact person under a role label, e.g. "Maintainer"; without one, the
- * "External" placeholder: for what ELIXIR On-Cloud doesn't control.
+ * Contact people under a role label, e.g. "Maintainer" or "Recipients";
+ * without one, the "External" placeholder: for what ELIXIR On-Cloud doesn't
+ * control.
  */
 export function ContactSection({
   role,
   person,
 }: {
   role: string;
-  person: Owner | null;
+  // One person or organisation, or several (stacked)
+  person: Owner | readonly Owner[] | null;
 }) {
+  const people =
+    person === null ? [] : Array.isArray(person) ? person : [person];
   return (
     <div className="px-6 pb-6 pt-5" data-section="contact">
       <div className="border-t pt-4">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {role}
         </p>
-        {person ? (
-          <div className="flex min-w-0 items-center gap-2.5">
-            {person.image ? (
-              // Decorative: the name follows
-              <Image
-                alt=""
-                className="h-8 w-8 shrink-0 rounded-full object-cover"
-                height={32}
-                src={person.image}
-                width={32}
-              />
-            ) : (
-              <div
-                aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground"
-              >
-                {initials(person.name)}
-              </div>
-            )}
-            {person.email ? (
-              <a
-                className="truncate text-sm font-medium text-foreground hover:text-primary"
-                href={`mailto:${person.email}`}
-              >
-                {person.name}
-              </a>
-            ) : (
-              <p className="truncate text-sm font-medium text-foreground">
-                {person.name}
-              </p>
-            )}
+        {people.length > 0 ? (
+          <div className="space-y-2">
+            {people.map((one) => (
+              <ContactPerson key={one.name} person={one} />
+            ))}
           </div>
         ) : (
           <div className="flex min-w-0 items-center gap-2.5">
@@ -397,8 +502,8 @@ export function ButtonBar({
   );
 }
 
-// Opens in a new tab, as all links of the bar but "Contact"
-function OutLink({
+// Opens in a new tab, as all links of the bar but "Contact" and "Email"
+export function OutLink({
   href,
   label,
   primary = false,
@@ -471,6 +576,20 @@ export function ActionButton({
       {children}
       <ExternalLink className="h-3 w-3 opacity-70" />
     </OutLink>
+  );
+}
+
+/** A person's address, as a plain button of the bar */
+export function EmailButton({ name, email }: { name: string; email: string }) {
+  return (
+    <a
+      aria-label={`Email ${name}`}
+      className={linkButton}
+      href={`mailto:${email}`}
+    >
+      <Mail className="h-4 w-4" />
+      Email
+    </a>
   );
 }
 
