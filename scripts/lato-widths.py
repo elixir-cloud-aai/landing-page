@@ -35,7 +35,5 @@ widths = {
     for code in range(start, end + 1)
     if code in cmap
 }
-OUT.write_text(
-    json.dumps(widths, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
-)
+OUT.write_text(json.dumps(widths, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 print(f"{len(widths)} widths written to {OUT.relative_to(ROOT)}")

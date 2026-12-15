@@ -1,7 +1,5 @@
-import Image from 'next/image';
 import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { Owner } from './types';
 
 // The buttons in the bottom bar of the cards
 export const linkButton =
@@ -25,7 +23,8 @@ function hash(value: string) {
   return Math.abs(h);
 }
 
-function initials(name: string) {
+/** Up to two initials of a name, e.g. "CR" for "Cloud Registry" */
+export function initials(name: string) {
   return name
     .replace(/[^A-Za-z0-9 ]/g, ' ')
     .split(' ')
@@ -54,55 +53,6 @@ export function Monogram({
     >
       {initials(name)}
     </div>
-  );
-}
-
-// `role` is shown when there is no email; pass null where the surrounding
-// heading already names the role.
-export function OwnerChip({
-  owner,
-  role = 'Maintainer',
-}: {
-  owner: Owner;
-  role?: string | null;
-}) {
-  return (
-    <div className="flex min-w-0 items-center gap-2.5">
-      {owner.image ? (
-        <Image
-          alt=""
-          className="h-8 w-8 shrink-0 rounded-full object-cover"
-          height={32}
-          src={owner.image}
-          width={32}
-        />
-      ) : (
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground">
-          {initials(owner.name)}
-        </div>
-      )}
-      <div className="min-w-0 text-xs leading-tight">
-        <p className="truncate font-medium text-foreground">{owner.name}</p>
-        {owner.email ? (
-          <a
-            className="truncate text-muted-foreground hover:text-primary"
-            href={`mailto:${owner.email}`}
-          >
-            {owner.email}
-          </a>
-        ) : (
-          role && <p className="text-muted-foreground">{role}</p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-export function StandardChip({ label }: { label: string }) {
-  return (
-    <span className="inline-flex items-center rounded-md border bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground">
-      {label}
-    </span>
   );
 }
 

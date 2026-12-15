@@ -8,9 +8,15 @@ import { ReactNode } from 'react';
 import Image from 'next/image';
 import { BookOpen, Check, ExternalLink, Globe, Mail } from 'lucide-react';
 import { FaGithub, FaGitlab } from 'react-icons/fa6';
-import { CARD_LIMITS } from '@/lib/card-text';
+import { CARD_LIMITS, type CardColumns } from '@/lib/card-text';
 import { cn } from '@/lib/utils';
-import { isGitlabUrl, linkButton, Monogram, primaryButton } from './shared';
+import {
+  initials,
+  isGitlabUrl,
+  linkButton,
+  Monogram,
+  primaryButton,
+} from './shared';
 import type { NodeStatus, Owner } from './types';
 
 // The sections of each layout, top to bottom:
@@ -31,7 +37,7 @@ export function CardGrid({
   columns,
   children,
 }: {
-  columns: 2 | 3;
+  columns: CardColumns;
   children: ReactNode;
 }) {
   return (
@@ -297,16 +303,6 @@ export function OrganisationHeading({
       </div>
     </div>
   );
-}
-
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
 }
 
 export const EXTERNAL_NOTE = 'Maintained outside ELIXIR On-Cloud';

@@ -19,7 +19,8 @@ export const SAFETY = 0.97;
 // `max-w-7xl` (1280) with `lg:px-8` (32 each side), so the cards get the same
 // width at both, and at every width from about 1300 px. Narrower windows
 // (tablets) have narrower cards, where texts may take more lines; the
-// sections still line up. Keep in step with `CardGrid` and the sections of card.tsx.
+// sections still line up. Keep in step with `CardGrid` and the sections of
+// card.tsx.
 export const CARD_LAYOUT = {
   content: 1280 - 2 * 32,
   gap: 24,
