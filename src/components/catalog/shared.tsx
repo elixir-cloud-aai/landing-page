@@ -26,7 +26,8 @@ function hash(value: string) {
 /** Up to two initials of a name, e.g. "CR" for "Cloud Registry" */
 export function initials(name: string) {
   return name
-    .replace(/[^A-Za-z0-9 ]/g, ' ')
+    .normalize('NFC')
+    .replace(/[^\p{L}\p{N} ]/gu, ' ')
     .split(' ')
     .filter(Boolean)
     .map((part) => part[0])

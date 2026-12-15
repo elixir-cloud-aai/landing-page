@@ -51,7 +51,7 @@ describe('standards.json', () => {
   );
 });
 
-// Our own standard names its maintainer; the others are "External"
+// Our own standard names its editor; the others are "External"
 it('names uniqueg as the contact of tes-authzen only', () => {
   expect(
     standards

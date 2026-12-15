@@ -90,19 +90,26 @@ describe('StandardCard', () => {
     expect(card().queryByText('Live')).toBeNull();
   });
 
-  it('names the maintainer, or "External"', () => {
+  it('names the editor, or "External"', () => {
     const { unmount } = render(<StandardCard standard={base} />);
-    expect(card().getByText('Maintainer')).toBeInTheDocument();
+    expect(card().getByText('Editor')).toBeInTheDocument();
     expect(card().getByText('External')).toBeInTheDocument();
     unmount();
     render(
       <StandardCard
         standard={{
           ...base,
-          contact: { name: 'Ada Lovelace', email: null, image: null },
+          contact: {
+            name: 'Ada Lovelace',
+            email: 'ada@example.org',
+            image: null,
+          },
         }}
       />,
     );
+    expect(
+      card().getByRole('link', { name: 'Contact Ada Lovelace' }),
+    ).toHaveAttribute('href', 'mailto:ada@example.org');
     expect(card().getByText('Ada Lovelace')).toBeInTheDocument();
     expect(card().queryByText('External')).toBeNull();
   });

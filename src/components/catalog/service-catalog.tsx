@@ -32,6 +32,9 @@ export function ServiceCard({
   // The Node that runs the service
   operator: ElixirNode | null;
 }) {
+  // Only from the service: the liaison of its Node may be someone else
+  const owner = service.owners[0] ?? null;
+
   return (
     <Card
       dashed={service.status === 'Onboarding'}
@@ -62,8 +65,9 @@ export function ServiceCard({
       ) : (
         <CardTags />
       )}
-      <ContactSection person={service.owners[0] ?? null} role="Service owner" />
+      <ContactSection person={owner} role="Service owner" />
       <ButtonBar
+        contact={owner}
         primary={
           service.deploymentUrl ? (
             <ActionButton

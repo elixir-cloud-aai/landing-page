@@ -449,26 +449,17 @@ function ContactPerson({ person }: { person: Owner }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
       <PersonPhoto name={person.name} photo={person.image} small />
-      {person.email ? (
-        <a
-          className="truncate text-sm font-medium text-foreground hover:text-primary"
-          href={`mailto:${person.email}`}
-        >
-          {person.name}
-        </a>
-      ) : (
-        <p className="truncate text-sm font-medium text-foreground">
-          {person.name}
-        </p>
-      )}
+      <p className="truncate text-sm font-medium text-foreground">
+        {person.name}
+      </p>
     </div>
   );
 }
 
 /**
  * Contact people under a role label, e.g. "Maintainer" or "Recipients";
- * without one, the "External" placeholder: for what ELIXIR On-Cloud doesn't
- * control.
+ * without one, the "External" placeholder: for products outside our GitHub
+ * organisation and the standards of others. The button bar links their email.
  */
 export function ContactSection({
   role,
@@ -511,15 +502,32 @@ export function ContactSection({
   );
 }
 
+// Writes to the person of the contact section
+function ContactButton({ name, email }: { name: string; email: string }) {
+  return (
+    <a
+      aria-label={`Contact ${name}`}
+      className={linkButton}
+      href={`mailto:${email}`}
+    >
+      <Mail className="h-4 w-4" />
+      Contact
+    </a>
+  );
+}
+
 /**
- * The buttons, always the last section: links on the left, the card's main
- * action on the right
+ * The buttons, always the last section: links on the left, then "Contact",
+ * and the card's main action on the right
  */
 export function ButtonBar({
   children,
+  contact = null,
   primary,
 }: {
   children?: ReactNode;
+  // The person of the contact section: "Contact" where they have an email
+  contact?: Owner | null;
   primary?: ReactNode;
 }) {
   return (
@@ -528,6 +536,9 @@ export function ButtonBar({
       data-section="buttons"
     >
       {children}
+      {contact?.email && (
+        <ContactButton email={contact.email} name={contact.name} />
+      )}
       {primary && <div className="ml-auto flex">{primary}</div>}
     </div>
   );
@@ -620,15 +631,6 @@ export function EmailButton({ name, email }: { name: string; email: string }) {
     >
       <Mail className="h-4 w-4" />
       Email
-    </a>
-  );
-}
-
-export function ContactButton({ email }: { email: string }) {
-  return (
-    <a className={primaryButton} href={`mailto:${email}`}>
-      <Mail className="h-4 w-4" />
-      Contact
     </a>
   );
 }

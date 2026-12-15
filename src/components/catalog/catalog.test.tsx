@@ -9,7 +9,13 @@ import { flagCode, operatorOf } from '@/lib/nodes';
 import { sortProducts } from '@/lib/products';
 import { ProductCatalog } from './product-catalog';
 import { ServiceCard } from './service-catalog';
-import { FilterBar, isGitlabUrl, matchesQuery, Monogram } from './shared';
+import {
+  FilterBar,
+  initials,
+  isGitlabUrl,
+  matchesQuery,
+  Monogram,
+} from './shared';
 import type { ElixirNode, Product, Service } from './types';
 
 // In the order of the listing
@@ -259,8 +265,8 @@ describe('ProductCatalog', () => {
     });
   });
 
-  // Partner products are made by others: their maintainers aren't ours to
-  // name
+  // Partner products are those outside our GitHub organisation, whoever
+  // maintains them
   it('shows the maintainer, "External" for partner products', () => {
     render(<ProductCatalog products={products} />);
     products.forEach((product) => {
@@ -304,6 +310,35 @@ describe('ProductCatalog', () => {
         ).toHaveAttribute('href', product.docsUrl);
       }
     });
+  });
+
+  it('has one "Contact" button where the maintainer has an email', () => {
+    render(<ProductCatalog products={products} />);
+    products.forEach((product) => {
+      const card = screen
+        .getAllByRole('article')
+        .find((c) => c.id === product.id)!;
+      const contacts = within(card).queryAllByRole('link', {
+        name: /^Contact /,
+      });
+      expect(
+        contacts.map((link) => link.getAttribute('href')),
+        product.id,
+      ).toEqual(product.owner?.email ? [`mailto:${product.owner.email}`] : []);
+    });
+  });
+
+  // Conquest has no structured docs yet
+  it('links only the code of Conquest', () => {
+    render(<ProductCatalog products={products} />);
+    const card = screen
+      .getAllByRole('article')
+      .find((c) => c.id === 'conquest')!;
+    expect(
+      within(card)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual(['Code']);
   });
 });
 
@@ -357,6 +392,36 @@ describe('ServiceCard', () => {
     expect(link.querySelector('img')).toHaveAttribute('src', '/flags/fr.svg');
   });
 
+  // The service owner may be someone else than the liaison of its Node
+  it('names the service owner, never the liaison of the operator', () => {
+    const operator = {
+      ...nodes[0],
+      liaison: { name: 'Node Liaison', email: 'n@example.org', image: null },
+    };
+    const service = services.find((s) => s.id === 'elixir-on-cloud-registry')!;
+    const owner = { name: 'Ada Owner', email: 'a@example.org', image: null };
+    const { rerender } = render(
+      <ServiceCard
+        operator={operator}
+        service={{ ...service, owners: [owner] }}
+      />,
+    );
+    expect(screen.getByText('Ada Owner')).toBeInTheDocument();
+    expect(screen.queryByText('Node Liaison')).toBeNull();
+    expect(screen.getByRole('link', { name: /^Contact/ })).toHaveAttribute(
+      'href',
+      'mailto:a@example.org',
+    );
+
+    // No default either: "External" without an owner
+    rerender(
+      <ServiceCard operator={operator} service={{ ...service, owners: [] }} />,
+    );
+    expect(screen.getByText('External')).toBeInTheDocument();
+    expect(screen.queryByText('Node Liaison')).toBeNull();
+    expect(screen.queryByRole('link', { name: /^Contact/ })).toBeNull();
+  });
+
   it('shows "External" and no operator without owner or Node', () => {
     const service = services.find((s) => s.id === 'protes-gateway')!;
     render(<ServiceCard operator={null} service={service} />);
@@ -364,6 +429,19 @@ describe('ServiceCard', () => {
     expect(card.getByText('Service owner')).toBeInTheDocument();
     expect(card.getByText('External')).toBeInTheDocument();
     expect(card.queryByText('Live')).toBeNull();
+  });
+});
+
+describe('initials', () => {
+  it.each([
+    ['Cloud Registry', 'CR'],
+    ['TRS-Filer', 'TF'],
+    ['Viktória Spišaková', 'VS'],
+    ['Álvaro González Álvarez', 'ÁG'],
+    // Accents as combining marks
+    ['Álvaro González'.normalize('NFD'), 'ÁG'],
+  ])('of %s are %s', (name, expected) => {
+    expect(initials(name)).toBe(expected);
   });
 });
 

@@ -52,9 +52,11 @@ function ProductCard({ product }: { product: Product }) {
         ))}
         {product.license && <Tag tone="outline">{product.license}</Tag>}
       </CardTags>
-      {/* Partner products are maintained by others: "External" */}
+      {/* Partner products live outside our GitHub organisation:
+          "External" */}
       <ContactSection person={product.owner} role="Maintainer" />
       <ButtonBar
+        contact={product.owner}
         primary={
           product.docsUrl && (
             <DocsButton name={product.name} primary url={product.docsUrl} />

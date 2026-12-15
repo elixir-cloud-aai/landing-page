@@ -64,13 +64,14 @@ describe('product.json', () => {
       expectImageExists(product.owner);
       expect(typeof product.partner).toBe('boolean');
       expect(typeof product.cloudNative).toBe('boolean');
-      // Maintaining partner products isn't ours to decide: their cards say
-      // "External"; all other products name their maintainer
-      if (product.partner) {
-        expect(product.owner).toBeNull();
-      } else {
-        expect(product.owner?.name).toBeTruthy();
-      }
+      // Where the repository lives decides, not who maintains it: products
+      // in our GitHub organisation name their maintainer, all others are
+      // partner products, whose cards say "External"
+      const ours = !!product.repoUrl?.startsWith(
+        'https://github.com/elixir-cloud-aai/',
+      );
+      expect(!!product.owner?.name).toBe(ours);
+      expect(product.partner).toBe(!ours);
     },
   );
 });
@@ -145,7 +146,6 @@ describe('nodes.json', () => {
         expect(publicFile(node.logo), node.logo).toBe(true);
       }
       expectHttpsOrNull(node.website);
-      expectHttpsOrNull(node.contact?.url);
       expectImageExists(node.liaison);
     },
   );
@@ -173,10 +173,9 @@ describe('nodes.json', () => {
       logo: '/nodes/jan-digitrust.png',
       liaison: {
         name: 'Pavel Nikonorov',
-        email: null,
+        email: 'pavel@jandigitrust.org',
         image: '/contributors/pavel_nikonorov.jpg',
       },
-      contact: { email: 'pavel@jandigitrust.org', url: null },
     });
     expect(JSON.stringify(node)).not.toMatch(/ELIXIR/i);
   });

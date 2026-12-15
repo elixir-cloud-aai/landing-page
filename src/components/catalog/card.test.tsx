@@ -173,7 +173,7 @@ describe('CardGrid', () => {
 });
 
 describe('ContactSection', () => {
-  it('shows the role and a person, linked by email where known', () => {
+  it('shows the role and a person, as plain text', () => {
     const { rerender } = render(
       <ContactSection
         person={{
@@ -185,10 +185,9 @@ describe('ContactSection', () => {
       />,
     );
     expect(screen.getByText('Maintainer')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ada Lovelace' })).toHaveAttribute(
-      'href',
-      'mailto:ada@example.org',
-    );
+    expect(screen.getByText('Ada Lovelace')).toBeInTheDocument();
+    // The button bar links the address ("Contact"), not the name
+    expect(screen.queryByRole('link')).toBeNull();
     // The photo is decorative: the name follows
     expect(document.querySelector('img')).toHaveAttribute('alt', '');
     // No address as text, so that every card shows the same lines
@@ -239,6 +238,32 @@ describe('ButtonBar', () => {
     expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(
       ['Docs', 'Code', 'Main'],
     );
+  });
+});
+
+describe('ButtonBar with a contact', () => {
+  const ada = { name: 'Ada Lovelace', email: 'ada@example.org', image: null };
+
+  it('puts "Contact" after the links and before the main action', () => {
+    render(
+      <ButtonBar contact={ada} primary={<a href="#main">Main</a>}>
+        <a href="#code">Code</a>
+      </ButtonBar>,
+    );
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(
+      ['Code', 'Contact', 'Main'],
+    );
+    expect(
+      screen.getByRole('link', { name: 'Contact Ada Lovelace' }),
+    ).toHaveAttribute('href', 'mailto:ada@example.org');
+  });
+
+  it.each([
+    ['a person without an email', { ...ada, email: null }],
+    ['nobody', null],
+  ])('has no "Contact" button for %s', (_, contact) => {
+    render(<ButtonBar contact={contact} />);
+    expect(screen.queryByRole('link')).toBeNull();
   });
 });
 
@@ -357,12 +382,13 @@ describe('sections of the cards', () => {
     render(<ProductCatalog products={productsData.products as Product[]} />);
     screen.getAllByRole('article').forEach((card) => {
       expect(card.lastElementChild).toHaveAttribute('data-section', 'buttons');
-      // No links outside the bar, but the contact person's email
+      // No links outside the bar
       within(card)
         .getAllByRole('link')
         .forEach((link) =>
-          expect(['buttons', 'contact']).toContain(
-            link.closest('[data-section]')!.getAttribute('data-section'),
+          expect(link.closest('[data-section]')).toHaveAttribute(
+            'data-section',
+            'buttons',
           ),
         );
     });

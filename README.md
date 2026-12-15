@@ -54,27 +54,30 @@ Content lives in JSON files under [`src/data/`](src/data/):
 | `funding.json`     | [Funding](https://elixir-on.cloud/funding)                                                                      |
 
 In `contributor.json`, `roles` holds a contributor's affiliation and their
-roles. The affiliation is an ELIXIR Node (e.g. `ELIXIR Finland`, also
-`ELIXIR Hub` and `EMBL-EBI`), `OSS Contributor` or `External Contributor`;
-it is shown under the name, a Node with its flag, and sets the ELIXIR, OSS
-and External filters. A new Node needs its flag in `public/flags/` and an
-entry in `NODE_FLAGS` in
-[`src/lib/contributors.ts`](src/lib/contributors.ts), which also lists the
-leads (Lead filter and tag). Node names must match it exactly. All other
-entries, for example `GSoC '21 Contributor`, are roles; those with `GSoC` set the
-GSoC filter. `active: true` marks who contributes now (tag and filter
-"Active"); without it, nobody shows as active. The card's one tag list is
-"Active", "Lead", then the roles. Contributors are listed by name. Each card
-links `email`, `linkedin` and `github` as buttons, where set (`website` and
-`orcid` stay in the data, unshown).
+roles. The affiliation is an ELIXIR Node (e.g. `ELIXIR Finland`, also `ELIXIR
+Hub` and `EMBL-EBI`), `OSS Contributor` or `External Contributor`; it is shown
+under the name, a Node with its flag, and sets the ELIXIR, OSS and External
+filters. A new Node needs its flag in `public/flags/` and an entry in
+`NODE_FLAGS` in [`src/lib/contributors.ts`](src/lib/contributors.ts), which
+also lists the leads (Lead filter and tag). Node names must match it exactly.
+All other entries, for example `GSoC '21 Contributor`, are roles; those with
+`GSoC` set the GSoC filter. `active: true` marks who contributes now (tag and
+filter "Active"); without it, nobody shows as active. The card's one tag list
+is "Active", "Lead", then the roles. Contributors are listed by name. Each
+card links `email`, `linkedin` and `github` as buttons, where set (`website`
+and `orcid` stay in the data, unshown).
 
 In `nodes.json`, `code` is the Node's country code (its flag in
-`public/flags/` and its anchor on the Testbed page, e.g. `#cz`). A Node that
-isn't an ELIXIR Node, such as JAN DIGITRUST, has a code of its own and the
-country code of its flag in the optional `flag`; the optional `location`
-(e.g. a cloud region) replaces the name next to the flag. The `nodes` of a
-service in `services.json` name a Node by its `code` in `nodes.json`; their
-`name` and `flag` must match that entry (the data tests check this).
+`public/flags/` and its anchor on the Testbed page, for example `#cz`). A Node
+that isn't an ELIXIR Node, such as JAN DIGITRUST, has a code of its own and
+the country code of its flag in the optional `flag`; the optional `location`
+(for example a cloud region) replaces the name next to the flag. `liaison` is
+the Node's contact person; their `email`, where set, makes the "Contact"
+button, and nothing stands in for it. The `nodes` of a service in
+`services.json` name a Node by its `code` in `nodes.json`; their `name` and
+`flag` must match that entry (the data tests check this). The `owners` of a
+service name its service owner, who may be someone else than the `liaison` of
+its Node: the card never falls back to the liaison.
 
 To change content, edit the relevant file and open a pull request.
 
@@ -83,7 +86,7 @@ planned ones. `specUrl` is the specification ("Open standard"); `repoUrl` and
 `docsUrl` add the Docs and Code buttons where a code repository or official
 documentation exists. `tags` say what a standard does (`Authentication`,
 `Authorisation` or `Tokens`, listed first among the filters) and who
-publishes it. `contact` names the maintainer of our own standards; it is
+publishes it. `contact` names the editor of our own standards; it is
 `null` for the standards of others, whose cards say "External". Set `logo`
 only for an official logo whose terms allow its use here, unchanged; the card
 shows the initials otherwise. No standard
@@ -121,17 +124,19 @@ The listings (Toolkit, Trust's AAAI standards, Funding, Contributors) share
 one filter behaviour ([`src/lib/filters.ts`](src/lib/filters.ts)): several
 filters can be selected, and an item is listed if it matches any of them. The
 selection is kept in the URL, so a link can open a listing with filters set,
-e.g. `/toolkit?filter=ga4gh-tes,ga4gh-wes` or `/trust?filter=authorisation`. A
-filter's id is its label in lower case, with dashes for spaces and other
-characters.
+for example `/toolkit?filter=ga4gh-tes,ga4gh-wes` or
+`/trust?filter=authorisation`. A filter's id is its label in lower case, with
+dashes for spaces and other characters.
 
-In `product.json`, `partner` marks the products of others (they list no
-`owner`: their maintainers aren't ours to name, and their cards say
-"External"; all other products name their `owner`), and `cloudNative` the ones
-that run natively on Kubernetes. Besides the GA4GH standards, the Toolkit
-page filters by both, and by "ELIXIR On-Cloud products" (all that aren't
-partner products). Each stat in its header opens the listing with its
-filters set.
+In `product.json`, `partner` marks the products whose repository lives outside
+the [elixir-cloud-aai](https://github.com/elixir-cloud-aai) GitHub
+organisation. Where the repository lives decides, not who maintains it: these
+products list no `owner`, and their cards say "External"; all products in the
+organisation name their maintainer as `owner` (the data tests check this).
+`cloudNative` marks the products that run natively on Kubernetes. Besides the
+GA4GH standards, the Toolkit page filters by both, and by "ELIXIR On-Cloud
+products" (all that aren't partner products). Each stat in its header opens
+the listing with its filters set.
 
 The home page's texts are those of the promotion materials (the wording
 sheet of the [brand kit][brand-kit]): the positioning line, the mission as
@@ -159,14 +164,17 @@ skipping it.
 | Funding      | header (programme logo, title, subtitle), period, description, tags, contact (recipients), buttons        | Funding grants                                             |
 | Person       | header (photo, name, affiliation with flag), tags, buttons (Email, LinkedIn, GitHub)                      | Contributors                                               |
 
-Every card ends with the buttons: links on the left, the main action on the
-right. Every card but a contributor's has a contact section before them:
-people under a role label (Maintainer, Service owner, Node liaison, Provider
-liaison, Recipient), or "External" where ELIXIR On-Cloud doesn't control what
-the card describes. Tags (with a search box and filters) are only for listings
-that can grow long: Toolkit products, AAAI standards, grants and contributors.
-The operator of a core service is the Node it names in
-`nodes` (exactly one), shown as on the Node cards.
+Every card ends with the buttons: links on the left, then "Contact", and the
+main action on the right. Every card but a contributor's has a contact section
+before them: people under a role label (Maintainer, Editor, Service owner,
+Node liaison, Provider liaison, Recipient), or "External" where the data names
+nobody (products outside our GitHub organisation, standards of others).
+"Contact" writes to the person of the contact section; without an `email` in
+the data, there is no such button, and recipients of grants never have one.
+Tags (with a search box and filters) are only for listings that can grow long:
+Toolkit products, AAAI standards, grants and contributors. The operator of a
+core service is the Node it names in `nodes` (exactly one), shown as on the
+Node cards.
 
 The texts of Resource cards must fit their sections at common laptop widths
 (1366 and 1440 px, the same card widths as any window from about 1300 px; on
