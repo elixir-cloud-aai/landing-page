@@ -223,11 +223,12 @@ licence (the logos are trademarks of ELIXIR, `LicenseRef-ELIXIR-Trademark.txt`):
 Never recolour, stretch or convert the logo files; take other variants or
 sizes from the release ZIP.
 
-**Icons:** the commitments on the home page use the commitment icons of the
-brand kit ([v1.1.0][brand-kit]: `open`, `standards`, `vendor`, `agent`; CC BY
-4.0, © ELIXIR On-Cloud), with the same paths, drawn in `currentColor` so that
-they take the palette colour of the theme: royal blue in light mode, teal in
-dark mode, both colours the kit ships the icons in
+**Icons:** the commitments on the home page use icons of the brand kit
+([v1.1.0][brand-kit]: the commitment icons `open`, `standards` and `vendor`,
+and the tag icon `agent`; CC BY 4.0, © ELIXIR On-Cloud), with the same paths,
+drawn in `currentColor` so that they take the palette colour of the theme:
+royal blue in light mode, teal in dark mode, both colours the kit ships the
+icons in
 ([`src/components/home/commitment-icons.tsx`](src/components/home/commitment-icons.tsx)).
 
 **Web exception, lockup size:** the kit's minimum width for the lockup is
@@ -445,6 +446,10 @@ This repository is licensed under [Apache 2.0](LICENSE), except:
   of ELIXIR, from the brand kit, not under Apache 2.0
   ([`LicenseRef-ELIXIR-Trademark.txt`](public/brand/LicenseRef-ELIXIR-Trademark.txt));
   they may be used unchanged to refer to ELIXIR On-Cloud;
+- the brand kit's icons in
+  [`src/components/home/commitment-icons.tsx`](src/components/home/commitment-icons.tsx):
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), © ELIXIR
+  On-Cloud, from the [brand kit][brand-kit];
 - the fonts in [`src/fonts/`](src/fonts/): SIL Open Font License 1.1, with
   the licence next to each font (`OFL.txt`);
 - third-party logos and images in [`public/`](public/) (for example

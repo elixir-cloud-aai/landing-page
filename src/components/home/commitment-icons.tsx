@@ -1,8 +1,13 @@
 import type { FC, ReactNode, SVGProps } from 'react';
 
-// The commitment icons of the brand kit (elixir-cloud-aai/brand v1.1.0,
-// `icons/<colour>/{open,standards,vendor,agent}.svg`, CC BY 4.0): the same
-// paths, drawn in `currentColor` so that they follow the theme.
+// SPDX-FileCopyrightText: 2026 ELIXIR On-Cloud <cloud-service@elixir-europe.org>
+// SPDX-License-Identifier: CC-BY-4.0
+//
+// Icons of the brand kit (https://github.com/elixir-cloud-aai/brand, v1.1.0,
+// `icons/<colour>/<name>.svg`; CC BY 4.0,
+// https://creativecommons.org/licenses/by/4.0/): the commitment icons
+// `open`, `standards` and `vendor`, and the tag icon `agent`. The same paths,
+// drawn in `currentColor` so that they follow the theme.
 const BrandIcon: FC<SVGProps<SVGSVGElement> & { children: ReactNode }> = ({
   children,
   ...props
