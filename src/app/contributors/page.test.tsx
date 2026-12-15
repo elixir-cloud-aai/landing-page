@@ -62,7 +62,7 @@ const find = (test: (person: Contributor) => boolean, firstPage = true) => {
 
 describe('Contributors page on scroll', () => {
   beforeEach(stubScrolling);
-  beforeEach(() => window.history.replaceState({}, '', '/'));
+  beforeEach(() => window.history.replaceState({ __NA: true }, '', '/'));
   const names = () =>
     tiles().map(
       (tile) => within(tile).getByRole('heading', { level: 3 }).textContent,

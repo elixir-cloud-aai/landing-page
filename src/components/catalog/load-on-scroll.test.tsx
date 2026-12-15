@@ -12,9 +12,12 @@ import { StandardCatalog } from './standard-card';
 import type { Product, Standard } from './types';
 import { BATCH, inBatches, LoadOnScroll } from './load-on-scroll';
 
+// As the history entries that Next.js makes
+const ROUTER = { __NA: true };
+
 beforeEach(stubScrolling);
 beforeEach(() => {
-  window.history.replaceState({}, '', '/');
+  window.history.replaceState(ROUTER, '', '/');
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -161,7 +164,7 @@ describe('LoadOnScroll', () => {
     expect(shown()).toBe(48);
     leave(second);
     // A new visit is another history entry
-    window.history.pushState({}, '', '/');
+    window.history.pushState(ROUTER, '', '/');
     render(list(60, { resetKey: 'tes' }));
     expect(shown()).toBe(24);
   });
@@ -185,7 +188,7 @@ describe('LoadOnScroll', () => {
 
   it('saves nothing while the first batch is enough', () => {
     leave(render(list(60)));
-    expect(window.history.state).toEqual({});
+    expect(window.history.state).toEqual(ROUTER);
   });
 
   it('has all entries in the prerendered page', () => {
@@ -234,7 +237,7 @@ describe('LoadOnScroll', () => {
   describe('following a link on the page', () => {
     const scrollIntoView = vi.fn();
     const follow = (hash: string) => {
-      window.history.replaceState({}, '', `/${hash}`);
+      window.history.replaceState(ROUTER, '', `/${hash}`);
       fireEvent(window, new Event('hashchange'));
     };
     beforeEach(() => {
@@ -314,5 +317,12 @@ describe('card pages', () => {
       .filter((path) => readFileSync(path, 'utf8').includes('<CardGrid'))
       .map((path) => basename(path));
     expect(direct).toEqual(['load-on-scroll.tsx']);
+  });
+
+  it('link to places on the page with Link, so that going back works', () => {
+    const plain = sources(join(process.cwd(), 'src')).filter((path) =>
+      /<a\s[^>]*href="#/.test(readFileSync(path, 'utf8')),
+    );
+    expect(plain).toEqual([]);
   });
 });

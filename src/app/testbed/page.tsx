@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowDown, ExternalLink, Network } from 'lucide-react';
 import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
@@ -38,13 +39,13 @@ export default function TestbedPage() {
       <PageHero
         actions={
           <>
-            <a
+            <Link
               className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
               href="#nodes"
             >
               Browse Nodes
               <ArrowDown className="h-4 w-4" />
-            </a>
+            </Link>
             <a
               className="inline-flex h-11 items-center gap-2 rounded-full border bg-card px-6 text-sm font-semibold transition-colors hover:bg-muted"
               href={DOCS_OPERATORS_URL}

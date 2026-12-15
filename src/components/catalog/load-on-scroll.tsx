@@ -11,6 +11,7 @@ import {
 } from 'react';
 import type { CardColumns } from '@/lib/card-text';
 import { readHistoryState, useSaveInHistory } from '@/lib/use-history-state';
+import { useListPlace } from '@/lib/use-list-place';
 import { CardGrid } from './card';
 
 /**
@@ -82,7 +83,8 @@ export function LoadOnScroll({
   columns?: CardColumns;
   // The search and filters: a change starts again from the first batch
   resetKey?: string;
-  // Load up to this position (from 1), once for each new object
+  // Load up to this position (from 1), once for each new object: keep it in
+  // a state, don't create it while rendering
   reveal?: { position: number };
   // Shown instead of the list if there are no entries. Keep the list mounted:
   // a new one restores what the visitor had loaded before
@@ -167,6 +169,7 @@ export function LoadOnScroll({
 
   const worthSaving = !!shown && shown.count > BATCH;
   useSaveInHistory(noun, worthSaving ? shown : undefined);
+  useListPlace(noun, resetKey, shown?.count, prerendered, container);
 
   // A new observer after every batch: it reports at once if the end is still
   // within reach

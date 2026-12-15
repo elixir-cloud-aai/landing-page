@@ -3,21 +3,25 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 // Our part of `history.state`, next to what Next.js keeps there
 const KEY = 'listing';
 
-// Typing must not write on every key: Safari limits how often a page may
-// call replaceState, and Next.js needs it, too
-const SAVE_DELAY = 300;
+/**
+ * Save only after a pause (ms) in typing or scrolling: Safari limits how often
+ * a page may call replaceState, and Next.js needs it, too.
+ */
+export const SAVE_DELAY: number = 300;
 
 /** What the current history entry holds under `name`, if anything */
 export function readHistoryState<T>(name: string): T | undefined {
   return window.history.state?.[KEY]?.[name] as T | undefined;
 }
 
-function writeHistoryState(name: string, value: unknown): void {
+/** Keeps a (serializable) value under `name` in the current history entry */
+export function writeHistoryState(name: string, value: unknown): void {
   const state = window.history.state;
-  // Entries without a state (made by plain `#…` links) aren't from Next.js,
-  // which reloads the page when it comes back to one with a foreign state
+  // Entries without Next.js's mark (e.g. of a hash typed into the address bar)
+  // aren't its own: it reloads the page when it comes back to one with a
+  // foreign state
   if (
-    !state ||
+    !state?.__NA ||
     JSON.stringify(value) === JSON.stringify(readHistoryState(name))
   ) {
     return;
@@ -39,17 +43,22 @@ function writeHistoryState(name: string, value: unknown): void {
 export function useSaveInHistory(name: string, value: unknown): void {
   useEffect(() => {
     const save = () => writeHistoryState(name, value);
-    const timer = window.setTimeout(save, SAVE_DELAY);
+    let timer = window.setTimeout(save, SAVE_DELAY);
     const cancel = () => window.clearTimeout(timer);
-    // Before a link is followed, which may also be one to this page: Next.js
-    // then drops what was saved
-    document.addEventListener('click', save, true);
+    // Before a link is followed, and again a little later if this page is
+    // still there: for a link to the same page, Next.js drops what was saved
+    const onClick = () => {
+      save();
+      cancel();
+      timer = window.setTimeout(save, SAVE_DELAY);
+    };
+    document.addEventListener('click', onClick, true);
     window.addEventListener('pagehide', save);
     // By then, the current entry is another one
     window.addEventListener('popstate', cancel);
     return () => {
       cancel();
-      document.removeEventListener('click', save, true);
+      document.removeEventListener('click', onClick, true);
       window.removeEventListener('pagehide', save);
       window.removeEventListener('popstate', cancel);
     };

@@ -75,12 +75,22 @@ describe('useHistoryState', () => {
     expect(window.history.state).toEqual(ROUTER);
   });
 
-  it('leaves entries alone that are not from Next.js', () => {
-    window.history.replaceState(null, '');
+  it('saves again after a link that leads to the same page', () => {
     const query = renderState('query', '');
     act(() => query.current[1]('tes'));
     wait();
-    expect(window.history.state).toBeNull();
+    fireEvent.click(document.body);
+    window.history.replaceState(ROUTER, '');
+    wait();
+    expect(window.history.state.listing).toEqual({ query: 'tes' });
+  });
+
+  it.each([null, {}])('leaves an entry with the state %j alone', (state) => {
+    window.history.replaceState(state, '');
+    const query = renderState('query', '');
+    act(() => query.current[1]('tes'));
+    wait();
+    expect(window.history.state).toEqual(state);
   });
 
   it('works on when the browser refuses to store the value', () => {

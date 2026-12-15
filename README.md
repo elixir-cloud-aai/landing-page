@@ -206,10 +206,13 @@ never through `CardGrid` directly (a test checks this):
 - Search and filters work on all entries; a change (`resetKey`) starts again
   from the first batch.
 - Going back to a page, or reloading it, restores the loaded cards, the
-  search and the Contributors page's grid or list view, and so the scroll
-  position: they are kept in the history entry
-  ([`src/lib/use-history-state.ts`](src/lib/use-history-state.ts)). Filters
-  are in the URL.
+  search, the Contributors page's grid or list view, and the place in the
+  list: they are kept in the history entry
+  ([`src/lib/use-history-state.ts`](src/lib/use-history-state.ts),
+  [`src/lib/use-list-place.ts`](src/lib/use-list-place.ts)). Filters
+  are in the URL. When something is saved: see the comments there. Link to
+  places on the same page with `Link` as well, not with `<a href="#…">`:
+  otherwise going back doesn't work (a test checks this).
 - The prerendered page holds all entries, so they stay reachable without
   JavaScript or `IntersectionObserver`, and a link to a card
   (`/contributors#contributor-…`) works for cards further down.
