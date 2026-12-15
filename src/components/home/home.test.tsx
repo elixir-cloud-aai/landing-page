@@ -14,11 +14,15 @@ vi.mock('../ui/morphing-text', () => ({
 describe('Home page', () => {
   it('shows the positioning above the mission, and no FAIR claim', () => {
     const { container } = render(<Home />);
+    const positioning = screen.getByText(
+      'A service of the ELIXIR Compute Platform · GA4GH Driver Project',
+    );
+    // Above the mission, not below it
     expect(
-      screen.getByText(
-        'A service of the ELIXIR Compute Platform · GA4GH Driver Project',
-      ),
-    ).toBeInTheDocument();
+      positioning.compareDocumentPosition(
+        screen.getByRole('heading', { level: 1 }),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(container).not.toHaveTextContent(/FAIR|Findable|Reusable/);
   });
 
@@ -48,6 +52,10 @@ describe('Home page', () => {
         /(?:^|\s)text-brand-(?:orange|teal|olive)\b/,
       );
     });
+    // In this order, after "Federating"
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      /Federating\s*Trust\s*Discovery\s*Orchestration\s*Governance$/,
+    );
     // "Federating", not "Federated": the federation is work in progress
     expect(screen.queryByText(/Federated/)).toBeNull();
   });
