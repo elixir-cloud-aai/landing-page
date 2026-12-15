@@ -293,10 +293,20 @@ export function ValuePoints({ points }: { points: string[] }) {
 }
 
 /** Chips such as standards and licences; an empty row where a card has none */
-export function CardTags({ children }: { children?: ReactNode }) {
+export function CardTags({
+  children,
+  last = false,
+}: {
+  children?: ReactNode;
+  // The last section before the buttons keeps its distance from their rule
+  last?: boolean;
+}) {
   return (
     <div
-      className="flex flex-wrap content-start gap-1.5 px-6 pt-5"
+      className={cn(
+        'flex flex-wrap content-start gap-1.5 px-6 pt-5',
+        last && 'pb-6',
+      )}
       data-section="tags"
     >
       {children}

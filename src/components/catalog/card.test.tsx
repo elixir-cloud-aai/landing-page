@@ -304,6 +304,15 @@ describe('OrganisationHeading', () => {
   });
 });
 
+describe('CardTags', () => {
+  it('keeps its distance from the buttons as the last section', () => {
+    const { container } = render(<ContributorCard person={contributors[0]} />);
+    expect(container.querySelector('[data-section="tags"]')).toHaveClass(
+      'pb-6',
+    );
+  });
+});
+
 describe('ValuePoints', () => {
   it('shows at most three', () => {
     render(<ValuePoints points={['a', 'b', 'c', 'd']} />);

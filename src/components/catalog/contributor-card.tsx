@@ -101,7 +101,7 @@ export function ContributorCard({
         name={person.name}
         subtitle={<Affiliation person={person} />}
       />
-      <CardTags>
+      <CardTags last>
         <ContributorTags person={person} />
       </CardTags>
       <ButtonBar>
