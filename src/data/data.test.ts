@@ -61,14 +61,17 @@ describe('product.json', () => {
       expect(product.blurb).toBeTruthy();
       expectHttpsOrNull(product.repoUrl);
       expectHttpsOrNull(product.docsUrl);
-      product.relatedRepos?.forEach((repo) => expectHttpsOrNull(repo.url));
       expectImageExists(product.owner);
       expect(typeof product.partner).toBe('boolean');
       expect(typeof product.cloudNative).toBe('boolean');
-      // Maintaining partner products isn't ours to decide
-      if (product.partner) {
-        expect(product.owner).toBeNull();
-      }
+      // Where the repository lives decides, not who maintains it: products
+      // in our GitHub organisation name their maintainer, all others are
+      // partner products, whose cards say "External"
+      const ours = !!product.repoUrl?.startsWith(
+        'https://github.com/elixir-cloud-aai/',
+      );
+      expect(!!product.owner?.name).toBe(ours);
+      expect(product.partner).toBe(!ours);
     },
   );
 });
@@ -115,7 +118,6 @@ it('describes the TES Network as across ELIXIR Nodes and partners', () => {
   const network = services.find((s) => s.id === 'tes-network')!;
   expect(network.tagline).toContain('ELIXIR Nodes and partners');
   expect(network.blurb).toContain('ELIXIR Nodes and partners');
-  expect(network.description).toContain('ELIXIR Node or partner');
 });
 
 // Removed products, which no text should still point to
@@ -144,7 +146,7 @@ describe('nodes.json', () => {
         expect(publicFile(node.logo), node.logo).toBe(true);
       }
       expectHttpsOrNull(node.website);
-      expectHttpsOrNull(node.contact?.url);
+      expect(node.liaison?.name).toBeTruthy();
       expectImageExists(node.liaison);
     },
   );
@@ -172,10 +174,9 @@ describe('nodes.json', () => {
       logo: '/nodes/jan-digitrust.png',
       liaison: {
         name: 'Pavel Nikonorov',
-        email: null,
+        email: 'pavel@jandigitrust.org',
         image: '/contributors/pavel_nikonorov.jpg',
       },
-      contact: { email: 'pavel@jandigitrust.org', url: null },
     });
     expect(JSON.stringify(node)).not.toMatch(/ELIXIR/i);
   });

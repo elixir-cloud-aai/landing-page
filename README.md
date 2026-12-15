@@ -42,16 +42,16 @@ there is no backend and no build-time secret.
 
 Content lives in JSON files under [`src/data/`](src/data/):
 
-| File               | Page                                                                                                                  |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `product.json`     | [Toolkit](https://elixir-on.cloud/toolkit)                                                                            |
-| `services.json`    | [Testbed](https://elixir-on.cloud/testbed): core services (those in `CORE_SERVICE_IDS` of `src/app/testbed/page.tsx`) |
-| `standards.json`   | [Trust](https://elixir-on.cloud/trust): AAAI standards (logos, where their terms allow, in `public/standards/`)       |
-| `aaai.json`        | [Trust](https://elixir-on.cloud/trust): AAAI providers, in the fields of a Node (logos in `public/aaai/`)             |
-| `nodes.json`       | [Testbed](https://elixir-on.cloud/testbed): Nodes (flags in `public/flags/`, logos in `public/nodes/`)                |
-| `project.json`     | [Projects](https://elixir-on.cloud/projects) (parked: online, not in the menu or the sitemap)                         |
-| `contributor.json` | [Contributors][contributors]                                                                                          |
-| `funding.json`     | [Funding](https://elixir-on.cloud/funding)                                                                            |
+| File               | Page                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `product.json`     | [Toolkit](https://elixir-on.cloud/toolkit)                                                                      |
+| `services.json`    | [Testbed](https://elixir-on.cloud/testbed): core services (those in `CORE_SERVICE_IDS` of `src/lib/site.ts`)    |
+| `standards.json`   | [Trust](https://elixir-on.cloud/trust): AAAI standards (logos, where their terms allow, in `public/standards/`) |
+| `aaai.json`        | [Trust](https://elixir-on.cloud/trust): AAAI providers, in the fields of a Node (logos in `public/aaai/`)       |
+| `nodes.json`       | [Testbed](https://elixir-on.cloud/testbed): Nodes (flags in `public/flags/`, logos in `public/nodes/`)          |
+| `project.json`     | [Projects](https://elixir-on.cloud/projects) (parked: online, not in the menu or the sitemap)                   |
+| `contributor.json` | [Contributors][contributors]                                                                                    |
+| `funding.json`     | [Funding](https://elixir-on.cloud/funding)                                                                      |
 
 In `contributor.json`, `roles` holds a contributor's affiliation and their
 roles. The affiliation is an ELIXIR Node (e.g. `ELIXIR Finland`, also
@@ -67,20 +67,28 @@ Each card links `github`, `linkedin`, `website` and `email` by icon,
 where set.
 
 In `nodes.json`, `code` is the Node's country code (its flag in
-`public/flags/` and its anchor on the Testbed page, e.g. `#cz`). A Node that
-isn't an ELIXIR Node, such as JAN DIGITRUST, has a code of its own and the
-country code of its flag in the optional `flag`; the optional `location`
-(e.g. a cloud region) replaces the name next to the flag. The `nodes` of a
-service in `services.json` name a Node by its `code` in `nodes.json`; their
-`name` and `flag` must match that entry (the data tests check this).
+`public/flags/` and its anchor on the Testbed page, for example `#cz`). A Node
+that isn't an ELIXIR Node, such as JAN DIGITRUST, has a code of its own and
+the country code of its flag in the optional `flag`; the optional `location`
+(for example a cloud region) replaces the name next to the flag. `liaison`
+(required) is the Node's contact person; their `email`, where set, makes the
+"Contact" button, and nothing stands in for it. The `nodes` of a service in
+`services.json` name a Node by its `code` in `nodes.json`; their `name` and
+`flag` must match that entry (the data tests check this). The `owners` of a
+service name its service owner, who may be someone else than the `liaison` of
+its Node: the card never falls back to the liaison.
 
 To change content, edit the relevant file and open a pull request.
 
 In `standards.json`, list only standards that the services use today, not
 planned ones. `specUrl` is the specification ("Open standard"); `repoUrl` and
-`docsUrl` add the Code and Docs buttons where a code repository or official
-documentation exists. Set `logo` only for an official logo whose terms allow
-its use here, unchanged; the card shows the initials otherwise. No standard
+`docsUrl` add the Docs and Code buttons where a code repository or official
+documentation exists. `tags` say what a standard does (`Authentication`,
+`Authorisation` or `Tokens`, listed first among the filters) and who
+publishes it. `contact` names the editor of our own standards; it is
+`null` for the standards of others, whose cards say "External". Set `logo`
+only for an official logo whose terms allow its use here, unchanged; the card
+shows the initials otherwise. No standard
 has such a logo yet: the folder `public/standards/` is created with the
 first one, and the data test's check that the logo file exists applies from
 then on.
@@ -105,19 +113,23 @@ GSoC grants and `GSoC 'YY Contributor` roles must match: every recipient
 of a GSoC grant has the badge for the grant's start year, and every badge
 has its grant. The tests check this, so add or remove both together.
 
-The listings (Toolkit, Funding, Contributors) share one filter behaviour
-([`src/lib/filters.ts`](src/lib/filters.ts)): several filters can be selected,
-and an item is listed if it matches any of them. The selection is kept in the
-URL, so a link can open a listing with filters set, e.g.
-`/toolkit?filter=ga4gh-tes,ga4gh-wes`. A filter's id is its label in lower
-case, with dashes for spaces and other characters.
+The listings (Toolkit, Trust's AAAI standards, Funding, Contributors) share
+one filter behaviour ([`src/lib/filters.ts`](src/lib/filters.ts)): several
+filters can be selected, and an item is listed if it matches any of them. The
+selection is kept in the URL, so a link can open a listing with filters set,
+for example `/toolkit?filter=ga4gh-tes,ga4gh-wes` or
+`/trust?filter=authorisation`. A filter's id is its label in lower case, with
+dashes for spaces and other characters.
 
-In `product.json`, `partner` marks the products of others (they list no
-`owner`: their maintainers aren't ours to name), and `cloudNative` the ones
-that run natively on Kubernetes. Besides the GA4GH standards, the Toolkit
-page filters by both, and by "ELIXIR On-Cloud products" (all that aren't
-partner products). Each stat in its header opens the listing with its
-filters set.
+In `product.json`, `partner` marks the products whose repository lives outside
+the [elixir-cloud-aai](https://github.com/elixir-cloud-aai) GitHub
+organisation. Where the repository lives decides, not who maintains it: these
+products list no `owner`, and their cards say "External"; all products in the
+organisation name their maintainer as `owner` (the data tests check this).
+`cloudNative` marks the products that run natively on Kubernetes. Besides the
+GA4GH standards, the Toolkit page filters by both, and by "ELIXIR On-Cloud
+products" (all that aren't partner products). Each stat in its header opens
+the listing with its filters set.
 
 The home page's texts are those of the promotion materials (the wording
 sheet of the [brand kit][brand-kit]): the positioning line, the mission as
@@ -125,6 +137,51 @@ the headline, "Federating" with the animated words Trust, Discovery,
 Orchestration and Governance, the vision as the subtitle, and the four
 commitments with their qualifiers. Change them there first, then here
 (`src/components/home/index.tsx`). The site claims nothing about FAIR.
+
+### Cards
+
+The cards of the Toolkit, Testbed and Trust pages share one system,
+[`src/components/catalog/card.tsx`](src/components/catalog/card.tsx): each card
+is a stack of sections, and every card of a layout has the same sections in the
+same order. A card spans as many rows of its grid (`CardGrid`, two or three
+columns) as it has sections and passes them on with CSS subgrid, so that the
+descriptions, value propositions, tags, contacts and buttons of the cards in a
+row start at the same height. A card leaves a section empty rather than
+skipping it.
+
+| Layout       | Sections, top to bottom                                                                                   | Used by                                                    |
+| ------------ | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Resource     | header (logo, title, subtitle), description, three value propositions, tags or operator, contact, buttons | Toolkit products, AAAI standards, core services (operator) |
+| Organisation | logo, heading (name, flag with location, status), contact, buttons                                        | Nodes, AAAI providers                                      |
+
+Every card has a contact section, one person under a role label (Maintainer,
+Editor, Service owner, Node liaison, Provider liaison), or "External" where
+the data names nobody (products outside our GitHub organisation, standards of
+others), and the buttons in the last section: links on the left, then
+"Contact", and the main action on the right. "Contact" writes to the person of
+the contact section; without an `email` in the data, there is no such button.
+Tags (with a search box and filters) are only for listings that can grow long:
+Toolkit products and AAAI standards. The operator of a core service is the
+Node it names in `nodes` (exactly one), shown as on the Node cards.
+
+The texts of Resource cards must fit their sections at common laptop widths
+(1366 and 1440 px, the same card widths as any window from about 1300 px; on
+tablets, cards are narrower and texts may take more lines):
+the subtitle (`tagline`) one line, the description (`blurb`) at most four
+lines, exactly three value propositions (`features`) of at most two lines
+each. As a rough guide, that is about 38 characters for a tagline on the
+Toolkit (three columns) and 65 on two-column cards. The data tests
+(`src/data/card-limits.test.ts`) check the real widths: they add up the glyph
+widths of Lato ([`src/lib/lato-widths.json`](src/lib/lato-widths.json), written
+by [`scripts/lato-widths.py`](scripts/lato-widths.py) from the site's font
+file) against the layout in [`src/lib/card-text.ts`](src/lib/card-text.ts).
+When the font, its size or the card layout changes, update the constants there
+(and the widths, for a new font file).
+
+A new card type picks a layout and composes its sections, and its page's
+columns go into `CARD_COLUMNS` (`src/lib/card-text.ts`); a new layout gets its
+number of sections in `CARD_ROWS` and the matching `row-span-<n>` class in
+`ROW_SPAN` (a test checks that they agree).
 
 Every page sets its own title and description for search engines and link
 previews: in the `metadata` export of its `page.tsx`, or of the route's

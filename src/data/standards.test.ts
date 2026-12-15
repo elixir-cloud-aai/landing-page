@@ -1,11 +1,11 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { STANDARD_PURPOSES } from '@/components/catalog/standard-card';
 import type { Standard } from '@/components/catalog/types';
 import standardsData from './standards.json';
 
-// The AAAI standards of the Trust page, shown in the design of the core
-// service cards of the Testbed page
+// The AAAI standards of the Trust page (Resource cards)
 const standards = standardsData.standards as Standard[];
 
 const https = (url: string) => new URL(url).protocol === 'https:';
@@ -22,14 +22,19 @@ describe('standards.json', () => {
     '%s is complete',
     (_, standard) => {
       expect(standard.id).toMatch(/^[a-z0-9-]+$/);
-      // One line: short, no line breaks
+      // Lengths: src/data/card-limits.test.ts
       expect(standard.tagline).toBeTruthy();
-      expect(standard.tagline).not.toMatch(/\n/);
-      expect(standard.tagline.length).toBeLessThanOrEqual(60);
       expect(standard.blurb).toBeTruthy();
-      // The card shows up to three points
-      expect(standard.features.length).toBeGreaterThan(0);
-      expect(standard.features.length).toBeLessThanOrEqual(3);
+      expect(standard.tags.length).toBeGreaterThan(0);
+      expect(new Set(standard.tags).size).toBe(standard.tags.length);
+      if (standard.contact) {
+        expect(standard.contact.name).toBeTruthy();
+        if (standard.contact.image) {
+          expect(
+            existsSync(join(process.cwd(), 'public', standard.contact.image)),
+          ).toBe(true);
+        }
+      }
       expect(https(standard.specUrl)).toBe(true);
       if (standard.repoUrl) {
         expect(https(standard.repoUrl)).toBe(true);
@@ -43,5 +48,26 @@ describe('standards.json', () => {
         );
       }
     },
+  );
+});
+
+// Our own standard names its editor; the others are "External"
+it('names uniqueg as the contact of tes-authzen only', () => {
+  expect(
+    standards
+      .filter((standard) => standard.contact)
+      .map((standard) => [standard.id, standard.contact!.name]),
+  ).toEqual([['tes-authzen', 'Alex Kanitz']]);
+});
+
+// Every standard has a purpose tag, which the filters list first
+it('tags every standard with what it does', () => {
+  standards.forEach((standard) =>
+    expect(
+      standard.tags.some((tag) =>
+        (STANDARD_PURPOSES as readonly string[]).includes(tag),
+      ),
+      standard.id,
+    ).toBe(true),
   );
 });
