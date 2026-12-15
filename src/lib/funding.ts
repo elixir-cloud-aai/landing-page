@@ -12,18 +12,23 @@ export type Programme = typeof ELIXIR | typeof GSOC | typeof HORIZON_EUROPE;
 export type GrantLink = { label: string; url: string };
 
 // A grant of the Funding page. `category` is the funding programme ("ELIXIR",
-// "Google Summer of Code" or "Horizon Europe"): the card's logo, a tag and
-// the filter. `project` is the official title; `title` an optional short
-// one, which then heads the card with `project` under it. `funder` is the
-// detailed grant type, e.g. "ELIXIR Strategic Implementation Study".
-// `recipients` are people (e.g. a GSoC contributor) or organisations.
-// `description` (at most four lines) and `links` are optional.
+// "Google Summer of Code" or "Horizon Europe"): the filter, and the card's
+// logo unless the grant has its own (`logo`). `title` is a short title of one
+// line; without it, the programme's name heads the card. The details show the
+// official title (`project`), the grant type (`funder`, e.g. "ELIXIR Strategic
+// Implementation Study") and `grantNumber`. `recipients` are people (e.g. a
+// GSoC contributor) or organisations. `acknowledgement` is what the funder
+// asks for, in its words: never invent one.
 export type Grant = {
   id: string;
-  funder: string;
-  project: string;
   title?: string;
+  logo?: { src: string; alt: string };
+  project: string;
+  funder: string;
+  grantNumber?: string;
+  // At most four lines
   description?: string;
+  acknowledgement?: { euEmblem?: boolean; text: string };
   links?: GrantLink[];
   recipients: string[];
   startDate: string;
@@ -33,27 +38,28 @@ export type Grant = {
 };
 
 // The funding programmes (`category`), in the order of the filters, with
-// their logos in `public/`. A new programme needs an entry here. `alt`
-// replaces the default alt text "<name> logo"; `wide` gives a logo with
-// lettering a wide tile instead of the square one.
-export const PROGRAMMES: readonly {
-  name: Programme;
-  logo: string;
-  alt?: string;
-  wide?: boolean;
-}[] = [
-  { name: ELIXIR, logo: '/elixir.png' },
-  { name: GSOC, logo: '/gsoc.svg' },
-  // The EU emblem with "Funded by the European Union", as the EU's visual
-  // identity rules ask of funded projects: the official file of the
-  // European Commission, unmodified
-  {
-    name: HORIZON_EUROPE,
-    logo: '/eu-funded-en.png',
-    alt: 'Funded by the European Union',
-    wide: true,
-  },
+// their logos: official files, unmodified, which the cards fit into a square
+// tile. A new programme needs an entry here. Horizon Europe has no logo: the
+// EU allows only its emblem, which belongs in the acknowledgement
+// (EU_EMBLEM), so its grants bring their project's logo.
+export const PROGRAMMES: readonly { name: Programme; logo: string | null }[] = [
+  { name: ELIXIR, logo: '/funding/elixir.svg' },
+  { name: GSOC, logo: '/funding/gsoc.png' },
+  { name: HORIZON_EUROPE, logo: null },
 ];
+
+// The EU emblem with its funding statement: the European Commission's official
+// file, unmodified. The flag takes 86% of the file's height. It must be at
+// least 1 cm (37.8 px) high and at least as large as any other logo next to it
+// (on the same card: in a 64 px tile, where a 4:3 logo is 38 px high), keep
+// half its height free of text, and fit a card on a 320 px phone. See
+// https://commission.europa.eu/document/download/3192a0ef-6bda-4e1a-81ca-65ade2ffad73_en?filename=eu-emblem-rules_en.pdf
+export const EU_EMBLEM = {
+  src: '/funding/eu-funded-en.png',
+  alt: 'Funded by the European Union',
+  width: 210,
+  height: 47,
+} as const;
 
 const compareText = (a: string, b: string) =>
   a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' });
@@ -75,41 +81,36 @@ export function sortGrants<
   );
 }
 
-/** The detailed grant type to show under the title, if it adds anything. */
-export function grantType(grant: {
-  funder: string;
-  category: string;
-}): string | null {
-  return grant.funder !== grant.category ? grant.funder : null;
-}
-
-/** The card's title: the short title, else the official one. */
-export function grantTitle(grant: { project: string; title?: string }): string {
-  return grant.title ?? grant.project;
-}
-
-/**
- * The card's subtitle: the official title under a short one, else the grant
- * type, else the programme.
- */
-export function grantSubtitle(grant: {
-  project: string;
+/** The card's title: the short title, else the programme's name. */
+export function grantTitle(grant: {
   title?: string;
-  funder: string;
   category: string;
 }): string {
-  if (grant.title) {
-    return grant.project;
-  }
-  return grantType(grant) ?? grant.category;
+  return grant.title ?? grant.category;
 }
 
-/** The card's tags: the programme and the start year. */
-export function grantTags(grant: {
-  category: string;
-  startDate: string;
-}): string[] {
-  return [grant.category, grant.startDate.slice(0, 4)];
+/** The card's logo: the grant's own, else the programme's. */
+export function grantLogo(grant: Pick<Grant, 'logo' | 'category'>): {
+  src: string | null;
+  alt: string;
+} {
+  return (
+    grant.logo ?? {
+      src: PROGRAMMES.find(({ name }) => name === grant.category)?.logo ?? null,
+      alt: `${grant.category} logo`,
+    }
+  );
+}
+
+/** The labelled details: the same on every card, so that they line up. */
+export function grantDetails(
+  grant: Pick<Grant, 'project' | 'funder' | 'grantNumber'>,
+): { label: string; value?: string }[] {
+  return [
+    { label: 'Project', value: grant.project },
+    { label: 'Grant type', value: grant.funder },
+    { label: 'Grant number', value: grant.grantNumber },
+  ];
 }
 
 /**

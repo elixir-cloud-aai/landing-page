@@ -28,9 +28,15 @@ export const CARD_LAYOUT = {
   padding: 24,
   // The logo or initials next to the title and subtitle (h-11, gap-4)
   logo: 44 + 16,
+  // The large logo next to the title and period of a grant (h-16, gap-4)
+  largeLogo: 64 + 16,
   // The check mark in front of each value proposition (h-4, gap-2.5)
   check: 16 + 10,
 } as const;
+
+// Font size of the card titles in px (Tailwind `text-lg`). They are bold with
+// tight tracking, which is no wider than Lato Regular without tracking
+export const CARD_TITLE_PX = 18;
 
 export const CARD_LIMITS = {
   // Lines at the widths above
@@ -107,12 +113,14 @@ export function lineCount(
 
 /** The widths of the text areas of a card in a grid of this many columns */
 export function cardTextWidths(columns: CardColumns) {
-  const { content, gap, border, padding, logo, check } = CARD_LAYOUT;
+  const { content, gap, border, padding, logo, largeLogo, check } = CARD_LAYOUT;
   const card = (content - gap * (columns - 1)) / columns;
   const inner = (card - 2 * border - 2 * padding) * SAFETY;
   return {
     description: inner,
     tagline: inner - logo * SAFETY,
+    // Next to a large logo: title and subtitle
+    largeHeader: inner - largeLogo * SAFETY,
     point: inner - check * SAFETY,
   };
 }

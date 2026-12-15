@@ -12,8 +12,8 @@ import {
   ButtonBar,
   Card,
   CARD_ROWS,
+  CardDetails,
   CardGrid,
-  CardPeriod,
   ContactSection,
   EXTERNAL_NOTE,
   OrganisationHeading,
@@ -38,12 +38,26 @@ const services = servicesData.services as Service[];
 const SECTIONS: Record<CardLayout, string[]> = {
   resource: ['header', 'description', 'points', 'tags', 'contact', 'buttons'],
   organisation: ['logo', 'organisation', 'contact', 'buttons'],
-  funding: ['header', 'period', 'description', 'tags', 'contact', 'buttons'],
+  funding: [
+    'header',
+    'detail',
+    'detail',
+    'detail',
+    'description',
+    'acknowledgement',
+    'contact',
+    'buttons',
+  ],
   person: ['header', 'tags', 'buttons'],
 };
 
 const sectionsOf = (card: HTMLElement) =>
-  Array.from(card.children).map((child) => child.getAttribute('data-section'));
+  Array.from(card.children)
+    // A list of details (`display: contents`) passes its own rows on
+    .flatMap((child) =>
+      child.classList.contains('contents') ? Array.from(child.children) : child,
+    )
+    .map((child) => child.getAttribute('data-section'));
 
 describe('Card', () => {
   it.each(Object.entries(CARD_ROWS))(
@@ -90,21 +104,19 @@ describe('ResourceHeader', () => {
     expect(logo.closest('[data-logo]')).toHaveAttribute('data-logo', 'tile');
   });
 
-  it('gives a logo with lettering a wide tile and its own alt text', () => {
+  it('shows a logo with lettering on a larger square tile', () => {
     render(
       <ResourceHeader
-        logo="/eu.png"
-        logoAlt="Funded by the European Union"
-        logoKind="wide"
-        name="ELIXIR-STEERS"
-        subtitle="Horizon Europe"
+        logo="/x.png"
+        logoAlt="The X logo"
+        logoKind="large"
+        name="X"
+        subtitle="2024"
       />,
     );
-    const logo = screen.getByAltText('Funded by the European Union');
-    expect(logo.closest('[data-logo]')).toHaveAttribute('data-logo', 'wide');
-    // The flag, 86% of the file's height, is at least 1 cm (37.8 px) high, as
-    // the EU asks of its emblem
-    expect(0.857 * Number(logo.getAttribute('height'))).toBeGreaterThan(37.8);
+    const tile = screen.getByAltText('The X logo').closest('[data-logo]');
+    expect(tile).toHaveAttribute('data-logo', 'large');
+    expect(tile).toHaveClass('h-16', 'w-16');
   });
 
   it('shows a photo as a round, decorative image, else initials', () => {
@@ -142,14 +154,15 @@ describe('ResourceHeader', () => {
   });
 });
 
-describe('CardPeriod', () => {
-  it('shows the dates in their own section', () => {
-    render(<CardPeriod>1 February 2024 - 31 January 2027</CardPeriod>);
-    const period = screen.getByText('1 February 2024 - 31 January 2027');
-    expect(period.closest('[data-section]')).toHaveAttribute(
-      'data-section',
-      'period',
+describe('CardDetails', () => {
+  it('shows each fact as a section, with a dash where there is none', () => {
+    const { container } = render(
+      <CardDetails details={[{ label: 'A', value: '1' }, { label: 'B' }]} />,
     );
+    const rows = container.querySelectorAll('[data-section="detail"]');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent('A1');
+    expect(within(rows[1] as HTMLElement).getByText('Not listed')).toBeTruthy();
   });
 });
 
@@ -375,6 +388,18 @@ describe('sections of the cards', () => {
       );
       unmount();
     });
+  });
+
+  it('name the project in the links of a grant', () => {
+    const grant = {
+      ...grants[0],
+      project: 'My project',
+      links: [{ label: 'Archive', url: 'https://example.org/' }],
+    };
+    render(<FundingCard grant={grant} />);
+    expect(
+      screen.getByRole('link', { name: 'Archive: My project' }),
+    ).toHaveAttribute('href', 'https://example.org/');
   });
 
   it('are the same for every contributor', () => {

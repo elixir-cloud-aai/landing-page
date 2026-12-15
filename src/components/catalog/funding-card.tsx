@@ -1,12 +1,14 @@
-// A grant of the Funding page on the card system: programme logo, title and
-// subtitle, period, description, tags, recipients and the official links
+// A grant of the Funding page on the card system: square logo, short title and
+// period, the labelled details, description, acknowledgement, recipients and
+// the official links
+import Image from 'next/image';
 import { contributors } from '@/lib/contributors';
 import {
+  EU_EMBLEM,
   type Grant,
-  grantSubtitle,
-  grantTags,
+  grantDetails,
+  grantLogo,
   grantTitle,
-  PROGRAMMES,
   recipientLabel,
   recipients,
 } from '@/lib/funding';
@@ -14,43 +16,68 @@ import {
   ActionButton,
   ButtonBar,
   Card,
+  CardAcknowledgement,
   CardDescription,
-  CardPeriod,
-  CardTags,
+  CardDetails,
   ContactSection,
   ResourceHeader,
-  Tag,
 } from './card';
 
-// Each programme (`category`) by name, for its logo
-const PROGRAMME_BY_NAME = Object.fromEntries(
-  PROGRAMMES.map((programme) => [programme.name, programme]),
-);
+function Acknowledgement({
+  euEmblem,
+  text,
+}: NonNullable<Grant['acknowledgement']>) {
+  return (
+    <>
+      {euEmblem && (
+        // On white in both themes, as the official file is made for it, with
+        // the free space around the flag that the EU asks for
+        <div className="mb-4 mt-3 w-fit rounded-md bg-white p-1">
+          <Image
+            alt={EU_EMBLEM.alt}
+            className="max-w-none object-contain"
+            height={EU_EMBLEM.height}
+            src={EU_EMBLEM.src}
+            style={{ width: EU_EMBLEM.width, height: EU_EMBLEM.height }}
+            width={EU_EMBLEM.width}
+          />
+        </div>
+      )}
+      <p className="text-xs leading-5 text-muted-foreground">{text}</p>
+    </>
+  );
+}
 
 /** A grant of the Funding page */
 export function FundingCard({ grant }: { grant: Grant }) {
-  const programme = PROGRAMME_BY_NAME[grant.category];
+  const logo = grantLogo(grant);
   const people = recipients(grant, contributors);
   return (
     <Card id={`grant-${grant.id}`} layout="funding">
       <ResourceHeader
-        logo={programme?.logo ?? null}
-        logoAlt={programme?.alt ?? `${grant.category} logo`}
-        logoKind={programme?.wide ? 'wide' : 'tile'}
+        logo={logo.src}
+        logoAlt={logo.alt}
+        logoKind="large"
         name={grantTitle(grant)}
-        subtitle={grantSubtitle(grant)}
+        subtitle={grant.formattedDuration}
       />
-      <CardPeriod>{grant.formattedDuration}</CardPeriod>
+      <CardDetails details={grantDetails(grant)} />
       <CardDescription>{grant.description}</CardDescription>
-      <CardTags>
-        {grantTags(grant).map((tag) => (
-          <Tag key={tag}>{tag}</Tag>
-        ))}
-      </CardTags>
+      <CardAcknowledgement>
+        {grant.acknowledgement && (
+          <Acknowledgement {...grant.acknowledgement} />
+        )}
+      </CardAcknowledgement>
       <ContactSection person={people} role={recipientLabel(people.length)} />
       <ButtonBar>
         {grant.links?.map(({ label, url }) => (
-          <ActionButton href={url} key={url} primary={false}>
+          <ActionButton
+            href={url}
+            key={url}
+            // Many grants have a link of the same name
+            label={`${label}: ${grant.project}`}
+            primary={false}
+          >
             {label}
           </ActionButton>
         ))}

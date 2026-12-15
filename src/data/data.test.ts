@@ -9,7 +9,7 @@ import type {
   Service,
 } from '@/components/catalog/types';
 import contributors from './contributor.json';
-import { PROGRAMMES } from '@/lib/funding';
+import { EU_EMBLEM, type Grant, grantLogo, PROGRAMMES } from '@/lib/funding';
 import funding from './funding.json';
 import nodesData from './nodes.json';
 import productsData from './product.json';
@@ -185,9 +185,10 @@ describe('nodes.json', () => {
 describe('funding.json', () => {
   // Dates from CORDIS, https://cordis.europa.eu/project/id/101131096
   it('lists ELIXIR-STEERS as CORDIS has it', () => {
-    const steers = funding.find((grant) => grant.project === 'ELIXIR-STEERS');
+    const steers = funding.find((grant) => grant.title === 'ELIXIR-STEERS');
     expect(steers).toMatchObject({
-      funder: 'Horizon Europe Research Infrastructures (grant 101131096)',
+      funder: 'Horizon Europe Research Infrastructures',
+      grantNumber: '101131096',
       category: 'Horizon Europe',
       recipients: ['ELIXIR Compute Platform'],
       startDate: '2024-02-01',
@@ -196,10 +197,12 @@ describe('funding.json', () => {
     });
   });
 
-  it.each(PROGRAMMES.map(({ name, logo }) => [name, logo]))(
-    'has the logo of %s',
-    (_, logo) => {
-      expect(publicFile(logo), logo).toBe(true);
+  it.each(funding.map((grant) => [grant.project, grant] as const))(
+    '%s has a logo for its card',
+    (_, grant) => {
+      const { src } = grantLogo(grant as Grant);
+      expect(src).toBeTruthy();
+      expect(publicFile(src!), src!).toBe(true);
     },
   );
 
@@ -207,9 +210,7 @@ describe('funding.json', () => {
   // unmodified: its SHA-256 (the "Funded by the European Union" PNG,
   // English, positive, of the Commission's download centre)
   it('serves the official EU emblem, unmodified', () => {
-    const file = readFileSync(
-      join(process.cwd(), 'public', 'eu-funded-en.png'),
-    );
+    const file = readFileSync(join(process.cwd(), 'public', EU_EMBLEM.src));
     expect(createHash('sha256').update(file).digest('hex')).toBe(
       'd075e964f944e97fbc543ef883415da8397a1fe148c324724612109dc7735375',
     );
@@ -226,7 +227,7 @@ describe('funding.json', () => {
   it.each(funding.map((grant) => [grant.project, grant] as const))(
     '%s names its programme and dates',
     (_, grant) => {
-      // The programme is the card's title, filter and logo
+      // The programme is the filter and, by default, title and logo
       expect(PROGRAMMES.map(({ name }) => name)).toContain(grant.category);
       expect(grant.funder.startsWith(grant.category)).toBe(true);
       // ISO dates, as the listing sorts them as text

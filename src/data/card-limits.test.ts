@@ -8,12 +8,14 @@ import type {
 import {
   CARD_COLUMNS,
   CARD_LIMITS,
+  CARD_TITLE_PX,
   type CardColumns,
   cardTextProblems,
   cardTextWidths,
   lineCount,
+  textWidth,
 } from '@/lib/card-text';
-import { grants } from '@/lib/funding';
+import { grants, grantTitle } from '@/lib/funding';
 import { operatorOf } from '@/lib/nodes';
 import { CORE_SERVICE_IDS } from '@/lib/site';
 import nodesData from './nodes.json';
@@ -76,8 +78,33 @@ describe('core services', () => {
   );
 });
 
-// Grants: the description, where there is one, as on the other cards
+// Grants: title and period in one line next to the logo, the description,
+// where there is one, as on the other cards
 describe('cards of the grants', () => {
+  it.each(grants.map((grant) => [grant.id, grant] as const))(
+    '%s keeps its title and period to one line',
+    (_, grant) => {
+      const width = cardTextWidths(CARD_COLUMNS.funding).largeHeader;
+      expect(textWidth(grantTitle(grant), CARD_TITLE_PX)).toBeLessThan(width);
+      expect(textWidth(grant.formattedDuration)).toBeLessThan(width);
+    },
+  );
+
+  it('write all periods in the same form, matching the dates', () => {
+    const long = (date: string) =>
+      new Date(date).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      });
+    grants.forEach((grant) =>
+      expect(grant.formattedDuration).toBe(
+        `${long(grant.startDate)} - ${long(grant.endDate)}`,
+      ),
+    );
+  });
+
   it('keep their descriptions to the line limit', () => {
     const width = cardTextWidths(CARD_COLUMNS.funding).description;
     grants.forEach(({ id, description }) => {
