@@ -136,7 +136,30 @@ describe('Trust page: AAAI standards', () => {
       expect(card.queryByText('Service owner')).toBeNull();
       expect(card.queryByText('About the software')).toBeNull();
       expect(card.queryByText(/Open service/)).toBeNull();
+      standard.tags.forEach((tag) =>
+        expect(card.getByText(tag)).toBeInTheDocument(),
+      );
+      // The maintainer of our own standard, "External" for the others
+      expect(card.getByText('Maintainer')).toBeInTheDocument();
+      expect(
+        card.getByText(standard.contact ? standard.contact.name : 'External'),
+      ).toBeInTheDocument();
     });
+  });
+
+  it('offers a search and the tags as filters', () => {
+    render(<TrustPage />);
+    expect(region('AAAI standards').getByRole('searchbox')).toBeVisible();
+    const filters = within(
+      region('AAAI standards').getByRole('group', { name: 'Filter' }),
+    )
+      .getAllByRole('button')
+      .map((button) => button.textContent);
+    expect(filters.slice(0, 3)).toEqual([
+      'Authentication1',
+      'Authorisation4',
+      'Tokens1',
+    ]);
   });
 
   it('shows the initials where a standard has no logo', () => {

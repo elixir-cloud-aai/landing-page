@@ -1,0 +1,487 @@
+// The card system of the Toolkit, Testbed and Trust pages: every card is a
+// stack of sections, one per row of its grid. A card spans as many rows of
+// its `CardGrid` as it has sections and passes them on (CSS subgrid), so the
+// n-th section of every card in a row starts at the same height. Each layout
+// has a fixed number of sections; a card leaves one empty rather than
+// skipping it. See "Cards" in the README.
+import { ReactNode } from 'react';
+import Image from 'next/image';
+import { BookOpen, Check, ExternalLink, Globe, Mail } from 'lucide-react';
+import { FaGithub, FaGitlab } from 'react-icons/fa6';
+import { cn } from '@/lib/utils';
+import { isGitlabUrl, linkButton, Monogram, primaryButton } from './shared';
+import type { NodeStatus, Owner } from './types';
+
+// The sections of each layout, top to bottom:
+// - resource: header, description, value propositions, tags or operator,
+//   contact, buttons (Toolkit products, core services, AAAI standards)
+// - organisation: logo, heading, contact, buttons (Nodes, AAAI providers)
+export const CARD_ROWS = { resource: 6, organisation: 4 } as const;
+export type CardLayout = keyof typeof CARD_ROWS;
+
+// Literal class names, so that Tailwind finds them
+const ROW_SPAN: Record<CardLayout, string> = {
+  resource: 'row-span-6',
+  organisation: 'row-span-4',
+};
+
+/** The grid of a page section: one column on phones, then two or three */
+export function CardGrid({
+  columns,
+  children,
+}: {
+  columns: 2 | 3;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={cn(
+        'grid gap-6 md:grid-cols-2',
+        columns === 3 && 'xl:grid-cols-3',
+      )}
+      data-card-grid={columns}
+    >
+      {children}
+    </div>
+  );
+}
+
+interface CardProps {
+  id: string;
+  layout: CardLayout;
+  // A dashed border, e.g. for what is still onboarding
+  dashed?: boolean;
+  children: ReactNode;
+}
+
+export function Card({ id, layout, dashed = false, children }: CardProps) {
+  return (
+    <article
+      className={cn(
+        // Sections sit on the rows of the grid; the card's own gap is 0, as
+        // the sections bring their spacing
+        'grid min-w-0 scroll-mt-28 grid-rows-subgrid gap-y-0 rounded-2xl border bg-card text-card-foreground shadow-sm transition-[border-color,box-shadow] duration-200 [overflow-wrap:anywhere] hover:shadow-lg target:ring-2 target:ring-primary/30',
+        ROW_SPAN[layout],
+        dashed
+          ? 'border-dashed hover:border-warning/50'
+          : 'hover:border-primary/40',
+      )}
+      data-card-layout={layout}
+      id={id}
+    >
+      {children}
+    </article>
+  );
+}
+
+// Logos are made for white backgrounds, so they sit on white in both themes
+function LogoTile({ name, logo }: { name: string; logo: string | null }) {
+  if (!logo) {
+    return <Monogram name={name} />;
+  }
+  return (
+    <div className="relative h-11 w-11 shrink-0 rounded-xl border bg-white p-1.5">
+      <div className="relative h-full w-full">
+        <Image
+          alt={`${name} logo`}
+          className="object-contain"
+          fill
+          sizes="44px"
+          src={logo}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Resource layout: logo or initials, title (with a badge) and subtitle */
+export function ResourceHeader({
+  name,
+  subtitle,
+  logo = null,
+  badge,
+}: {
+  name: string;
+  // One line at common laptop widths (data tests)
+  subtitle: string;
+  logo?: string | null;
+  badge?: ReactNode;
+}) {
+  return (
+    <div className="flex items-start gap-4 px-6 pt-6" data-section="header">
+      <LogoTile logo={logo} name={name} />
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <h3 className="text-lg font-semibold tracking-tight">{name}</h3>
+          {badge}
+        </div>
+        <p className="mt-0.5 text-sm font-medium text-primary">{subtitle}</p>
+      </div>
+    </div>
+  );
+}
+
+export function CardDescription({ children }: { children: string }) {
+  return (
+    <p
+      className="px-6 pt-4 text-sm leading-6 text-muted-foreground"
+      data-section="description"
+    >
+      {children}
+    </p>
+  );
+}
+
+/** The three value propositions, check-marked */
+export function ValuePoints({ points }: { points: string[] }) {
+  return (
+    <ul className="space-y-2 px-6 pt-5" data-section="points">
+      {points.slice(0, 3).map((point) => (
+        <li className="flex items-start gap-2.5 text-sm" key={point}>
+          <Check
+            aria-hidden="true"
+            className="mt-0.5 h-4 w-4 shrink-0 text-success"
+          />
+          <span className="min-w-0 leading-5 text-foreground/80">{point}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Chips such as standards and licences; an empty row where a card has none */
+export function CardTags({ children }: { children?: ReactNode }) {
+  return (
+    <div
+      className="flex flex-wrap content-start gap-1.5 px-6 pt-5"
+      data-section="tags"
+    >
+      {children}
+    </div>
+  );
+}
+
+export function Tag({
+  children,
+  tone = 'neutral',
+}: {
+  children: ReactNode;
+  tone?: 'neutral' | 'teal' | 'olive' | 'outline';
+}) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center rounded-md px-2 py-0.5 text-[11px]',
+        tone === 'neutral' &&
+          'border bg-secondary font-medium text-secondary-foreground',
+        tone === 'teal' && 'bg-brand-teal/15 font-semibold text-foreground',
+        tone === 'olive' && 'bg-brand-olive/20 font-semibold text-foreground',
+        tone === 'outline' &&
+          'text-muted-foreground ring-1 ring-inset ring-border',
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** Organisation layout: the logo on a white panel, else the name */
+export function OrganisationLogo({
+  name,
+  logo,
+}: {
+  name: string;
+  logo: string | null;
+}) {
+  return (
+    <div
+      className="flex h-24 items-center justify-center rounded-t-2xl border-b bg-white px-6"
+      data-section="logo"
+    >
+      {logo ? (
+        <div className="relative h-12 w-full max-w-[220px]">
+          <Image
+            alt={`${name} logo`}
+            className="object-contain"
+            fill
+            sizes="220px"
+            src={logo}
+          />
+        </div>
+      ) : (
+        <span className="text-center text-base font-semibold text-brand-royal">
+          {name}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function StatusBadge({ status }: { status: NodeStatus }) {
+  return (
+    <span
+      className={cn(
+        'shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-foreground',
+        status === 'live' ? 'bg-success/15' : 'bg-warning/15',
+      )}
+    >
+      {status === 'live' ? 'Live' : 'Onboarding'}
+    </span>
+  );
+}
+
+interface OrganisationHeadingProps {
+  name: string;
+  // The flag's file name in public/flags/ and its alt text
+  flag: { code: string; alt: string };
+  // Next to the flag, e.g. the ELIXIR Node or a cloud region
+  location: string;
+  // Links the location, e.g. to the Node's card
+  locationHref?: string;
+  status: NodeStatus;
+  // The card's title (Nodes, providers) or a line in it (core services)
+  asTitle?: boolean;
+  // A rule above it, where it follows other sections
+  divided?: boolean;
+}
+
+/** Large name, flag with location, status badge */
+export function OrganisationHeading({
+  name,
+  flag,
+  location,
+  locationHref,
+  status,
+  asTitle = true,
+  divided = false,
+}: OrganisationHeadingProps) {
+  const Name = asTitle ? 'h3' : 'p';
+  const place = (
+    <>
+      <Image
+        // Decorative where the location is a link: its text follows
+        alt={locationHref ? '' : flag.alt}
+        className="h-4 w-6 shrink-0 rounded-[2px] object-cover ring-1 ring-border"
+        height={16}
+        src={`/flags/${flag.code}.svg`}
+        width={24}
+      />
+      {location}
+    </>
+  );
+  return (
+    <div
+      className={cn('px-6', divided ? 'pt-5' : 'pt-6')}
+      data-section="organisation"
+    >
+      <div className={cn(divided && 'border-t pt-4')}>
+        <Name className="text-lg font-semibold leading-snug tracking-tight">
+          {name}
+        </Name>
+        <div className="mt-2 flex items-center justify-between gap-4">
+          {locationHref ? (
+            <a
+              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
+              href={locationHref}
+            >
+              {place}
+            </a>
+          ) : (
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              {place}
+            </p>
+          )}
+          <StatusBadge status={status} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+export const EXTERNAL_NOTE = 'Maintained outside ELIXIR On-Cloud';
+
+/**
+ * One contact person under a role label, e.g. "Maintainer"; without one, the
+ * "External" placeholder: for what ELIXIR On-Cloud doesn't control.
+ */
+export function ContactSection({
+  role,
+  person,
+}: {
+  role: string;
+  person: Owner | null;
+}) {
+  return (
+    <div className="px-6 pb-6 pt-5" data-section="contact">
+      <div className="border-t pt-4">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          {role}
+        </p>
+        {person ? (
+          <div className="flex min-w-0 items-center gap-2.5">
+            {person.image ? (
+              // Decorative: the name follows
+              <Image
+                alt=""
+                className="h-8 w-8 shrink-0 rounded-full object-cover"
+                height={32}
+                src={person.image}
+                width={32}
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground"
+              >
+                {initials(person.name)}
+              </div>
+            )}
+            {person.email ? (
+              <a
+                className="truncate text-sm font-medium text-foreground hover:text-primary"
+                href={`mailto:${person.email}`}
+              >
+                {person.name}
+              </a>
+            ) : (
+              <p className="truncate text-sm font-medium text-foreground">
+                {person.name}
+              </p>
+            )}
+          </div>
+        ) : (
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div
+              aria-hidden="true"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dashed text-muted-foreground"
+            >
+              <Globe className="h-4 w-4" />
+            </div>
+            <div className="min-w-0 text-xs leading-tight">
+              <p className="text-sm font-medium text-foreground">External</p>
+              <p className="text-muted-foreground">{EXTERNAL_NOTE}</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The buttons, always the last section: links on the left, the card's main
+ * action on the right
+ */
+export function ButtonBar({
+  children,
+  primary,
+}: {
+  children?: ReactNode;
+  primary?: ReactNode;
+}) {
+  return (
+    <div
+      className="flex flex-wrap items-center gap-2 border-t px-6 py-4"
+      data-section="buttons"
+    >
+      {children}
+      {primary && <div className="ml-auto flex">{primary}</div>}
+    </div>
+  );
+}
+
+// Opens in a new tab, as all links of the bar but "Contact"
+function OutLink({
+  href,
+  label,
+  primary = false,
+  children,
+}: {
+  href: string;
+  // The accessible name, where the text alone is ambiguous
+  label?: string;
+  primary?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <a
+      aria-label={label}
+      className={primary ? primaryButton : linkButton}
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      {children}
+    </a>
+  );
+}
+
+export function DocsButton({
+  name,
+  url,
+  primary = false,
+}: {
+  name: string;
+  url: string;
+  primary?: boolean;
+}) {
+  return (
+    <OutLink href={url} label={`${name} documentation`} primary={primary}>
+      <BookOpen className="h-4 w-4" />
+      Docs
+    </OutLink>
+  );
+}
+
+export function CodeButton({ name, url }: { name: string; url: string }) {
+  return (
+    <OutLink href={url} label={`${name} source code`}>
+      {isGitlabUrl(url) ? (
+        <FaGitlab className="h-4 w-4" />
+      ) : (
+        <FaGithub className="h-4 w-4" />
+      )}
+      Code
+    </OutLink>
+  );
+}
+
+/** A main action that leaves the site, e.g. "Open service" */
+export function ActionButton({
+  href,
+  icon,
+  children,
+  primary = true,
+}: {
+  href: string;
+  icon?: ReactNode;
+  children: ReactNode;
+  primary?: boolean;
+}) {
+  return (
+    <OutLink href={href} primary={primary}>
+      {icon}
+      {children}
+      <ExternalLink className="h-3 w-3 opacity-70" />
+    </OutLink>
+  );
+}
+
+export function ContactButton({ email }: { email: string }) {
+  return (
+    <a className={primaryButton} href={`mailto:${email}`}>
+      <Mail className="h-4 w-4" />
+      Contact
+    </a>
+  );
+}

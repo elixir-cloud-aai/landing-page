@@ -72,6 +72,12 @@ describe('Testbed page: core services', () => {
     render(<TestbedPage />);
     coreCards().forEach((card) => {
       const tile = within(card);
+      // The operator as on the Node cards, separate from the owner
+      expect(
+        tile.getByText('Berlin Institute of Health at Charité (BIH)'),
+      ).toBeInTheDocument();
+      expect(tile.getByText('Live')).toBeInTheDocument();
+      expect(tile.queryByText('About the software')).toBeNull();
       expect(tile.getByText('Service owner')).toBeInTheDocument();
       expect(tile.getByText('Valentin Schneider-Lunitz')).toBeInTheDocument();
       // Links to the Node's card further down the page
@@ -174,15 +180,15 @@ describe('Testbed page', () => {
   });
 });
 
-describe('Testbed page: card heights', () => {
-  // One height for all Node cards; the core service cards are another type
-  it('marks the Node cards, not the core service cards', () => {
+describe('Testbed page: card layouts', () => {
+  // The sections of the cards line up across a row (card.tsx)
+  it('builds the core services and Nodes from the shared sections', () => {
     render(<TestbedPage />);
-    nodeCards().forEach((card) =>
-      expect(card).toHaveAttribute('data-same-height', 'node-card'),
-    );
     coreCards().forEach((card) =>
-      expect(card).not.toHaveAttribute('data-same-height'),
+      expect(card).toHaveAttribute('data-card-layout', 'resource'),
+    );
+    nodeCards().forEach((card) =>
+      expect(card).toHaveAttribute('data-card-layout', 'organisation'),
     );
   });
 

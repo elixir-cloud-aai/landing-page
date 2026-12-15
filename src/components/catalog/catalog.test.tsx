@@ -1,19 +1,21 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import nodesData from '@/data/nodes.json';
 import productsData from '@/data/product.json';
 import servicesData from '@/data/services.json';
 import { filterId } from '@/lib/filters';
-import { flagCode } from '@/lib/nodes';
+import { flagCode, operatorOf } from '@/lib/nodes';
 import { sortProducts } from '@/lib/products';
 import { ProductCatalog } from './product-catalog';
 import { ServiceCard } from './service-catalog';
 import { FilterBar, isGitlabUrl, matchesQuery, Monogram } from './shared';
-import type { Product, Service } from './types';
+import type { ElixirNode, Product, Service } from './types';
 
 // In the order of the listing
 const products = sortProducts(productsData.products as Product[]);
 const services = servicesData.services as Service[];
+const nodes = nodesData.nodes as ElixirNode[];
 
 const cardTitles = () =>
   screen
@@ -257,16 +259,28 @@ describe('ProductCatalog', () => {
     });
   });
 
-  it('names no maintainer for partner products', () => {
+  // Partner products are made by others: their maintainers aren't ours to
+  // name
+  it('shows the maintainer, "External" for partner products', () => {
     render(<ProductCatalog products={products} />);
-    products
-      .filter((product) => product.partner)
-      .forEach((product) => {
-        const card = screen
-          .getAllByRole('article')
-          .find((c) => c.id === product.id)!;
-        expect(card).not.toHaveTextContent(/Maintainer|community/);
-      });
+    products.forEach((product) => {
+      const card = within(
+        screen.getAllByRole('article').find((c) => c.id === product.id)!,
+      );
+      expect(card.getByText('Maintainer')).toBeInTheDocument();
+      if (product.partner) {
+        expect(card.getByText('External')).toBeInTheDocument();
+      } else {
+        expect(card.getByText(product.owner!.name)).toBeInTheDocument();
+        expect(card.queryByText('External')).toBeNull();
+      }
+    });
+  });
+
+  it('has no Details boxes', () => {
+    const { container } = render(<ProductCatalog products={products} />);
+    expect(container.querySelector('details')).toBeNull();
+    expect(screen.queryByText('Details')).toBeNull();
   });
 
   it('links each product to its code and docs', () => {
@@ -297,7 +311,9 @@ describe('ServiceCard', () => {
   it.each(services.map((service) => [service.name, service] as const))(
     'links %s to its endpoint or deployment tracking',
     (_, service) => {
-      render(<ServiceCard service={service} />);
+      render(
+        <ServiceCard operator={operatorOf(service, nodes)} service={service} />,
+      );
       const card = screen.getByRole('article');
       if (service.deploymentUrl) {
         expect(
@@ -308,41 +324,47 @@ describe('ServiceCard', () => {
           within(card).getByRole('link', { name: /Track deployment/ }),
         ).toHaveAttribute('href', service.trackingUrl);
       }
-      if (service.relatedProductId) {
-        expect(
-          within(card).getByRole('link', { name: /About the software/ }),
-        ).toHaveAttribute('href', `/toolkit#${service.relatedProductId}`);
-      }
+      // The Toolkit link is gone: the docs and code buttons cover it
+      expect(card).not.toHaveTextContent('About the software');
     },
   );
 
-  // E.g. TES Network and WESkit @ BIH name Nodes but no owner
-  it.each(
-    services
-      .filter((service) => service.nodes.length > 0)
-      .map((service) => [service.name, service] as const),
-  )('links the Nodes of %s, with or without an owner', (_, service) => {
-    render(<ServiceCard service={service} />);
+  // As on the Node cards: institute, Node with flag, status
+  it('shows the operator of a service, linked to its Node', () => {
+    const service = services.find((s) => s.id === 'elixir-on-cloud-registry')!;
+    const operator = operatorOf(service, nodes)!;
+    render(<ServiceCard operator={operator} service={service} />);
     const card = within(screen.getByRole('article'));
-    service.nodes.forEach((node) => {
-      const link = card.getByRole('link', { name: node.name });
-      expect(link).toHaveAttribute('href', `#${node.code.toLowerCase()}`);
-      expect(link.querySelector('img')).toHaveAttribute(
-        'src',
-        `/flags/${flagCode(node)}.svg`,
-      );
-    });
-    expect(!!card.queryByText('Service owner')).toBe(service.owners.length > 0);
+    expect(card.getByText(operator.institute!)).toBeInTheDocument();
+    const link = card.getByRole('link', { name: operator.name });
+    expect(link).toHaveAttribute('href', `#${operator.code.toLowerCase()}`);
+    expect(link.querySelector('img')).toHaveAttribute(
+      'src',
+      `/flags/${flagCode(operator)}.svg`,
+    );
+    expect(card.getByText('Live')).toBeInTheDocument();
+    expect(card.getByText('Service owner')).toBeInTheDocument();
+    expect(card.getByText(service.owners[0].name)).toBeInTheDocument();
   });
-});
 
-// A Node whose code is no country code shows the flag it names
-it('shows the flag of a Node by its flag code', () => {
-  const service = services.find((s) => s.id === 'tes-network')!;
-  render(<ServiceCard service={service} />);
-  const link = screen.getByRole('link', { name: 'JAN DIGITRUST' });
-  expect(link).toHaveAttribute('href', '#jan-digitrust');
-  expect(link.querySelector('img')).toHaveAttribute('src', '/flags/fr.svg');
+  // A Node whose code is no country code shows the flag it names
+  it('shows the flag of an operator by its flag code', () => {
+    const service = services.find((s) => s.id === 'elixir-on-cloud-portal')!;
+    const operator = nodes.find((n) => n.code === 'JAN-DIGITRUST')!;
+    render(<ServiceCard operator={operator} service={service} />);
+    const link = screen.getByRole('link', { name: operator.location! });
+    expect(link).toHaveAttribute('href', '#jan-digitrust');
+    expect(link.querySelector('img')).toHaveAttribute('src', '/flags/fr.svg');
+  });
+
+  it('shows "External" and no operator without owner or Node', () => {
+    const service = services.find((s) => s.id === 'protes-gateway')!;
+    render(<ServiceCard operator={null} service={service} />);
+    const card = within(screen.getByRole('article'));
+    expect(card.getByText('Service owner')).toBeInTheDocument();
+    expect(card.getByText('External')).toBeInTheDocument();
+    expect(card.queryByText('Live')).toBeNull();
+  });
 });
 
 describe('isGitlabUrl', () => {

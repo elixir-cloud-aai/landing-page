@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import { ArrowDown, ExternalLink, ShieldCheck } from 'lucide-react';
 import aaaiData from '@/data/aaai.json';
 import standardsData from '@/data/standards.json';
-import { StandardCard } from '@/components/catalog/standard-card';
-import { NODE_CARDS, NodeCard } from '@/components/catalog/node-card';
+import { CardGrid } from '@/components/catalog/card';
+import { StandardCatalog } from '@/components/catalog/standard-card';
+import { NodeCard } from '@/components/catalog/node-card';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
-import { SameHeight } from '@/components/catalog/same-height';
 import type { ElixirNode, Standard } from '@/components/catalog/types';
 import { DOCS_POLICIES_URL } from '@/lib/site';
 
@@ -72,13 +72,7 @@ export default function TrustPage() {
         >
           AAAI standards
         </h2>
-        {/* Two columns, as the core services of the Testbed page: three
-            would wrap the buttons of cards with Code and Docs */}
-        <div className="grid auto-rows-fr gap-6 md:grid-cols-2">
-          {standards.map((standard) => (
-            <StandardCard key={standard.id} standard={standard} />
-          ))}
-        </div>
+        <StandardCatalog standards={standards} />
         {/* Required by the OpenID Foundation's trademark usage policy */}
         <p className="mt-6 text-xs text-muted-foreground">
           OpenID® and OpenID® Connect™ are trademarks (registered in various
@@ -97,7 +91,7 @@ export default function TrustPage() {
         >
           AAAI providers
         </h2>
-        <div className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <CardGrid columns={3}>
           {providers.map((provider) => (
             <NodeCard
               key={provider.code}
@@ -105,10 +99,8 @@ export default function TrustPage() {
               node={provider}
             />
           ))}
-        </div>
+        </CardGrid>
       </section>
-
-      <SameHeight group={NODE_CARDS} />
 
       <FeedbackCallout subject="standard or provider" />
     </div>

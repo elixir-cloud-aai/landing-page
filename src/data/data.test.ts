@@ -61,13 +61,15 @@ describe('product.json', () => {
       expect(product.blurb).toBeTruthy();
       expectHttpsOrNull(product.repoUrl);
       expectHttpsOrNull(product.docsUrl);
-      product.relatedRepos?.forEach((repo) => expectHttpsOrNull(repo.url));
       expectImageExists(product.owner);
       expect(typeof product.partner).toBe('boolean');
       expect(typeof product.cloudNative).toBe('boolean');
-      // Maintaining partner products isn't ours to decide
+      // Maintaining partner products isn't ours to decide: their cards say
+      // "External"; all other products name their maintainer
       if (product.partner) {
         expect(product.owner).toBeNull();
+      } else {
+        expect(product.owner?.name).toBeTruthy();
       }
     },
   );
@@ -115,7 +117,6 @@ it('describes the TES Network as across ELIXIR Nodes and partners', () => {
   const network = services.find((s) => s.id === 'tes-network')!;
   expect(network.tagline).toContain('ELIXIR Nodes and partners');
   expect(network.blurb).toContain('ELIXIR Nodes and partners');
-  expect(network.description).toContain('ELIXIR Node or partner');
 });
 
 // Removed products, which no text should still point to

@@ -4,11 +4,12 @@ import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
 import { HashRedirect } from '@/components/catalog/hash-redirect';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
-import { SameHeight } from '@/components/catalog/same-height';
+import { CardGrid } from '@/components/catalog/card';
 import { ServiceCard } from '@/components/catalog/service-catalog';
-import { NODE_CARDS, NodeCard } from '@/components/catalog/node-card';
+import { NodeCard } from '@/components/catalog/node-card';
 import type { ElixirNode, Service } from '@/components/catalog/types';
-import { DOCS_OPERATORS_URL } from '@/lib/site';
+import { operatorOf } from '@/lib/nodes';
+import { CORE_SERVICE_IDS, DOCS_OPERATORS_URL } from '@/lib/site';
 
 const DESCRIPTION =
   'Whether you are a prospective adopter or implementer: Try our reference federation, deployed across various ELIXIR Nodes and partners.';
@@ -24,9 +25,6 @@ const nodes = [...(nodesData.nodes as ElixirNode[])].sort((a, b) =>
 );
 const services = servicesData.services as Service[];
 
-// The core services, in this order: the portal on the left, the registry on
-// the right. The registry lists all other services.
-const CORE_SERVICE_IDS = ['elixir-on-cloud-portal', 'elixir-on-cloud-registry'];
 const coreServices = CORE_SERVICE_IDS.map((id) =>
   services.find((service) => service.id === id)!,
 );
@@ -85,11 +83,15 @@ export default function TestbedPage() {
         </h2>
         {/* Two columns at every width from md up, so the registry is always
             on the right */}
-        <div className="grid auto-rows-fr gap-6 md:grid-cols-2">
+        <CardGrid columns={2}>
           {coreServices.map((service) => (
-            <ServiceCard key={service.id} service={service} />
+            <ServiceCard
+              key={service.id}
+              operator={operatorOf(service, nodes)}
+              service={service}
+            />
           ))}
-        </div>
+        </CardGrid>
       </section>
 
       <section
@@ -103,14 +105,12 @@ export default function TestbedPage() {
         >
           Nodes
         </h2>
-        <div className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <CardGrid columns={3}>
           {nodes.map((node) => (
             <NodeCard key={node.code} node={node} />
           ))}
-        </div>
+        </CardGrid>
       </section>
-
-      <SameHeight group={NODE_CARDS} />
 
       <FeedbackCallout subject="Node" />
     </div>
