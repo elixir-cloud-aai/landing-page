@@ -190,6 +190,27 @@ file) against the layout in [`src/lib/card-text.ts`](src/lib/card-text.ts).
 When the font, its size or the card layout changes, update the constants there
 (and the widths, for a new font file).
 
+Every page lists its cards through `LoadOnScroll`
+([`src/components/catalog/load-on-scroll.tsx`](src/components/catalog/load-on-scroll.tsx)),
+never through `CardGrid` directly (a test checks this):
+
+- Cards come in batches of 24 (`BATCH`), which one, two and three columns
+  divide: while more entries follow, the last row is full at every width. A
+  grid with another number of columns needs a batch size it divides (a test
+  checks `CARD_COLUMNS`).
+- The next batch loads when the end of the list comes near; there is no "Load
+  more" button. Screen readers hear how many entries are shown, and the focus
+  stays where it is.
+- Search and filters work on all entries; a change (`resetKey`) starts again
+  from the first batch.
+- Going back to a page, or reloading it, restores the loaded cards and the
+  search, and so the scroll position: they are kept in the history entry
+  ([`src/lib/use-history-state.ts`](src/lib/use-history-state.ts)). Filters
+  are in the URL.
+- The prerendered page holds all entries, so they stay reachable without
+  JavaScript or `IntersectionObserver`, and a link to a card
+  (`/contributors#contributor-…`) works for cards further down.
+
 A new card type picks a layout and composes its sections, and its page's
 columns go into `CARD_COLUMNS` (`src/lib/card-text.ts`); a new layout gets its
 number of sections in `CARD_ROWS` and the matching `row-span-<n>` class in

@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { contributors, isExternal, isLead } from '@/lib/contributors';
 import funding from '@/data/funding.json';
 import { sortGrants } from '@/lib/funding';
+import { BATCH } from '@/components/catalog/load-on-scroll';
 import ContributorsPage from './contributors/page';
 import FundingPage from './funding/page';
 
@@ -98,8 +99,8 @@ describe('Contributors page filters', () => {
       .filter((person) => texts.some((text) => has(person, text)))
       .map((person) => person.name);
   const matching = (...texts: string[]) => matchingNames(...texts).length;
-  // The page shows the first 20 matches until "Load more"
-  const firstPage = (names: string[]) => names.slice(0, 20);
+  // The page shows the first batch of matches until the visitor scrolls
+  const firstPage = (names: string[]) => names.slice(0, BATCH);
   const listedPeople = () => listed(contributors.map((person) => person.name));
   const shown = () =>
     screen.getByText(/^Showing \d+ of/).textContent?.replace(/\s+/g, ' ');
@@ -109,26 +110,32 @@ describe('Contributors page filters', () => {
     render(<ContributorsPage />);
 
     await user.click(filterButton(/^GSoC/));
-    expect(shown()).toContain(`of ${matching('gsoc')} people`);
+    expect(shown()).toBe(
+      `Showing ${matching('gsoc')} of ${contributors.length} people.`,
+    );
     expect(listedPeople()).toEqual(firstPage(matchingNames('gsoc')));
 
     await user.click(filterButton(/^OSS/));
     const both = matching('gsoc', 'oss contributor');
     // More than GSoC alone, so the filters really are combined
     expect(both).toBeGreaterThan(matching('gsoc'));
-    expect(shown()).toContain(`of ${both} people`);
+    expect(shown()).toBe(`Showing ${both} of ${contributors.length} people.`);
     expect(listedPeople()).toEqual(
       firstPage(matchingNames('gsoc', 'oss contributor')),
     );
 
     await user.click(removeFilters()!);
-    expect(shown()).toContain(`of ${contributors.length} people`);
+    expect(shown()).toBe(
+      `Showing ${contributors.length} of ${contributors.length} people.`,
+    );
   });
 
   it('starts with the filters given in the URL', () => {
     window.history.replaceState(null, '', '/contributors?filter=gsoc');
     render(<ContributorsPage />);
-    expect(shown()).toContain(`of ${matching('gsoc')} people`);
+    expect(shown()).toBe(
+      `Showing ${matching('gsoc')} of ${contributors.length} people.`,
+    );
     expect(listedPeople()).toEqual(firstPage(matchingNames('gsoc')));
   });
 
@@ -141,7 +148,9 @@ describe('Contributors page filters', () => {
     expect(names.length).toBeGreaterThan(
       contributors.filter(isExternal).length,
     );
-    expect(shown()).toContain(`of ${names.length} people`);
+    expect(shown()).toBe(
+      `Showing ${names.length} of ${contributors.length} people.`,
+    );
     expect(listedPeople()).toEqual(firstPage(names));
   });
 });

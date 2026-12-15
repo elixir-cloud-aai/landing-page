@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import contributorData from '@/data/contributor.json';
 import {
   affiliation,
@@ -16,10 +16,24 @@ import {
   sortContributors,
   tags,
 } from '@/lib/contributors';
+import { BATCH } from '@/components/catalog/load-on-scroll';
+import { scrollToEnd, stubScrolling } from '@/test/scroll';
 import ContributorsPage from './page';
 
 // The globe needs WebGL, which jsdom lacks
-vi.mock('@/components/ui/globe-lazy', () => ({ default: () => null }));
+vi.mock('@/components/ui/globe-lazy', () => ({
+  default: ({
+    markers,
+    onMarkerClick,
+  }: {
+    markers: { label: string }[];
+    onMarkerClick: (marker: { label: string }) => void;
+  }) => (
+    <button onClick={() => onMarkerClick(markers[markers.length - 1])}>
+      {`Marker of ${markers[markers.length - 1].label}`}
+    </button>
+  ),
+}));
 
 // Filters live in the URL; start every test unfiltered
 afterEach(() => {
@@ -34,10 +48,10 @@ const tileOf = (name: string) =>
       within(tile).getByRole('heading', { level: 3 }).textContent === name,
   )!;
 
-// The first matching contributor; `firstPage`: among the 20 shown before
-// "Load more" without filters
+// The first matching contributor; `firstPage`: in the first batch,
+// shown before scrolling, without filters
 const find = (test: (person: Contributor) => boolean, firstPage = true) => {
-  const person = (firstPage ? contributors.slice(0, 20) : contributors).find(
+  const person = (firstPage ? contributors.slice(0, BATCH) : contributors).find(
     test,
   );
   if (!person) {
@@ -45,6 +59,70 @@ const find = (test: (person: Contributor) => boolean, firstPage = true) => {
   }
   return person;
 };
+
+describe('Contributors page on scroll', () => {
+  beforeEach(stubScrolling);
+  const names = () =>
+    tiles().map(
+      (tile) => within(tile).getByRole('heading', { level: 3 }).textContent,
+    );
+  const all = contributors.map((person) => person.name);
+
+  it.each(['Grid view', 'List view'])('loads all in the %s', async (view) => {
+    render(<ContributorsPage />);
+    await userEvent.setup().click(screen.getByRole('button', { name: view }));
+    expect(names()).toEqual(all.slice(0, BATCH));
+    expect(screen.queryByRole('button', { name: /load more/i })).toBeNull();
+    for (let i = 1; i < all.length / BATCH; i += 1) {
+      scrollToEnd();
+    }
+    expect(names()).toEqual(all);
+  });
+
+  it('searches everyone, and starts again from the first batch', async () => {
+    const user = userEvent.setup();
+    render(<ContributorsPage />);
+    scrollToEnd();
+    const search = screen.getByPlaceholderText('Search contributors...');
+    await user.type(search, all[all.length - 1]);
+    expect(names()).toEqual(all.slice(-1));
+    await user.clear(search);
+    expect(names()).toEqual(all.slice(0, BATCH));
+  });
+
+  it('comes back with the search, the view and the loaded cards', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<ContributorsPage />);
+    await user.click(screen.getByRole('button', { name: 'List view' }));
+    await user.type(
+      screen.getByPlaceholderText('Search contributors...'),
+      'contributor',
+    );
+    scrollToEnd();
+    const before = names();
+    expect(before.length).toBeGreaterThan(BATCH);
+    unmount();
+    render(<ContributorsPage />);
+    expect(names()).toEqual(before);
+    expect(screen.getByPlaceholderText('Search contributors...')).toHaveValue(
+      'contributor',
+    );
+    expect(tiles()[0]).not.toHaveAttribute('data-card-layout');
+  });
+
+  it('loads up to the contributor picked on the globe', async () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    render(<ContributorsPage />);
+    const marker = screen.getByRole('button', { name: /^Marker of/ });
+    const name = marker.textContent!.replace('Marker of ', '');
+    expect(names()).not.toContain(name);
+    await userEvent.setup().click(marker);
+    expect(names()).toContain(name);
+    expect(names().length % BATCH === 0 || names().length === all.length).toBe(
+      true,
+    );
+  });
+});
 
 describe('Contributors page', () => {
   it('shows the stats, with the ELIXIR Nodes represented', () => {

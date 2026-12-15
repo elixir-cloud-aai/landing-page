@@ -1,16 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import {
-  ChevronDown,
-  LayoutGrid,
-  List,
-  Search,
-  Sparkles,
-  Users,
-  X,
-} from 'lucide-react';
-import { CardGrid, PersonPhoto } from '@/components/catalog/card';
+import { useMemo, useState } from 'react';
+import { LayoutGrid, List, Search, Sparkles, Users, X } from 'lucide-react';
+import { PersonPhoto } from '@/components/catalog/card';
 import { CARD_COLUMNS } from '@/lib/card-text';
 import {
   Affiliation,
@@ -19,11 +11,13 @@ import {
   contributorId,
   ContributorTags,
 } from '@/components/catalog/contributor-card';
+import { LoadOnScroll } from '@/components/catalog/load-on-scroll';
 import { FilterChips } from '@/components/catalog/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { checkFilterIds, matchesAny } from '@/lib/filters';
+import { checkFilterIds, listingKey, matchesAny } from '@/lib/filters';
+import { useHistoryState } from '@/lib/use-history-state';
 import { useUrlFilters } from '@/lib/use-url-filters';
 
 import {
@@ -77,7 +71,7 @@ const filterOptions = checkFilterIds(
 const filterOptionIds = filterOptions.map((option) => option.value);
 
 export default function ContributorsPage() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useHistoryState('query', '');
   const { selected, toggle, clear } = useUrlFilters(filterOptionIds);
 
   const filtered = useMemo(() => {
@@ -98,19 +92,19 @@ export default function ContributorsPage() {
   const [highlightedContributor, setHighlightedContributor] = useState<
     string | null
   >(null);
-  const INITIAL_COUNT = 20;
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
+  const [viewMode, setViewMode] = useHistoryState<'grid' | 'list'>(
+    'view',
+    'grid',
+  );
+  // The contributor picked on the globe, to load up to their card
+  const [picked, setPicked] = useState<string | null>(null);
+  const resetKey = listingKey(query, selected);
+  // Only in the full list, which picking someone returns to
+  const pickedPosition =
+    resetKey === listingKey('', [])
+      ? people.findIndex((person) => person.name === picked) + 1
+      : 0;
 
-  // Reset visible count when query or filter changes
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting on change; a refactor would change behaviour
-    setVisibleCount(INITIAL_COUNT);
-  }, [query, selected]);
-
-  // Paginated slice
-  const visibleContributors = filtered.slice(0, visibleCount);
-  const hasMore = visibleCount < filtered.length;
   return (
     <main className="min-h-screen overflow-hidden bg-background dark:text-white">
       <AnimatedGridPattern
@@ -208,14 +202,7 @@ export default function ContributorsPage() {
                     setQuery('');
                     clear();
 
-                    const contributorIndex = people.findIndex(
-                      (person) => person.name === contributor.name,
-                    );
-
-                    setVisibleCount(
-                      Math.max(INITIAL_COUNT, contributorIndex + 1),
-                    );
-
+                    setPicked(contributor.name);
                     setHighlightedContributor(contributor.name);
 
                     const elementId = contributorId(contributor.name);
@@ -252,9 +239,7 @@ export default function ContributorsPage() {
               Contributors
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Showing {Math.min(visibleCount, filtered.length)} of{' '}
-              {filtered.length} {filtered.length === 1 ? 'person' : 'people'}{' '}
-              matching your search.
+              Showing {filtered.length} of {people.length} people.
             </p>
           </div>
 
@@ -317,46 +302,31 @@ export default function ContributorsPage() {
 
         {/* Directory Content */}
         {filtered.length > 0 ? (
-          <div className="space-y-8">
-            {/* Grid or List Layout */}
-            {viewMode === 'grid' ? (
-              <CardGrid columns={CARD_COLUMNS.contributors}>
-                {visibleContributors.map((person) => (
-                  <ContributorCard
+          <LoadOnScroll
+            atLeast={pickedPosition}
+            columns={
+              viewMode === 'grid' ? CARD_COLUMNS.contributors : undefined
+            }
+            noun="contributors"
+            resetKey={resetKey}
+          >
+            {filtered.map((person) =>
+              viewMode === 'grid' ? (
+                <ContributorCard
+                  highlighted={highlightedContributor === person.name}
+                  key={person.name}
+                  person={person}
+                />
+              ) : (
+                <div id={contributorId(person.name)} key={person.name}>
+                  <ContributorListItem
                     highlighted={highlightedContributor === person.name}
-                    key={person.name}
                     person={person}
                   />
-                ))}
-              </CardGrid>
-            ) : (
-              <div className="flex flex-col gap-3">
-                {visibleContributors.map((person) => (
-                  <div id={contributorId(person.name)} key={person.name}>
-                    <ContributorListItem
-                      highlighted={highlightedContributor === person.name}
-                      person={person}
-                    />
-                  </div>
-                ))}
-              </div>
+                </div>
+              ),
             )}
-
-            {/* Load More Button */}
-            {hasMore && (
-              <div className="flex justify-center pt-4">
-                <Button
-                  className="group rounded-full border-border/80 px-8 font-medium hover:border-primary/50 hover:bg-muted/50"
-                  onClick={() => setVisibleCount((prev) => prev + 20)}
-                  size="lg"
-                  variant="outline"
-                >
-                  Load more contributors
-                  <ChevronDown className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                </Button>
-              </div>
-            )}
-          </div>
+          </LoadOnScroll>
         ) : (
           /* Empty State */
           <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">

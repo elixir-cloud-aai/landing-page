@@ -4,7 +4,7 @@ import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
 import { HashRedirect } from '@/components/catalog/hash-redirect';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
-import { CardGrid } from '@/components/catalog/card';
+import { LoadOnScroll } from '@/components/catalog/load-on-scroll';
 import { ServiceCard } from '@/components/catalog/service-catalog';
 import { NodeCard } from '@/components/catalog/node-card';
 import type { ElixirNode, Service } from '@/components/catalog/types';
@@ -84,7 +84,7 @@ export default function TestbedPage() {
         </h2>
         {/* Two columns at every width from md up, so the registry is always
             on the right */}
-        <CardGrid columns={CARD_COLUMNS.coreServices}>
+        <LoadOnScroll columns={CARD_COLUMNS.coreServices} noun="core services">
           {coreServices.map((service) => (
             <ServiceCard
               key={service.id}
@@ -92,7 +92,7 @@ export default function TestbedPage() {
               service={service}
             />
           ))}
-        </CardGrid>
+        </LoadOnScroll>
       </section>
 
       <section
@@ -106,11 +106,11 @@ export default function TestbedPage() {
         >
           Nodes
         </h2>
-        <CardGrid columns={CARD_COLUMNS.nodes}>
+        <LoadOnScroll columns={CARD_COLUMNS.nodes} noun="Nodes">
           {nodes.map((node) => (
             <NodeCard key={node.code} node={node} />
           ))}
-        </CardGrid>
+        </LoadOnScroll>
       </section>
 
       <FeedbackCallout subject="Node" />

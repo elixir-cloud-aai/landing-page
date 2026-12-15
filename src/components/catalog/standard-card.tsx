@@ -1,16 +1,21 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { FileText } from 'lucide-react';
-import { checkFilterIds, filterId, matchesAny } from '@/lib/filters';
+import {
+  checkFilterIds,
+  filterId,
+  listingKey,
+  matchesAny,
+} from '@/lib/filters';
 import { CARD_COLUMNS } from '@/lib/card-text';
+import { useHistoryState } from '@/lib/use-history-state';
 import { useUrlFilters } from '@/lib/use-url-filters';
 import {
   ActionButton,
   ButtonBar,
   Card,
   CardDescription,
-  CardGrid,
   CardTags,
   CodeButton,
   ContactSection,
@@ -19,6 +24,7 @@ import {
   Tag,
   ValuePoints,
 } from './card';
+import { LoadOnScroll } from './load-on-scroll';
 import { EmptyState, FilterBar, matchesQuery } from './shared';
 import type { Standard } from './types';
 
@@ -89,7 +95,7 @@ export function standardFilterOptions(standards: Standard[]) {
 
 /** The AAAI standards with search and tag filters, as the Toolkit */
 export function StandardCatalog({ standards }: { standards: Standard[] }) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useHistoryState('query', '');
   const options = useMemo(() => standardFilterOptions(standards), [standards]);
   const ids = useMemo(() => options.map((option) => option.value), [options]);
   const { selected, toggle, clear } = useUrlFilters(ids);
@@ -125,11 +131,15 @@ export function StandardCatalog({ standards }: { standards: Standard[] }) {
       {filtered.length ? (
         // Two columns, as the core services of the Testbed page: three would
         // wrap the buttons of cards with Docs, Code and "Open standard"
-        <CardGrid columns={CARD_COLUMNS.standards}>
+        <LoadOnScroll
+          columns={CARD_COLUMNS.standards}
+          noun="standards"
+          resetKey={listingKey(query, selected)}
+        >
           {filtered.map((standard) => (
             <StandardCard key={standard.id} standard={standard} />
           ))}
-        </CardGrid>
+        </LoadOnScroll>
       ) : (
         <EmptyState
           onReset={() => {

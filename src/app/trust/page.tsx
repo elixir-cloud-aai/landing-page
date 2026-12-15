@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowDown, ExternalLink, ShieldCheck } from 'lucide-react';
 import aaaiData from '@/data/aaai.json';
 import standardsData from '@/data/standards.json';
-import { CardGrid } from '@/components/catalog/card';
+import { LoadOnScroll } from '@/components/catalog/load-on-scroll';
 import { StandardCatalog } from '@/components/catalog/standard-card';
 import { NodeCard } from '@/components/catalog/node-card';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
@@ -94,7 +94,7 @@ export default function TrustPage() {
         >
           AAAI providers
         </h2>
-        <CardGrid columns={CARD_COLUMNS.nodes}>
+        <LoadOnScroll columns={CARD_COLUMNS.nodes} noun="providers">
           {providers.map((provider) => (
             <NodeCard
               key={provider.code}
@@ -102,7 +102,7 @@ export default function TrustPage() {
               node={provider}
             />
           ))}
-        </CardGrid>
+        </LoadOnScroll>
       </section>
 
       <FeedbackCallout subject="standard or provider" />

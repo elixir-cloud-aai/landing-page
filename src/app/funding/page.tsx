@@ -1,18 +1,24 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Award, HeartHandshake, Search, X } from 'lucide-react';
 
-import { CardGrid } from '@/components/catalog/card';
 import { CARD_COLUMNS } from '@/lib/card-text';
 import { FundingCard } from '@/components/catalog/funding-card';
+import { LoadOnScroll } from '@/components/catalog/load-on-scroll';
 import { FilterChips } from '@/components/catalog/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AnimatedGridPattern } from '@/components/ui/animated-grid-pattern';
-import { checkFilterIds, filterId, matchesAny } from '@/lib/filters';
+import {
+  checkFilterIds,
+  filterId,
+  listingKey,
+  matchesAny,
+} from '@/lib/filters';
 import { ELIXIR, grants, grantTags, GSOC, PROGRAMMES } from '@/lib/funding';
+import { useHistoryState } from '@/lib/use-history-state';
 import { useUrlFilters } from '@/lib/use-url-filters';
 import { cn } from '@/lib/utils';
 
@@ -27,7 +33,7 @@ const categoryOptions = checkFilterIds(
 const categoryIds = categoryOptions.map((option) => option.value);
 
 export default function FundingPage() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useHistoryState('query', '');
   const { selected, toggle, clear } = useUrlFilters(categoryIds);
 
   // Filter logic
@@ -150,11 +156,15 @@ export default function FundingPage() {
 
         {/* Funding Cards Grid */}
         {filteredGrants.length > 0 ? (
-          <CardGrid columns={CARD_COLUMNS.funding}>
+          <LoadOnScroll
+            columns={CARD_COLUMNS.funding}
+            noun="grants"
+            resetKey={listingKey(query, selected)}
+          >
             {filteredGrants.map((item) => (
               <FundingCard grant={item} key={item.id} />
             ))}
-          </CardGrid>
+          </LoadOnScroll>
         ) : (
           /* Empty State */
           <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">
