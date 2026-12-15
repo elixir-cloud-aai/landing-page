@@ -146,7 +146,12 @@ describe('StandardCatalog', () => {
   it('searches names, texts and tags', async () => {
     const user = userEvent.setup();
     render(<StandardCatalog standards={standards} />);
-    await user.type(screen.getByRole('searchbox'), 'openid foundation');
+    // Pasted, as typing so much is slow
+    const search = async (query: string) => {
+      await user.clear(screen.getByRole('searchbox'));
+      await user.paste(query);
+    };
+    await search('openid foundation');
     expect(titles()).toEqual(
       standards
         .filter((s) => s.tags.includes('OpenID Foundation'))
@@ -158,12 +163,10 @@ describe('StandardCatalog', () => {
       ['bearer access tokens for every', 'OAuth 2.0'],
       ['eduperson_entitlement claim', 'AARC-G002'],
     ]) {
-      await user.clear(screen.getByRole('searchbox'));
-      await user.type(screen.getByRole('searchbox'), query);
+      await search(query);
       expect(titles(), query).toEqual([name]);
     }
-    await user.clear(screen.getByRole('searchbox'));
-    await user.type(screen.getByRole('searchbox'), 'no such standard');
+    await search('no such standard');
     expect(titles()).toEqual([]);
     await user.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(titles()).toHaveLength(standards.length);
