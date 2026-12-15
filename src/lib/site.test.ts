@@ -2,7 +2,11 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { contributorMarkers } from './contributor-markers';
-import { DOCS_HUB_URL, DOCS_OPERATORS_URL } from './site';
+import {
+  DOCS_HUB_URL,
+  DOCS_OPERATORS_URL,
+  GA4GH_DRIVER_PROJECT_URL,
+} from './site';
 import contributors from '@/data/contributor.json';
 
 const sourceFiles = (dir: string): string[] =>
@@ -27,6 +31,27 @@ describe('docs links', () => {
     const offenders = sourceFiles(join(process.cwd(), 'src')).filter((file) =>
       /elixir-cloud-aai\.github\.io|elixir-on-cloud\.github\.io/.test(
         readFileSync(file, 'utf8'),
+      ),
+    );
+    expect(offenders).toEqual([]);
+  });
+});
+
+describe('GA4GH Driver Project link', () => {
+  it('points to the current page of ELIXIR On-Cloud', () => {
+    expect(GA4GH_DRIVER_PROJECT_URL).toBe(
+      'https://www.ga4gh.org/driver_project/elixir-cloud-and-aai/',
+    );
+  });
+
+  // The old page is dead; keep it from creeping back in, README included.
+  it('never uses the old page', () => {
+    const offenders = [
+      ...sourceFiles(join(process.cwd(), 'src')),
+      join(process.cwd(), 'README.md'),
+    ].filter((file) =>
+      readFileSync(file, 'utf8').includes(
+        'elixir-cloud-and-aai-for-human-data',
       ),
     );
     expect(offenders).toEqual([]);
