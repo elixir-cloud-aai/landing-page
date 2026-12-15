@@ -6,14 +6,7 @@
 // empty rather than skipping it. See "Cards" in the README.
 import { ReactNode } from 'react';
 import Image from 'next/image';
-import {
-  BookOpen,
-  Calendar,
-  Check,
-  ExternalLink,
-  Globe,
-  Mail,
-} from 'lucide-react';
+import { BookOpen, Check, ExternalLink, Globe, Mail } from 'lucide-react';
 import { FaGithub, FaGitlab } from 'react-icons/fa6';
 import { CARD_LIMITS, type CardColumns } from '@/lib/card-text';
 import { cn } from '@/lib/utils';
@@ -30,12 +23,13 @@ import type { NodeStatus, Owner } from './types';
 // - resource: header, description, value propositions, tags or operator,
 //   contact, buttons (Toolkit products, core services, AAAI standards)
 // - organisation: logo, heading, contact, buttons (Nodes, AAAI providers)
-// - funding: header, period, description, tags, contact, buttons (grants)
+// - funding: header, three detail rows, description, acknowledgement,
+//   contact, buttons (grants)
 // - person: header, tags, buttons (contributors)
 export const CARD_ROWS = {
   resource: 6,
   organisation: 4,
-  funding: 6,
+  funding: 8,
   person: 3,
 } as const;
 export type CardLayout = keyof typeof CARD_ROWS;
@@ -44,7 +38,7 @@ export type CardLayout = keyof typeof CARD_ROWS;
 export const ROW_SPAN: Record<CardLayout, string> = {
   resource: 'row-span-6',
   organisation: 'row-span-4',
-  funding: 'row-span-6',
+  funding: 'row-span-8',
   person: 'row-span-3',
 };
 
@@ -107,15 +101,9 @@ export function Card({
 }
 
 // - tile: a logo on a square tile
-// - wide: a logo with lettering, e.g. the EU emblem with its statement
+// - large: the same, 64 instead of 44 px, for logos with lettering
 // - photo: a person's photo, round
-export type LogoKind = 'tile' | 'wide' | 'photo';
-
-// The wide logo in px, without its tile: the EU emblem must be at least 1 cm
-// high (37.8 px in CSS), and the flag takes 86% of the height of its file. See
-// the Commission's rules,
-// https://commission.europa.eu/document/download/3192a0ef-6bda-4e1a-81ca-65ade2ffad73_en?filename=eu-emblem-rules_en.pdf
-export const WIDE_LOGO = { width: 202, height: 45 } as const;
+export type LogoKind = 'tile' | 'large' | 'photo';
 
 /** A person's photo, round and decorative (the name follows), else initials */
 export function PersonPhoto({
@@ -177,30 +165,20 @@ function LogoTile({
   if (!logo) {
     return <Monogram name={name} />;
   }
-  if (kind === 'wide') {
-    return (
-      <div className="shrink-0 rounded-xl border bg-white p-1" data-logo="wide">
-        <Image
-          alt={alt ?? `${name} logo`}
-          className="max-w-none object-contain"
-          src={logo}
-          style={WIDE_LOGO}
-          {...WIDE_LOGO}
-        />
-      </div>
-    );
-  }
   return (
     <div
-      className="relative h-11 w-11 shrink-0 rounded-xl border bg-white p-1.5"
-      data-logo="tile"
+      className={cn(
+        'relative shrink-0 rounded-xl border bg-white p-1.5',
+        kind === 'large' ? 'h-16 w-16' : 'h-11 w-11',
+      )}
+      data-logo={kind}
     >
       <div className="relative h-full w-full">
         <Image
           alt={alt ?? `${name} logo`}
           className="object-contain"
           fill
-          sizes="44px"
+          sizes={kind === 'large' ? '64px' : '44px'}
           src={logo}
         />
       </div>
@@ -219,7 +197,7 @@ export function ResourceHeader({
 }: {
   name: string;
   // A tagline (one line at common laptop widths, see the data tests), the
-  // official title or type of a grant, or an affiliation with its flag
+  // period of a grant, or an affiliation with its flag
   subtitle: ReactNode;
   logo?: string | null;
   // Replaces the default alt text "<name> logo"
@@ -230,9 +208,8 @@ export function ResourceHeader({
   return (
     <div
       className={cn(
-        'flex items-start px-6 pt-6',
-        // A wide logo leaves no room for the title next to it
-        logo && logoKind === 'wide' ? 'flex-col gap-3' : 'gap-4',
+        'flex gap-4 px-6 pt-6',
+        logoKind === 'large' ? 'items-center' : 'items-start',
       )}
       data-section="header"
     >
@@ -250,16 +227,56 @@ export function ResourceHeader({
   );
 }
 
-/** A period, e.g. the dates of a grant, with a calendar icon */
-export function CardPeriod({ children }: { children: ReactNode }) {
+/**
+ * Labelled facts, e.g. of a grant: each is a section (row) of its own, so
+ * that they line up across cards. One without a value shows a dash.
+ */
+export function CardDetails({
+  details,
+}: {
+  details: readonly { label: string; value?: string }[];
+}) {
   return (
-    <p
-      className="flex items-center gap-2 px-6 pt-4 text-sm text-muted-foreground"
-      data-section="period"
-    >
-      <Calendar aria-hidden="true" className="h-4 w-4 shrink-0" />
-      <span>{children}</span>
-    </p>
+    <dl className="contents">
+      {details.map(({ label, value }, index) => (
+        <div
+          className={cn(
+            'grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 px-6 text-sm leading-5',
+            index === 0 ? 'pt-5' : 'pt-2',
+          )}
+          data-section="detail"
+          key={label}
+        >
+          <dt className="text-muted-foreground">{label}</dt>
+          <dd className="text-foreground">
+            {value ?? (
+              <>
+                <span aria-hidden="true">–</span>
+                <span className="sr-only">Not listed</span>
+              </>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** How the funder asks to be acknowledged; an empty row where nothing is set */
+export function CardAcknowledgement({ children }: { children?: ReactNode }) {
+  return (
+    <div data-section="acknowledgement">
+      {children && (
+        <div className="px-6 pt-5">
+          <div className="border-t pt-4">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Acknowledgement
+            </p>
+            {children}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -613,17 +630,20 @@ export function CodeButton({ name, url }: { name: string; url: string }) {
 /** A main action that leaves the site, e.g. "Open service" */
 export function ActionButton({
   href,
+  label,
   icon,
   children,
   primary = true,
 }: {
   href: string;
+  // As for OutLink
+  label?: string;
   icon?: ReactNode;
   children: ReactNode;
   primary?: boolean;
 }) {
   return (
-    <OutLink href={href} primary={primary}>
+    <OutLink href={href} label={label} primary={primary}>
       {icon}
       {children}
       <ExternalLink className="h-3 w-3 opacity-70" />

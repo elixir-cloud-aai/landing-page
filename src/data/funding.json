@@ -1,8 +1,18 @@
 [
   {
     "id": "25",
-    "funder": "Horizon Europe Research Infrastructures (grant 101131096)",
-    "project": "ELIXIR-STEERS",
+    "title": "ELIXIR-STEERS",
+    "logo": {
+      "src": "/funding/elixir-steers.png",
+      "alt": "ELIXIR-STEERS logo"
+    },
+    "project": "Enable federated data visits and large-scale, cross-border analysis in the life sciences by users across the whole European Research Area",
+    "funder": "Horizon Europe Research Infrastructures",
+    "grantNumber": "101131096",
+    "acknowledgement": {
+      "euEmblem": true,
+      "text": "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the granting authority. Neither the European Union nor the granting authority can be held responsible for them."
+    },
     "recipients": ["ELIXIR Compute Platform"],
     "startDate": "2024-02-01",
     "endDate": "2027-01-31",
@@ -11,8 +21,13 @@
   },
   {
     "id": "1",
+    "title": "24-TECH-COMPUTE",
+    "project": "ELIXIR Compute Platform 2024-26 Work Plan",
     "funder": "ELIXIR Commissioned Service: Technology",
-    "project": "24-TECH-Compute",
+    "grantNumber": "2024-TECH-COMPUTE",
+    "acknowledgement": {
+      "text": "This work was supported by ELIXIR, the research infrastructure for life science data, as part of the ELIXIR Compute Platform, Project Plan 2024-TECHNOLOGY-Compute, doi.org/10.5281/zenodo.12819244."
+    },
     "recipients": ["ELIXIR Compute Platform"],
     "startDate": "2024-01-01",
     "endDate": "2026-12-31",
@@ -21,8 +36,8 @@
   },
   {
     "id": "23",
-    "funder": "Google Summer of Code",
     "project": "GA4GH ServiceInfo Sidecar",
+    "funder": "Google Summer of Code",
     "recipients": ["Gopi Kishan"],
     "startDate": "2026-05-25",
     "endDate": "2026-08-24",
@@ -31,8 +46,8 @@
   },
   {
     "id": "24",
-    "funder": "Google Summer of Code",
     "project": "Workflow Clinic",
+    "funder": "Google Summer of Code",
     "recipients": ["Revaa Rathore"],
     "startDate": "2026-05-25",
     "endDate": "2026-08-24",
@@ -41,8 +56,8 @@
   },
   {
     "id": "3",
-    "funder": "Google Summer of Code",
     "project": "Dashboard Web Components (React, Vue etc) for file upload and handling",
+    "funder": "Google Summer of Code",
     "recipients": ["Pratiksha Sankhe"],
     "startDate": "2024-05-27",
     "endDate": "2024-08-26",
@@ -51,8 +66,8 @@
   },
   {
     "id": "4",
-    "funder": "Google Summer of Code",
     "project": "Python library for packaging and reusing Cloud Computing workload traces",
+    "funder": "Google Summer of Code",
     "recipients": ["Karanjot Singh"],
     "startDate": "2024-05-27",
     "endDate": "2024-08-26",
@@ -61,8 +76,8 @@
   },
   {
     "id": "5",
-    "funder": "Google Summer of Code",
     "project": "TESK - A GA4GH-TES based Kubernetes batch execution service",
+    "funder": "Google Summer of Code",
     "recipients": ["Javed Habib"],
     "startDate": "2024-05-27",
     "endDate": "2024-08-26",
@@ -71,8 +86,8 @@
   },
   {
     "id": "6",
-    "funder": "Google Summer of Code",
     "project": "Crypt4GH Support for GA4GH Task Execution Service API Implementations",
+    "funder": "Google Summer of Code",
     "recipients": ["Athitheya Gobinathan"],
     "startDate": "2024-05-27",
     "endDate": "2024-08-26",
@@ -81,8 +96,8 @@
   },
   {
     "id": "7",
-    "funder": "Google Summer of Code",
     "project": "Extensible GA4GH Client Library/SDK and Command Line Interface implemented in Rust",
+    "funder": "Google Summer of Code",
     "recipients": ["Aarav Mehta"],
     "startDate": "2024-05-27",
     "endDate": "2024-08-26",
@@ -91,8 +106,8 @@
   },
   {
     "id": "8",
-    "funder": "ELIXIR Platform Task",
     "project": "Container Orchestration (2022-23)",
+    "funder": "ELIXIR Platform Task",
     "recipients": ["ELIXIR Compute Platform"],
     "startDate": "2022-01-01",
     "endDate": "2023-12-31",
@@ -101,8 +116,8 @@
   },
   {
     "id": "9",
-    "funder": "Google Summer of Code",
     "project": "Common compliance testing framework for every OpenAPI specification",
+    "funder": "Google Summer of Code",
     "recipients": ["Lakshya Garg"],
     "startDate": "2023-05-29",
     "endDate": "2023-08-28",
@@ -111,8 +126,8 @@
   },
   {
     "id": "10",
-    "funder": "Google Summer of Code",
     "project": "Dashboard Web Components (React, Vue etc) for Workflow and Task Runs",
+    "funder": "Google Summer of Code",
     "recipients": ["Javed Habib"],
     "startDate": "2023-05-29",
     "endDate": "2023-08-28",
@@ -121,8 +136,8 @@
   },
   {
     "id": "11",
-    "funder": "Google Summer of Code",
     "project": "Web Components for discovering and using scientific software in the Cloud",
+    "funder": "Google Summer of Code",
     "recipients": ["Assel Abzalova"],
     "startDate": "2023-05-29",
     "endDate": "2023-08-28",
@@ -131,8 +146,8 @@
   },
   {
     "id": "12",
-    "funder": "ELIXIR Strategic Implementation Study",
     "project": "Making container services integratable, sustainable and widely adopted",
+    "funder": "ELIXIR Strategic Implementation Study",
     "recipients": ["ELIXIR Compute Platform", "ELIXIR Tools Platform"],
     "startDate": "2021-06-01",
     "endDate": "2023-05-31",
@@ -141,8 +156,8 @@
   },
   {
     "id": "13",
-    "funder": "Google Summer of Code",
     "project": "TES Callback endpoint and mechanism in TESK",
+    "funder": "Google Summer of Code",
     "recipients": ["Suyash Gupta"],
     "startDate": "2022-06-13",
     "endDate": "2022-09-12",
@@ -151,8 +166,8 @@
   },
   {
     "id": "14",
-    "funder": "Google Summer of Code",
     "project": "Compliance testing framework for the Task Execution Service API",
+    "funder": "Google Summer of Code",
     "recipients": ["Lakshya Garg"],
     "startDate": "2022-06-13",
     "endDate": "2022-09-12",
@@ -161,8 +176,8 @@
   },
   {
     "id": "15",
-    "funder": "Google Summer of Code",
     "project": "Federating workflow execution using GA4GH Cloud APIs",
+    "funder": "Google Summer of Code",
     "recipients": ["Ayush Kumar"],
     "startDate": "2022-06-13",
     "endDate": "2022-09-12",
@@ -171,8 +186,8 @@
   },
   {
     "id": "16",
-    "funder": "Google Summer of Code",
     "project": "Implement reusable GA4GH UI clients",
+    "funder": "Google Summer of Code",
     "recipients": ["Anurag Gupta"],
     "startDate": "2021-06-07",
     "endDate": "2021-08-23",
@@ -181,8 +196,8 @@
   },
   {
     "id": "17",
-    "funder": "Google Summer of Code",
     "project": "Implement TES in Galaxy/Pulsar",
+    "funder": "Google Summer of Code",
     "recipients": ["Vipul Chhabra"],
     "startDate": "2021-06-07",
     "endDate": "2021-08-23",
@@ -191,8 +206,8 @@
   },
   {
     "id": "18",
-    "funder": "Google Summer of Code",
     "project": "Brokering Continuous Delivery through the ELIXIR Cloud service registry",
+    "funder": "Google Summer of Code",
     "recipients": ["Akash Saini"],
     "startDate": "2021-06-07",
     "endDate": "2021-08-23",
@@ -201,8 +216,8 @@
   },
   {
     "id": "19",
-    "funder": "ELIXIR Strategic Implementation Study",
     "project": "Deploying Reproducible Containers and Workflows Across Cloud Environments",
+    "funder": "ELIXIR Strategic Implementation Study",
     "recipients": ["ELIXIR Compute Platform", "ELIXIR Tools Platform"],
     "startDate": "2019-06-01",
     "endDate": "2021-05-31",
@@ -211,8 +226,8 @@
   },
   {
     "id": "20",
-    "funder": "ELIXIR Platform Task",
     "project": "Container Orchestration",
+    "funder": "ELIXIR Platform Task",
     "recipients": ["ELIXIR Compute Platform"],
     "startDate": "2019-06-01",
     "endDate": "2021-05-31",
@@ -221,8 +236,8 @@
   },
   {
     "id": "21",
-    "funder": "Google Summer of Code",
     "project": "Dynamically adding data to DRS",
+    "funder": "Google Summer of Code",
     "recipients": ["Sarthak Gupta"],
     "startDate": "2020-05-18",
     "endDate": "2020-08-17",
@@ -231,8 +246,8 @@
   },
   {
     "id": "22",
-    "funder": "Google Summer of Code",
     "project": "Task distribution logic for GA4GH Cloud APIs",
+    "funder": "Google Summer of Code",
     "recipients": ["Vani Singh"],
     "startDate": "2019-05-27",
     "endDate": "2019-08-26",

@@ -95,26 +95,31 @@ first one, and the data test's check that the logo file exists applies from
 then on.
 
 In `funding.json`, `category` is the funding programme, `ELIXIR`, `Google
-Summer of Code` or `Horizon Europe`: it sets the card's logo, is a tag and its
-filter. `project` is the official title; an optional short `title` heads the
-card instead, with `project` under it. Without `title`, `funder`, the detailed
-grant type (for example `ELIXIR Strategic Implementation Study`, starting with
-the programme's name), is the subtitle, or the programme where they are equal.
-`recipients` are people (for example a GSoC contributor, with their photo
-where they are on the Contributors page) or organisations. `description` (at
-most four lines, checked by the data tests) and `links` (official pages, `{
-"label", "url" }`, https only) are optional. The tags are the programme and
-the start year. Dates are `YYYY-MM-DD`; grants are listed by end date (newest
-first), then start date (oldest first), then name. `formattedDuration` is the
-period as shown on the card; keep it in step with the dates. A new programme
-needs its logo in `public/` and an entry in `PROGRAMMES` in
-[`src/lib/funding.ts`](src/lib/funding.ts); a logo with lettering gets a wide
-tile (`wide`) above the title, so the lettering stays legible, and, where the
-lettering says more than the name, its own alt text (`alt`). EU-funded grants
-(`Horizon Europe`) show the EU emblem with "Funded by the European Union"
-(`public/eu-funded-en.png`), as the EU's visual identity rules ask: the
-European Commission's official file, unmodified and not covered by this
-repository's licence.
+Summer of Code` or `Horizon Europe`: the filter, the card's logo and, without
+a `title`, its heading. `title` is a short title of one line (for example
+`24-TECH-COMPUTE`), `project` the official title, `funder` the grant type (for
+example `ELIXIR Strategic Implementation Study`, starting with the programme)
+and `grantNumber` the funder's number or code; the last three are the card's
+details, and a missing number shows as a dash. Optional are `description` (at
+most four lines), `links` (official pages, each with `label` and `url`, https
+only) and `logo` (the project's own, for example ELIXIR-STEERS). `recipients`
+are people or organisations; people on the Contributors page get their photo
+from there. Dates are `YYYY-MM-DD`, `formattedDuration` is the same period in
+words (the tests compare them); grants are listed by end date (newest first),
+then start date (oldest first), then `project`.
+
+`acknowledgement` is what the funder asks to be said, in its own words
+(`text`): take it from the funder's current rules or the grant agreement and
+leave it out where there is no rule. `euEmblem` adds the EU emblem with
+"Funded by the European Union" (`public/funding/eu-funded-en.png`), which
+Horizon Europe grants need together with the disclaimer. The emblem never
+serves as the card's logo.
+
+Logos are in `public/funding/`, and the programmes' are listed in
+[`src/lib/funding.ts`](src/lib/funding.ts). Use the official files unmodified:
+never crop, stretch or recolour them. The card fits them into a square white
+tile. They belong to their owners and aren't covered by this repository's
+licence. A new programme needs its logo and an entry in `PROGRAMMES` there.
 
 GSoC grants and `GSoC 'YY Contributor` roles must match: every recipient
 of a GSoC grant has the role for the grant's start year, and every role
@@ -157,12 +162,12 @@ descriptions, value propositions, tags, contacts and buttons of the cards in a
 row start at the same height. A card leaves a section empty rather than
 skipping it.
 
-| Layout       | Sections, top to bottom                                                                                   | Used by                                                    |
-| ------------ | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Resource     | header (logo, title, subtitle), description, three value propositions, tags or operator, contact, buttons | Toolkit products, AAAI standards, core services (operator) |
-| Organisation | logo, heading (name, flag with location, status), contact, buttons                                        | Nodes, AAAI providers                                      |
-| Funding      | header (programme logo, title, subtitle), period, description, tags, contact (recipients), buttons        | Funding grants                                             |
-| Person       | header (photo, name, affiliation with flag), tags, buttons (Email, LinkedIn, GitHub)                      | Contributors                                               |
+| Layout       | Sections, top to bottom                                                                                                                                   | Used by                                                    |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Resource     | header (logo, title, subtitle), description, three value propositions, tags or operator, contact, buttons                                                 | Toolkit products, AAAI standards, core services (operator) |
+| Organisation | logo, heading (name, flag with location, status), contact, buttons                                                                                        | Nodes, AAAI providers                                      |
+| Funding      | header (square logo, short title, period), three details (project, grant type, grant number), description, acknowledgement, contact (recipients), buttons | Funding grants                                             |
+| Person       | header (photo, name, affiliation with flag), tags, buttons (Email, LinkedIn, GitHub)                                                                      | Contributors                                               |
 
 Every card ends with the buttons: links on the left, then "Contact", and the
 main action on the right. Every card but a contributor's has a contact section
@@ -172,9 +177,9 @@ nobody (products outside our GitHub organisation, standards of others).
 "Contact" writes to the person of the contact section; without an `email` in
 the data, there is no such button, and recipients of grants never have one.
 Tags (with a search box and filters) are only for listings that can grow long:
-Toolkit products, AAAI standards, grants and contributors. The operator of a
-core service is the Node it names in `nodes` (exactly one), shown as on the
-Node cards.
+Toolkit products, AAAI standards and contributors; grants have filters but no
+tags, which would repeat the details. The operator of a core service is the
+Node it names in `nodes` (exactly one), shown as on the Node cards.
 
 The texts of Resource cards must fit their sections at common laptop widths
 (1366 and 1440 px, the same card widths as any window from about 1300 px; on

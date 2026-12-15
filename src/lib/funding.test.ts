@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkGrants,
+  EU_EMBLEM,
   type Grant,
-  grantSubtitle,
-  grantTags,
+  grantDetails,
+  grantLogo,
+  grants,
   grantTitle,
-  grantType,
+  GSOC,
   type Programme,
   recipientLabel,
   recipients,
@@ -71,30 +73,6 @@ describe('sortGrants', () => {
   });
 });
 
-describe('grantType', () => {
-  it('is the detailed type when it differs from the programme', () => {
-    expect(
-      grantType(
-        grant(
-          'a',
-          '2020-01-01',
-          '2021-01-01',
-          'ELIXIR',
-          'ELIXIR Strategic Implementation Study',
-        ),
-      ),
-    ).toBe('ELIXIR Strategic Implementation Study');
-  });
-
-  it('is null when the type is the programme itself', () => {
-    expect(
-      grantType(
-        grant('a', '2020-01-01', '2021-01-01', 'Google Summer of Code'),
-      ),
-    ).toBeNull();
-  });
-});
-
 describe('checkGrants', () => {
   it('accepts grants of known programmes', () => {
     const grants = [grant('a', '2020-01-01', '2021-01-01')];
@@ -131,50 +109,53 @@ describe('checkGrants', () => {
   });
 });
 
-describe('grantTitle and grantSubtitle', () => {
-  const steers = grant(
-    'ELIXIR-STEERS',
-    '2024-02-01',
-    '2027-01-31',
-    'Horizon Europe',
-    'Horizon Europe Research Infrastructures (grant 101131096)',
-  );
-
-  it('title with the project, subtitled with the grant type', () => {
-    expect(grantTitle(steers)).toBe('ELIXIR-STEERS');
-    expect(grantSubtitle(steers)).toBe(
-      'Horizon Europe Research Infrastructures (grant 101131096)',
-    );
-  });
-
-  it('fall back to the programme where the type is the programme', () => {
-    const gsoc = grant(
-      'A',
-      '2020-01-01',
-      '2020-09-01',
-      'Google Summer of Code',
-    );
-    expect(grantSubtitle(gsoc)).toBe('Google Summer of Code');
-  });
-
-  it('use a short title, subtitled with the official one', () => {
-    const short = {
-      ...steers,
-      project: 'A long official title',
-      title: 'Short',
-    };
-    expect(grantTitle(short)).toBe('Short');
-    expect(grantSubtitle(short)).toBe('A long official title');
+describe('grantTitle', () => {
+  it('is the short title, else the name of the programme', () => {
+    const gsoc = grant('Long project title', '2020-01-01', '2021-01-01', GSOC);
+    expect(grantTitle(gsoc)).toBe('Google Summer of Code');
+    expect(grantTitle({ ...gsoc, title: 'Short' })).toBe('Short');
   });
 });
 
-describe('grantTags', () => {
-  it('are the programme and the start year', () => {
-    expect(
-      grantTags(
-        grant('A', '2021-05-17', '2021-08-31', 'Google Summer of Code'),
-      ),
-    ).toEqual(['Google Summer of Code', '2021']);
+describe('grantLogo', () => {
+  it("is the grant's own logo, else the programme's", () => {
+    const gsoc = grant('A', '2020-01-01', '2021-01-01', GSOC);
+    expect(grantLogo(gsoc)).toEqual({
+      src: '/funding/gsoc.png',
+      alt: 'Google Summer of Code logo',
+    });
+    const logo = { src: '/funding/own.png', alt: 'Own logo' };
+    expect(grantLogo({ ...gsoc, logo })).toEqual(logo);
+  });
+
+  it('is never the EU emblem, which has its own rules', () => {
+    grants.forEach((g) => expect(grantLogo(g).src).not.toBe(EU_EMBLEM.src));
+  });
+});
+
+describe('grantDetails', () => {
+  it('have the same labels with and without a grant number', () => {
+    const a = grant('A', '2020-01-01', '2021-01-01');
+    const labels = ['Project', 'Grant type', 'Grant number'];
+    expect(grantDetails(a).map((d) => d.label)).toEqual(labels);
+    expect(grantDetails({ ...a, grantNumber: '42' })).toEqual([
+      { label: 'Project', value: 'A' },
+      { label: 'Grant type', value: 'ELIXIR' },
+      { label: 'Grant number', value: '42' },
+    ]);
+  });
+});
+
+// The official file is 4125 x 919 px, its flag 787 px high
+describe('EU_EMBLEM', () => {
+  it('keeps its proportions and the sizes the EU asks for', () => {
+    const { width, height } = EU_EMBLEM;
+    expect(width / height).toBeCloseTo(4125 / 919, 1);
+    const flag = (787 / 919) * height;
+    // At least 1 cm, and as high as the largest other logo: one of 4:3 in the
+    // 50 px that a 64 px tile leaves
+    expect(flag).toBeGreaterThan(37.8);
+    expect(flag).toBeGreaterThan(50 * (3 / 4));
   });
 });
 

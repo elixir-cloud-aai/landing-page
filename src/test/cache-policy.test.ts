@@ -50,7 +50,7 @@ describe('cache policy in next.config.js', () => {
   );
 
   it.each([
-    '/elixir.png',
+    '/funding/elixir.svg',
     '/flags/eu.svg',
     '/flags/de.svg',
     '/contributors/alex_kanitz.jpg',
