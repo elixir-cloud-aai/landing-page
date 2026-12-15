@@ -82,8 +82,9 @@ planned ones. `specUrl` is the specification ("Open standard"); `repoUrl` and
 documentation exists. `tags` say what a standard does (`Authentication`,
 `Authorisation` or `Tokens`, listed first among the filters) and who
 publishes it. `contact` names the maintainer of our own standards; it is
-`null` for the standards of others, whose cards say "External". Set `logo` only for an official logo whose terms allow
-its use here, unchanged; the card shows the initials otherwise. No standard
+`null` for the standards of others, whose cards say "External". Set `logo`
+only for an official logo whose terms allow its use here, unchanged; the card
+shows the initials otherwise. No standard
 has such a logo yet: the folder `public/standards/` is created with the
 first one, and the data test's check that the logo file exists applies from
 then on.
@@ -108,12 +109,13 @@ GSoC grants and `GSoC 'YY Contributor` roles must match: every recipient
 of a GSoC grant has the badge for the grant's start year, and every badge
 has its grant. The tests check this, so add or remove both together.
 
-The listings (Toolkit, Funding, Contributors) share one filter behaviour
-([`src/lib/filters.ts`](src/lib/filters.ts)): several filters can be selected,
-and an item is listed if it matches any of them. The selection is kept in the
-URL, so a link can open a listing with filters set, e.g.
-`/toolkit?filter=ga4gh-tes,ga4gh-wes`. A filter's id is its label in lower
-case, with dashes for spaces and other characters.
+The listings (Toolkit, Trust's AAAI standards, Funding, Contributors) share
+one filter behaviour ([`src/lib/filters.ts`](src/lib/filters.ts)): several
+filters can be selected, and an item is listed if it matches any of them. The
+selection is kept in the URL, so a link can open a listing with filters set,
+e.g. `/toolkit?filter=ga4gh-tes,ga4gh-wes` or `/trust?filter=authorisation`. A
+filter's id is its label in lower case, with dashes for spaces and other
+characters.
 
 In `product.json`, `partner` marks the products of others (they list no
 `owner`: their maintainers aren't ours to name, and their cards say
@@ -147,7 +149,8 @@ box and filters) are only for listings that can grow long: Toolkit products and
 AAAI standards. The operator of a core service is the Node it names in
 `nodes` (exactly one), shown as on the Node cards.
 
-The texts must fit their sections at common laptop widths (1366 and 1440 px):
+The texts of Resource cards must fit their sections at common laptop widths
+(1366 and 1440 px):
 the subtitle (`tagline`) one line, the description (`blurb`) at most four
 lines, exactly three value propositions (`features`) of at most two lines
 each. As a rough guide, that is about 38 characters for a tagline on the
@@ -159,8 +162,10 @@ file) against the layout in [`src/lib/card-text.ts`](src/lib/card-text.ts).
 When the font, its size or the card layout changes, update the constants there
 (and the widths, for a new font file).
 
-A new card type picks a layout and composes its sections; a new layout gets its
-number of sections in `CARD_ROWS`.
+A new card type picks a layout and composes its sections, and its page's
+columns go into `CARD_COLUMNS` (`src/lib/card-text.ts`); a new layout gets its
+number of sections in `CARD_ROWS` and the matching `row-span-<n>` class in
+`ROW_SPAN` (a test checks that they agree).
 
 Every page sets its own title and description for search engines and link
 previews: in the `metadata` export of its `page.tsx`, or of the route's

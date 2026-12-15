@@ -14,6 +14,7 @@ import {
   ContactSection,
   EXTERNAL_NOTE,
   OrganisationHeading,
+  ROW_SPAN,
   ValuePoints,
 } from './card';
 import { NodeCard } from './node-card';
@@ -49,6 +50,8 @@ describe('Card', () => {
       expect(card).toHaveClass('grid', 'grid-rows-subgrid', `row-span-${rows}`);
       expect(card).toHaveAttribute('data-card-layout', layout);
       expect(SECTIONS[layout as CardLayout]).toHaveLength(rows);
+      // The literal class, so that Tailwind generates it
+      expect(ROW_SPAN[layout as CardLayout]).toBe(`row-span-${rows}`);
     },
   );
 

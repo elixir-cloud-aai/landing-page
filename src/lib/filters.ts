@@ -1,5 +1,5 @@
-// Shared filter behaviour of the listings (Toolkit, Funding, Contributors):
-// several filters can be selected, an item is listed if it matches any of
+// Shared filter behaviour of the listings (Toolkit, Trust, Funding,
+// Contributors): several filters can be selected, an item is listed if it matches any of
 // them, and the selection lives in the URL (`?filter=a,b`), so that a link
 // can open a listing with filters already set.
 

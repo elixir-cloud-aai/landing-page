@@ -8,6 +8,7 @@ import { ReactNode } from 'react';
 import Image from 'next/image';
 import { BookOpen, Check, ExternalLink, Globe, Mail } from 'lucide-react';
 import { FaGithub, FaGitlab } from 'react-icons/fa6';
+import { CARD_LIMITS } from '@/lib/card-text';
 import { cn } from '@/lib/utils';
 import { isGitlabUrl, linkButton, Monogram, primaryButton } from './shared';
 import type { NodeStatus, Owner } from './types';
@@ -20,7 +21,7 @@ export const CARD_ROWS = { resource: 6, organisation: 4 } as const;
 export type CardLayout = keyof typeof CARD_ROWS;
 
 // Literal class names, so that Tailwind finds them
-const ROW_SPAN: Record<CardLayout, string> = {
+export const ROW_SPAN: Record<CardLayout, string> = {
   resource: 'row-span-6',
   organisation: 'row-span-4',
 };
@@ -132,11 +133,11 @@ export function CardDescription({ children }: { children: string }) {
   );
 }
 
-/** The three value propositions, check-marked */
+/** The value propositions (three), check-marked */
 export function ValuePoints({ points }: { points: string[] }) {
   return (
     <ul className="space-y-2 px-6 pt-5" data-section="points">
-      {points.slice(0, 3).map((point) => (
+      {points.slice(0, CARD_LIMITS.points).map((point) => (
         <li className="flex items-start gap-2.5 text-sm" key={point}>
           <Check
             aria-hidden="true"
@@ -217,7 +218,7 @@ export function OrganisationLogo({
   );
 }
 
-export function StatusBadge({ status }: { status: NodeStatus }) {
+function StatusBadge({ status }: { status: NodeStatus }) {
   return (
     <span
       className={cn(

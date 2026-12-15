@@ -9,6 +9,7 @@ import {
   productFilters,
   sortProducts,
 } from '@/lib/products';
+import { CARD_COLUMNS } from '@/lib/card-text';
 import { useUrlFilters } from '@/lib/use-url-filters';
 import {
   ButtonBar,
@@ -123,7 +124,7 @@ export function ProductCatalog({
         selected={selected}
       />
       {filtered.length ? (
-        <CardGrid columns={3}>
+        <CardGrid columns={CARD_COLUMNS.products}>
           {filtered.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

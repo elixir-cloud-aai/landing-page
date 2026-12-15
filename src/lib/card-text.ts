@@ -40,6 +40,15 @@ export const CARD_LIMITS = {
 
 export type CardColumns = 2 | 3;
 
+// The columns of each page's cards at the widths above: the pages and the
+// data tests both read them
+export const CARD_COLUMNS = {
+  products: 3,
+  coreServices: 2,
+  standards: 2,
+  nodes: 3,
+} as const satisfies Record<string, CardColumns>;
+
 /** The width in px of a text in one line */
 export function textWidth(text: string, px: number = CARD_TEXT_PX): number {
   let em = 0;

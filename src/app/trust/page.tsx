@@ -7,6 +7,7 @@ import { StandardCatalog } from '@/components/catalog/standard-card';
 import { NodeCard } from '@/components/catalog/node-card';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
 import type { ElixirNode, Standard } from '@/components/catalog/types';
+import { CARD_COLUMNS } from '@/lib/card-text';
 import { DOCS_POLICIES_URL } from '@/lib/site';
 
 const DESCRIPTION =
@@ -91,7 +92,7 @@ export default function TrustPage() {
         >
           AAAI providers
         </h2>
-        <CardGrid columns={3}>
+        <CardGrid columns={CARD_COLUMNS.nodes}>
           {providers.map((provider) => (
             <NodeCard
               key={provider.code}

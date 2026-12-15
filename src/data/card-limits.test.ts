@@ -5,7 +5,11 @@ import type {
   Service,
   Standard,
 } from '@/components/catalog/types';
-import { type CardColumns, cardTextProblems } from '@/lib/card-text';
+import {
+  CARD_COLUMNS,
+  type CardColumns,
+  cardTextProblems,
+} from '@/lib/card-text';
 import { operatorOf } from '@/lib/nodes';
 import { CORE_SERVICE_IDS } from '@/lib/site';
 import nodesData from './nodes.json';
@@ -15,8 +19,8 @@ import standardsData from './standards.json';
 
 // The texts of the cards fit their sections at common laptop widths (1366
 // and 1440 px), so that the cards of a row stay compact and line up: the
-// limits are in src/lib/card-text.ts, the columns are those of each page's
-// CardGrid.
+// limits and the columns of each page (CARD_COLUMNS) are in
+// src/lib/card-text.ts.
 
 const products = productsData.products as Product[];
 const services = servicesData.services as Service[];
@@ -31,9 +35,9 @@ const cases: [
   CardColumns,
   { id: string; tagline: string; blurb: string; features: string[] }[],
 ][] = [
-  ['Toolkit products', 3, products],
-  ['core services', 2, coreServices],
-  ['AAAI standards', 2, standards],
+  ['Toolkit products', CARD_COLUMNS.products, products],
+  ['core services', CARD_COLUMNS.coreServices, coreServices],
+  ['AAAI standards', CARD_COLUMNS.standards, standards],
 ];
 
 describe.each(cases)('cards of the %s', (_, columns, items) => {

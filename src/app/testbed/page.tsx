@@ -8,6 +8,7 @@ import { CardGrid } from '@/components/catalog/card';
 import { ServiceCard } from '@/components/catalog/service-catalog';
 import { NodeCard } from '@/components/catalog/node-card';
 import type { ElixirNode, Service } from '@/components/catalog/types';
+import { CARD_COLUMNS } from '@/lib/card-text';
 import { operatorOf } from '@/lib/nodes';
 import { CORE_SERVICE_IDS, DOCS_OPERATORS_URL } from '@/lib/site';
 
@@ -83,7 +84,7 @@ export default function TestbedPage() {
         </h2>
         {/* Two columns at every width from md up, so the registry is always
             on the right */}
-        <CardGrid columns={2}>
+        <CardGrid columns={CARD_COLUMNS.coreServices}>
           {coreServices.map((service) => (
             <ServiceCard
               key={service.id}
@@ -105,7 +106,7 @@ export default function TestbedPage() {
         >
           Nodes
         </h2>
-        <CardGrid columns={3}>
+        <CardGrid columns={CARD_COLUMNS.nodes}>
           {nodes.map((node) => (
             <NodeCard key={node.code} node={node} />
           ))}

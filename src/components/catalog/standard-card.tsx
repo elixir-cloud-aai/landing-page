@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { FileText } from 'lucide-react';
 import { checkFilterIds, filterId, matchesAny } from '@/lib/filters';
+import { CARD_COLUMNS } from '@/lib/card-text';
 import { useUrlFilters } from '@/lib/use-url-filters';
 import {
   ActionButton,
@@ -123,7 +124,7 @@ export function StandardCatalog({ standards }: { standards: Standard[] }) {
       {filtered.length ? (
         // Two columns, as the core services of the Testbed page: three would
         // wrap the buttons of cards with Docs, Code and "Open standard"
-        <CardGrid columns={2}>
+        <CardGrid columns={CARD_COLUMNS.standards}>
           {filtered.map((standard) => (
             <StandardCard key={standard.id} standard={standard} />
           ))}
