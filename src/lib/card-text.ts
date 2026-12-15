@@ -17,7 +17,9 @@ export const SAFETY = 0.97;
 
 // The layout at common laptop widths (1366 and 1440 px), in px: sections are
 // `max-w-7xl` (1280) with `lg:px-8` (32 each side), so the cards get the same
-// width at both. Keep in step with `CardGrid` and the sections of card.tsx.
+// width at both, and at every width from about 1300 px. Narrower windows
+// (tablets) have narrower cards, where texts may take more lines; the
+// sections still line up. Keep in step with `CardGrid` and the sections of card.tsx.
 export const CARD_LAYOUT = {
   content: 1280 - 2 * 32,
   gap: 24,
@@ -71,8 +73,9 @@ export function lineCount(
   const space = textWidth(' ', px);
   let lines = 1;
   let current = 0;
+  // Breaks at ordinary white space only: no-break spaces keep words together
   text
-    .split(/\s+/)
+    .split(/[ \t\n\r]+/)
     .filter(Boolean)
     .forEach((word) => {
       const w = textWidth(word, px);
@@ -131,6 +134,9 @@ export function cardTextProblems(
     problems.push(
       `${texts.points.length} value propositions, ${CARD_LIMITS.points} needed`,
     );
+  }
+  if (new Set(texts.points).size !== texts.points.length) {
+    problems.push('value propositions repeat');
   }
   texts.points.forEach((point) => {
     const lines = lineCount(point, width.point);

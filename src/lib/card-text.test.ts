@@ -43,6 +43,12 @@ describe('lineCount', () => {
     expect(lineCount('word word word', word)).toBe(3);
   });
 
+  it('keeps words joined by a no-break space together', () => {
+    const width = textWidth('10 MiB');
+    expect(lineCount('10 MiB', width - 1)).toBe(2);
+    expect(lineCount('10\u00a0MiB', width - 1)).toBe(1);
+  });
+
   it('counts a word wider than the line as one line', () => {
     expect(lineCount('extraordinarily', 10)).toBe(1);
     expect(lineCount('', 10)).toBe(1);
@@ -94,6 +100,9 @@ describe('cardTextProblems', () => {
     expect(cardTextProblems({ ...ok, points: ['One', 'Two'] }, 3)).toEqual([
       '2 value propositions, 3 needed',
     ]);
+    expect(
+      cardTextProblems({ ...ok, points: ['One', 'One', 'Two'] }, 3),
+    ).toEqual(['value propositions repeat']);
     const long = 'word '.repeat(40);
     expect(
       cardTextProblems({ ...ok, points: ['One', 'Two', long] }, 3),

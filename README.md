@@ -150,7 +150,8 @@ AAAI standards. The operator of a core service is the Node it names in
 `nodes` (exactly one), shown as on the Node cards.
 
 The texts of Resource cards must fit their sections at common laptop widths
-(1366 and 1440 px):
+(1366 and 1440 px, the same card widths as any window from about 1300 px; on
+tablets, cards are narrower and texts may take more lines):
 the subtitle (`tagline`) one line, the description (`blurb`) at most four
 lines, exactly three value propositions (`features`) of at most two lines
 each. As a rough guide, that is about 38 characters for a tagline on the
