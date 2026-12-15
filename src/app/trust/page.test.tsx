@@ -36,6 +36,16 @@ describe('Trust page', () => {
     expect(container.querySelector('dl')).not.toHaveClass('sm:grid-cols-4');
   });
 
+  it('names AAAI integration and reads AAAI widely', () => {
+    render(<TrustPage />);
+    expect(screen.getByText('AAAI integration')).toBeVisible();
+    expect(screen.queryByText('Authentication and authorisation')).toBeNull();
+    // Trust covers more than authentication and authorisation
+    expect(metadata.description).toBe(
+      'Open standards and trusted providers for identity, access, accounting and audit across the federation, from sign-in and permissions to security, privacy, provenance and attestations.',
+    );
+  });
+
   it('has the standards first, then the providers', () => {
     render(<TrustPage />);
     expect(
