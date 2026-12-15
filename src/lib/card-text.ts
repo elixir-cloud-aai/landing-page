@@ -1,0 +1,136 @@
+// Length limits of the card texts (Toolkit, Testbed, Trust), checked by the
+// data tests: how wide a text renders is estimated from Lato's glyph widths
+// (src/lib/lato-widths.json, written by scripts/lato-widths.py). Kerning is
+// ignored, which makes the estimate a little wide, and SAFETY keeps a margin.
+import widths from './lato-widths.json';
+
+const WIDTHS: Record<string, number> = widths;
+// Characters missing from the table count as wide as the widest letter
+const FALLBACK = WIDTHS.W;
+
+// Font size of the card texts in px (Tailwind `text-sm`); change it with the
+// classes of the sections in src/components/catalog/card.tsx
+export const CARD_TEXT_PX = 14;
+
+// A text may use this share of the space it has
+export const SAFETY = 0.97;
+
+// The layout at common laptop widths (1366 and 1440 px), in px: sections are
+// `max-w-7xl` (1280) with `lg:px-8` (32 each side), so the cards get the same
+// width at both. Keep in step with `CardGrid` and the sections of card.tsx.
+export const CARD_LAYOUT = {
+  content: 1280 - 2 * 32,
+  gap: 24,
+  border: 1,
+  padding: 24,
+  // The logo or initials next to the title and subtitle (h-11, gap-4)
+  logo: 44 + 16,
+  // The check mark in front of each value proposition (h-4, gap-2.5)
+  check: 16 + 10,
+} as const;
+
+export const CARD_LIMITS = {
+  // Lines at the widths above
+  taglineLines: 1,
+  descriptionLines: 4,
+  pointLines: 2,
+  // Value propositions per card
+  points: 3,
+} as const;
+
+export type CardColumns = 2 | 3;
+
+/** The width in px of a text in one line */
+export function textWidth(text: string, px: number = CARD_TEXT_PX): number {
+  let em = 0;
+  for (const char of text) {
+    em += WIDTHS[char] ?? FALLBACK;
+  }
+  return em * px;
+}
+
+/**
+ * The number of lines a text takes in the given width, wrapped at spaces
+ * (as the browser does, without hyphenation). A word wider than the line
+ * counts as one line.
+ */
+export function lineCount(
+  text: string,
+  width: number,
+  px: number = CARD_TEXT_PX,
+): number {
+  const space = textWidth(' ', px);
+  let lines = 1;
+  let current = 0;
+  text
+    .split(/\s+/)
+    .filter(Boolean)
+    .forEach((word) => {
+      const w = textWidth(word, px);
+      if (current === 0) {
+        current = w;
+      } else if (current + space + w <= width) {
+        current += space + w;
+      } else {
+        lines += 1;
+        current = w;
+      }
+    });
+  return lines;
+}
+
+/** The widths of the text areas of a card in a grid of this many columns */
+export function cardTextWidths(columns: CardColumns) {
+  const { content, gap, border, padding, logo, check } = CARD_LAYOUT;
+  const card = (content - gap * (columns - 1)) / columns;
+  const inner = (card - 2 * border - 2 * padding) * SAFETY;
+  return {
+    description: inner,
+    tagline: inner - logo * SAFETY,
+    point: inner - check * SAFETY,
+  };
+}
+
+export interface CardTexts {
+  tagline: string;
+  description: string;
+  points: string[];
+}
+
+/** What breaks the limits, in words for a test message; empty if nothing */
+export function cardTextProblems(
+  texts: CardTexts,
+  columns: CardColumns,
+): string[] {
+  const width = cardTextWidths(columns);
+  const problems: string[] = [];
+  const taglineWidth = textWidth(texts.tagline);
+  if (taglineWidth > width.tagline) {
+    problems.push(
+      `tagline "${texts.tagline}" is ${Math.round(taglineWidth)} px wide, ` +
+        `${Math.floor(width.tagline)} px fit in one line`,
+    );
+  }
+  const descriptionLines = lineCount(texts.description, width.description);
+  if (descriptionLines > CARD_LIMITS.descriptionLines) {
+    problems.push(
+      `description takes ${descriptionLines} lines, at most ` +
+        `${CARD_LIMITS.descriptionLines} allowed`,
+    );
+  }
+  if (texts.points.length !== CARD_LIMITS.points) {
+    problems.push(
+      `${texts.points.length} value propositions, ${CARD_LIMITS.points} needed`,
+    );
+  }
+  texts.points.forEach((point) => {
+    const lines = lineCount(point, width.point);
+    if (lines > CARD_LIMITS.pointLines) {
+      problems.push(
+        `value proposition "${point}" takes ${lines} lines, at most ` +
+          `${CARD_LIMITS.pointLines} allowed`,
+      );
+    }
+  });
+  return problems;
+}
