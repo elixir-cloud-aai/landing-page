@@ -47,8 +47,9 @@ export function StandardCard({ standard }: { standard: Standard }) {
         ))}
       </CardTags>
       {/* Standards of others: "External" */}
-      <ContactSection person={standard.contact} role="Maintainer" />
+      <ContactSection person={standard.contact} role="Editor" />
       <ButtonBar
+        contact={standard.contact}
         primary={
           <ActionButton
             href={standard.specUrl}

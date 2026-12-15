@@ -26,7 +26,8 @@ export interface Product {
   logo: string | null;
   repoUrl: string | null;
   docsUrl: string | null;
-  // The maintainer; none for partner products, whose cards say "External"
+  // The maintainer, for products in our GitHub organisation; none for the
+  // others, whose cards say "External"
   owner: Owner | null;
 }
 
@@ -59,13 +60,9 @@ export interface Service {
   docsUrl: string | null;
   repoUrl: string | null;
   trackingUrl: string | null;
-  // A core service has exactly one, its service owner
+  // A core service has exactly one, its service owner: not necessarily the
+  // liaison of its Node
   owners: Owner[];
-}
-
-export interface NodeContact {
-  email: string | null;
-  url: string | null;
 }
 
 // A Node of the Testbed. Most are ELIXIR Nodes, whose `code` is their
@@ -83,8 +80,8 @@ export interface ElixirNode {
   institute: string | null;
   website: string | null;
   logo: string | null;
+  // Their email, where set, is the "Contact" button
   liaison: Owner | null;
-  contact: NodeContact | null;
 }
 
 // An authentication or authorisation standard of the Trust page
@@ -104,7 +101,7 @@ export interface Standard {
   docsUrl: string | null;
   // An official logo whose terms allow its use here; the initials otherwise
   logo: string | null;
-  // Who maintains it, for standards of ELIXIR On-Cloud; none ("External")
+  // Its editor, for standards of ELIXIR On-Cloud; none ("External")
   // for the standards of others
   contact: Owner | null;
 }

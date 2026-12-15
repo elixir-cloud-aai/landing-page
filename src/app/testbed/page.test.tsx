@@ -5,7 +5,6 @@ import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
 import { redirectFromHash } from '@/lib/hash-redirect';
 import { flagCode } from '@/lib/nodes';
-import { CONTACT_EMAIL } from '@/lib/site';
 import TestbedPage, { metadata } from './page';
 
 // Spy on the redirect; the real one still runs (and does nothing without
@@ -237,10 +236,13 @@ describe('Testbed page: Nodes', () => {
           node.website,
         );
       }
-      expect(card.getByRole('link', { name: 'Contact' })).toHaveAttribute(
-        'href',
-        `mailto:${node.contact?.email ?? CONTACT_EMAIL}`,
-      );
+      // The liaison's email only, no general address instead
+      expect(
+        card
+          .queryAllByRole('link', { name: /^Contact/ })
+          .map((link) => link.getAttribute('href')),
+        node.code,
+      ).toEqual(node.liaison?.email ? [`mailto:${node.liaison.email}`] : []);
     });
   });
 
@@ -273,10 +275,9 @@ describe('Testbed page: Nodes', () => {
     expect(
       card.getByRole('link', { name: 'jandigitrust.org' }),
     ).toHaveAttribute('href', 'https://www.jandigitrust.org/');
-    expect(card.getByRole('link', { name: 'Contact' })).toHaveAttribute(
-      'href',
-      'mailto:pavel@jandigitrust.org',
-    );
+    expect(
+      card.getByRole('link', { name: 'Contact Pavel Nikonorov' }),
+    ).toHaveAttribute('href', 'mailto:pavel@jandigitrust.org');
     expect(article).not.toHaveTextContent(/ELIXIR/i);
   });
 
