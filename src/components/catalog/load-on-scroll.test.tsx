@@ -5,11 +5,16 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CARD_COLUMNS } from '@/lib/card-text';
 import { observed, scrollToEnd, stubScrolling } from '@/test/scroll';
+import productsData from '@/data/product.json';
+import standardsData from '@/data/standards.json';
+import { ProductCatalog } from './product-catalog';
+import { StandardCatalog } from './standard-card';
+import type { Product, Standard } from './types';
 import { BATCH, inBatches, LoadOnScroll } from './load-on-scroll';
 
 beforeEach(stubScrolling);
 beforeEach(() => {
-  window.history.replaceState(null, '', '/');
+  window.history.replaceState({}, '', '/');
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -27,6 +32,11 @@ const list = (
     ))}
   </LoadOnScroll>
 );
+// Following a link saves the state before the page goes away
+const leave = ({ unmount }: { unmount: () => void }) => {
+  fireEvent.click(document.body);
+  unmount();
+};
 const shown = () => screen.getAllByRole('article').length;
 
 describe('batches', () => {
@@ -115,29 +125,51 @@ describe('LoadOnScroll', () => {
     expect(shown()).toBe(60);
   });
 
-  it('shows at least the entries asked for, in full rows', () => {
+  it('reveals an entry once, in full rows', () => {
     const { rerender } = render(list(60));
-    rerender(list(60, { atLeast: 30 }));
+    const reveal = { position: 30 };
+    rerender(list(60, { reveal }));
+    expect(shown()).toBe(48);
+    // Another search, and back: from the first batch again
+    rerender(list(50, { reveal, resetKey: 'tes' }));
+    expect(shown()).toBe(24);
+    rerender(list(60, { reveal }));
+    expect(shown()).toBe(24);
+    // The same entry again, together with the end of a search
+    rerender(list(50, { reveal, resetKey: 'tes' }));
+    rerender(list(60, { reveal: { position: 30 } }));
     expect(shown()).toBe(48);
   });
 
-  it('restores what was loaded when the visitor comes back', () => {
-    const { unmount } = render(list(60, { resetKey: 'tes' }));
+  it('starts again after a search without results', () => {
+    const empty = <p>Nothing found</p>;
+    const { rerender } = render(list(60, { empty }));
+    expect(screen.queryByText('Nothing found')).toBeNull();
     scrollToEnd();
-    unmount();
-    const { unmount: leave } = render(list(60, { resetKey: 'tes' }));
+    fireEvent.click(document.body);
+    rerender(list(0, { empty, resetKey: 'nope' }));
+    expect(screen.getByText('Nothing found')).toBeInTheDocument();
+    rerender(list(60, { empty }));
+    expect(shown()).toBe(24);
+  });
+
+  it('restores what was loaded when the visitor comes back', () => {
+    const first = render(list(60, { resetKey: 'tes' }));
+    scrollToEnd();
+    leave(first);
+    const second = render(list(60, { resetKey: 'tes' }));
     expect(shown()).toBe(48);
-    leave();
+    leave(second);
     // A new visit is another history entry
-    window.history.pushState(null, '', '/');
+    window.history.pushState({}, '', '/');
     render(list(60, { resetKey: 'tes' }));
     expect(shown()).toBe(24);
   });
 
   it('waits for the search and filters to come back as well', () => {
-    const { unmount } = render(list(60, { resetKey: 'tes' }));
+    const first = render(list(60, { resetKey: 'tes' }));
     scrollToEnd();
-    unmount();
+    leave(first);
     // Prerendered pages start without them, and they may come one by one
     const { rerender } = render(list(60));
     expect(shown()).toBe(24);
@@ -145,6 +177,15 @@ describe('LoadOnScroll', () => {
     expect(shown()).toBe(24);
     rerender(list(60, { resetKey: 'tes' }));
     expect(shown()).toBe(48);
+    // Only once: the same search later on starts again
+    rerender(list(60));
+    rerender(list(60, { resetKey: 'tes' }));
+    expect(shown()).toBe(24);
+  });
+
+  it('saves nothing while the first batch is enough', () => {
+    leave(render(list(60)));
+    expect(window.history.state).toEqual({});
   });
 
   it('has all entries in the prerendered page', () => {
@@ -164,29 +205,97 @@ describe('LoadOnScroll', () => {
     expect(shown()).toBe(48);
   });
 
-  it('keeps the entries a visitor scrolled to before the script ran', () => {
-    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(2000);
-    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
-      function (this: Element) {
-        return { top: Number(this.textContent) <= 30 ? 0 : 5000 } as DOMRect;
-      },
-    );
-    render(list(60));
-    expect(shown()).toBe(48);
+  describe('with the window scrolled down', () => {
+    beforeEach(() => {
+      vi.spyOn(window, 'scrollY', 'get').mockReturnValue(2000);
+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+        function (this: Element) {
+          return { top: Number(this.textContent) <= 30 ? 0 : 5000 } as DOMRect;
+        },
+      );
+    });
+
+    it('keeps the entries scrolled to before the script ran', () => {
+      const container = document.createElement('div');
+      document.body.append(container);
+      container.innerHTML = renderToString(list(60));
+      render(list(60), { container, hydrate: true });
+      expect(shown()).toBe(48);
+      container.remove();
+    });
+
+    it('starts from the first batch on a page reached by a link', () => {
+      // The window is still where the last page was
+      render(list(60));
+      expect(shown()).toBe(24);
+    });
   });
 
-  it('loads all and goes there when a link names a later entry', async () => {
+  describe('following a link on the page', () => {
     const scrollIntoView = vi.fn();
-    Element.prototype.scrollIntoView = scrollIntoView;
-    render(list(60));
-    window.history.replaceState(null, '', '/#card-55');
-    fireEvent(window, new Event('hashchange'));
-    expect(shown()).toBe(60);
-    await vi.waitFor(() =>
+    const follow = (hash: string) => {
+      window.history.replaceState({}, '', `/${hash}`);
+      fireEvent(window, new Event('hashchange'));
+    };
+    beforeEach(() => {
+      scrollIntoView.mockClear();
+      Element.prototype.scrollIntoView = scrollIntoView;
+    });
+
+    it('loads up to the entry it names and goes there', () => {
+      render(list(80));
+      follow('#card-30');
+      expect(shown()).toBe(48);
       expect(scrollIntoView.mock.contexts).toEqual([
-        document.getElementById('card-55'),
-      ]),
-    );
+        document.getElementById('card-30'),
+      ]);
+    });
+
+    it('loads nothing if it names no entry', () => {
+      render(list(80));
+      scrollToEnd();
+      follow('#nope');
+      expect(shown()).toBe(48);
+      expect(scrollIntoView).not.toHaveBeenCalled();
+      scrollToEnd();
+      expect(shown()).toBe(72);
+    });
+  });
+});
+
+describe('catalogs', () => {
+  const copies = <T extends { id: string; name: string }>(entry: T): T[] =>
+    Array.from({ length: 60 }, (_, i) => ({
+      ...entry,
+      id: `copy-${i}`,
+      name: `${entry.name} ${i}`,
+    }));
+
+  it.each([
+    [
+      'products',
+      <ProductCatalog
+        key="products"
+        products={copies(productsData.products[0] as Product)}
+      />,
+    ],
+    [
+      'standards',
+      <StandardCatalog
+        key="standards"
+        standards={copies(standardsData.standards[0] as Standard)}
+      />,
+    ],
+  ])('load %s on scroll, and start again on a search', (_, catalog) => {
+    render(catalog);
+    expect(shown()).toBe(24);
+    scrollToEnd();
+    expect(shown()).toBe(48);
+    const search = screen.getByRole('searchbox');
+    fireEvent.change(search, { target: { value: 'no such entry' } });
+    expect(screen.queryAllByRole('article')).toEqual([]);
+    fireEvent.change(search, { target: { value: '' } });
+    expect(shown()).toBe(24);
   });
 });
 

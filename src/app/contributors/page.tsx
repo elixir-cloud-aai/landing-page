@@ -97,13 +97,7 @@ export default function ContributorsPage() {
     'grid',
   );
   // The contributor picked on the globe, to load up to their card
-  const [picked, setPicked] = useState<string | null>(null);
-  const resetKey = listingKey(query, selected);
-  // Only in the full list, which picking someone returns to
-  const pickedPosition =
-    resetKey === listingKey('', [])
-      ? people.findIndex((person) => person.name === picked) + 1
-      : 0;
+  const [picked, setPicked] = useState<{ position: number }>();
 
   return (
     <main className="min-h-screen overflow-hidden bg-background dark:text-white">
@@ -202,7 +196,7 @@ export default function ContributorsPage() {
                     setQuery('');
                     clear();
 
-                    setPicked(contributor.name);
+                    setPicked({ position: people.indexOf(contributor) + 1 });
                     setHighlightedContributor(contributor.name);
 
                     const elementId = contributorId(contributor.name);
@@ -301,54 +295,50 @@ export default function ContributorsPage() {
         </div>
 
         {/* Directory Content */}
-        {filtered.length > 0 ? (
-          <LoadOnScroll
-            atLeast={pickedPosition}
-            columns={
-              viewMode === 'grid' ? CARD_COLUMNS.contributors : undefined
-            }
-            noun="contributors"
-            resetKey={resetKey}
-          >
-            {filtered.map((person) =>
-              viewMode === 'grid' ? (
-                <ContributorCard
+        <LoadOnScroll
+          columns={viewMode === 'grid' ? CARD_COLUMNS.contributors : undefined}
+          empty={
+            <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">
+              <div className="mb-4 rounded-2xl border bg-card p-4 shadow-sm">
+                <Users className="h-7 w-7 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-semibold">No contributors found</h3>
+              <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+                Try a different name, role, or filter.
+              </p>
+              <Button
+                className="mt-5 rounded-xl"
+                onClick={() => {
+                  setQuery('');
+                  clear();
+                }}
+                variant="outline"
+              >
+                Reset filters
+              </Button>
+            </div>
+          }
+          noun="contributors"
+          resetKey={listingKey(query, selected)}
+          reveal={picked}
+        >
+          {filtered.map((person) =>
+            viewMode === 'grid' ? (
+              <ContributorCard
+                highlighted={highlightedContributor === person.name}
+                key={person.name}
+                person={person}
+              />
+            ) : (
+              <div id={contributorId(person.name)} key={person.name}>
+                <ContributorListItem
                   highlighted={highlightedContributor === person.name}
-                  key={person.name}
                   person={person}
                 />
-              ) : (
-                <div id={contributorId(person.name)} key={person.name}>
-                  <ContributorListItem
-                    highlighted={highlightedContributor === person.name}
-                    person={person}
-                  />
-                </div>
-              ),
-            )}
-          </LoadOnScroll>
-        ) : (
-          /* Empty State */
-          <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">
-            <div className="mb-4 rounded-2xl border bg-card p-4 shadow-sm">
-              <Users className="h-7 w-7 text-muted-foreground" />
-            </div>
-            <h3 className="text-lg font-semibold">No contributors found</h3>
-            <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-              Try a different name, role, or filter.
-            </p>
-            <Button
-              className="mt-5 rounded-xl"
-              onClick={() => {
-                setQuery('');
-                clear();
-              }}
-              variant="outline"
-            >
-              Reset filters
-            </Button>
-          </div>
-        )}
+              </div>
+            ),
+          )}
+        </LoadOnScroll>
       </section>
     </main>
   );

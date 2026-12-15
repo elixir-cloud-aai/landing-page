@@ -1,47 +1,95 @@
-import { act, renderHook } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useHistoryState } from './use-history-state';
 
+// As the entries that Next.js makes
+const ROUTER = { __NA: true };
+
 beforeEach(() => {
-  window.history.pushState(null, '', '/');
+  vi.useFakeTimers();
+  window.history.pushState(ROUTER, '', '/');
 });
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
+
+const renderState = (name: string, initial: string) =>
+  renderHook(() => useHistoryState(name, initial)).result;
+const wait = () => act(() => vi.runAllTimers());
 
 describe('useHistoryState', () => {
   it('restores the value in the same history entry only', () => {
-    const { result, unmount } = renderHook(() => useHistoryState('query', ''));
-    act(() => result.current[1]('tes'));
-    expect(result.current[0]).toBe('tes');
-    unmount();
-    expect(
-      renderHook(() => useHistoryState('query', '')).result.current[0],
-    ).toBe('tes');
-    window.history.pushState(null, '', '/');
-    expect(
-      renderHook(() => useHistoryState('query', '')).result.current[0],
-    ).toBe('');
+    const query = renderState('query', '');
+    act(() => query.current[1]('tes'));
+    expect(query.current[0]).toBe('tes');
+    wait();
+    expect(renderState('query', '').current[0]).toBe('tes');
+    window.history.pushState(ROUTER, '', '/');
+    expect(renderState('query', '').current[0]).toBe('');
   });
 
   it("keeps the router's and the other values", () => {
-    window.history.replaceState({ __NA: true }, '');
-    const query = renderHook(() => useHistoryState('query', ''));
-    const view = renderHook(() => useHistoryState('view', 'grid'));
-    act(() => query.result.current[1]('tes'));
-    act(() => view.result.current[1]('list'));
+    const query = renderState('query', '');
+    const view = renderState('view', 'grid');
+    act(() => query.current[1]('tes'));
+    act(() => view.current[1]('list'));
+    wait();
     expect(window.history.state).toEqual({
-      __NA: true,
+      ...ROUTER,
       listing: { query: 'tes', view: 'list' },
     });
+    act(() => query.current[1](''));
+    wait();
+    expect(renderState('query', '').current[0]).toBe('');
+  });
+
+  it('saves once after typing, and nothing for the initial value', () => {
+    const save = vi.spyOn(window.history, 'replaceState');
+    const query = renderState('query', '');
+    wait();
+    expect(save).not.toHaveBeenCalled();
+    ['t', 'te', 'tes'].forEach((text) => act(() => query.current[1](text)));
+    wait();
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['a link is followed', () => fireEvent.click(document.body)],
+    ['the page is left', () => fireEvent(window, new Event('pagehide'))],
+  ])('saves at once when %s', (_, leave) => {
+    const query = renderState('query', '');
+    act(() => query.current[1]('tes'));
+    wait();
+    // Next.js drops it when a link leads to the same page
+    window.history.replaceState(ROUTER, '');
+    leave();
+    expect(window.history.state.listing).toEqual({ query: 'tes' });
+  });
+
+  it('saves nothing into the entry that the visitor goes back to', () => {
+    const query = renderState('query', '');
+    act(() => query.current[1]('tes'));
+    fireEvent(window, new PopStateEvent('popstate'));
+    wait();
+    expect(window.history.state).toEqual(ROUTER);
+  });
+
+  it('leaves entries alone that are not from Next.js', () => {
+    window.history.replaceState(null, '');
+    const query = renderState('query', '');
+    act(() => query.current[1]('tes'));
+    wait();
+    expect(window.history.state).toBeNull();
   });
 
   it('works on when the browser refuses to store the value', () => {
-    const refuse = vi
-      .spyOn(window.history, 'replaceState')
-      .mockImplementation(() => {
-        throw new DOMException('Too many calls', 'SecurityError');
-      });
-    const { result } = renderHook(() => useHistoryState('query', ''));
-    act(() => result.current[1]('tes'));
-    expect(result.current[0]).toBe('tes');
-    refuse.mockRestore();
+    vi.spyOn(window.history, 'replaceState').mockImplementation(() => {
+      throw new DOMException('Too many calls', 'SecurityError');
+    });
+    const query = renderState('query', '');
+    act(() => query.current[1]('tes'));
+    wait();
+    expect(query.current[0]).toBe('tes');
   });
 });

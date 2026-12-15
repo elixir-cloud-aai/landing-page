@@ -201,10 +201,13 @@ never through `CardGrid` directly (a test checks this):
 - The next batch loads when the end of the list comes near; there is no "Load
   more" button. Screen readers hear how many entries are shown, and the focus
   stays where it is.
+- The text for "nothing found" goes into the `empty` prop, so that the list
+  stays mounted.
 - Search and filters work on all entries; a change (`resetKey`) starts again
   from the first batch.
-- Going back to a page, or reloading it, restores the loaded cards and the
-  search, and so the scroll position: they are kept in the history entry
+- Going back to a page, or reloading it, restores the loaded cards, the
+  search and the Contributors page's grid or list view, and so the scroll
+  position: they are kept in the history entry
   ([`src/lib/use-history-state.ts`](src/lib/use-history-state.ts)). Filters
   are in the URL.
 - The prerendered page holds all entries, so they stay reachable without

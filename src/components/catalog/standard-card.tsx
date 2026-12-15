@@ -128,26 +128,25 @@ export function StandardCatalog({ standards }: { standards: Standard[] }) {
         resultCount={filtered.length}
         selected={selected}
       />
-      {filtered.length ? (
-        // Two columns, as the core services of the Testbed page: three would
-        // wrap the buttons of cards with Docs, Code and "Open standard"
-        <LoadOnScroll
-          columns={CARD_COLUMNS.standards}
-          noun="standards"
-          resetKey={listingKey(query, selected)}
-        >
-          {filtered.map((standard) => (
-            <StandardCard key={standard.id} standard={standard} />
-          ))}
-        </LoadOnScroll>
-      ) : (
-        <EmptyState
-          onReset={() => {
-            setQuery('');
-            clear();
-          }}
-        />
-      )}
+      {/* Two columns, as the core services of the Testbed page: three would
+          wrap the buttons of cards with Docs, Code and "Open standard" */}
+      <LoadOnScroll
+        columns={CARD_COLUMNS.standards}
+        empty={
+          <EmptyState
+            onReset={() => {
+              setQuery('');
+              clear();
+            }}
+          />
+        }
+        noun="standards"
+        resetKey={listingKey(query, selected)}
+      >
+        {filtered.map((standard) => (
+          <StandardCard key={standard.id} standard={standard} />
+        ))}
+      </LoadOnScroll>
     </>
   );
 }

@@ -91,5 +91,7 @@ export function matchesAny(
 }
 
 /** Identifies a search and filter selection, to notice when it changes */
-export const listingKey = (query: string, selected: readonly string[]) =>
-  JSON.stringify([query.trim().toLowerCase(), ...selected]);
+export const listingKey = (
+  query: string,
+  selected: readonly string[],
+): string => JSON.stringify([query.trim().toLowerCase(), ...selected]);

@@ -131,24 +131,23 @@ export function ProductCatalog({
         resultCount={filtered.length}
         selected={selected}
       />
-      {filtered.length ? (
-        <LoadOnScroll
-          columns={CARD_COLUMNS.products}
-          noun="products"
-          resetKey={listingKey(query, selected)}
-        >
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </LoadOnScroll>
-      ) : (
-        <EmptyState
-          onReset={() => {
-            setQuery('');
-            clear();
-          }}
-        />
-      )}
+      <LoadOnScroll
+        columns={CARD_COLUMNS.products}
+        empty={
+          <EmptyState
+            onReset={() => {
+              setQuery('');
+              clear();
+            }}
+          />
+        }
+        noun="products"
+        resetKey={listingKey(query, selected)}
+      >
+        {filtered.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </LoadOnScroll>
     </>
   );
 }

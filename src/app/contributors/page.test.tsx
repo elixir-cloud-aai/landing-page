@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import contributorData from '@/data/contributor.json';
@@ -62,6 +62,7 @@ const find = (test: (person: Contributor) => boolean, firstPage = true) => {
 
 describe('Contributors page on scroll', () => {
   beforeEach(stubScrolling);
+  beforeEach(() => window.history.replaceState({}, '', '/'));
   const names = () =>
     tiles().map(
       (tile) => within(tile).getByRole('heading', { level: 3 }).textContent,
@@ -101,6 +102,8 @@ describe('Contributors page on scroll', () => {
     scrollToEnd();
     const before = names();
     expect(before.length).toBeGreaterThan(BATCH);
+    // Following a link saves the state
+    await user.click(document.body);
     unmount();
     render(<ContributorsPage />);
     expect(names()).toEqual(before);
@@ -121,6 +124,11 @@ describe('Contributors page on scroll', () => {
     expect(names().length % BATCH === 0 || names().length === all.length).toBe(
       true,
     );
+    // Only for this pick: another search starts again from the first batch
+    const search = screen.getByPlaceholderText('Search contributors...');
+    fireEvent.change(search, { target: { value: 'a' } });
+    fireEvent.change(search, { target: { value: '' } });
+    expect(names()).toEqual(all.slice(0, BATCH));
   });
 });
 

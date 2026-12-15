@@ -155,40 +155,39 @@ export default function FundingPage() {
         </div>
 
         {/* Funding Cards Grid */}
-        {filteredGrants.length > 0 ? (
-          <LoadOnScroll
-            columns={CARD_COLUMNS.funding}
-            noun="grants"
-            resetKey={listingKey(query, selected)}
-          >
-            {filteredGrants.map((item) => (
-              <FundingCard grant={item} key={item.id} />
-            ))}
-          </LoadOnScroll>
-        ) : (
-          /* Empty State */
-          <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">
-            <div className="mb-4 rounded-2xl border bg-card p-4 shadow-sm">
-              <Award className="h-7 w-7 text-muted-foreground" />
+        <LoadOnScroll
+          columns={CARD_COLUMNS.funding}
+          empty={
+            <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">
+              <div className="mb-4 rounded-2xl border bg-card p-4 shadow-sm">
+                <Award className="h-7 w-7 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-semibold">
+                No grants matching criteria
+              </h3>
+              <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+                Try adjusting your search query or selecting a different
+                category.
+              </p>
+              <Button
+                className="mt-5 rounded-xl"
+                onClick={() => {
+                  setQuery('');
+                  clear();
+                }}
+                variant="outline"
+              >
+                Reset filters
+              </Button>
             </div>
-            <h3 className="text-lg font-semibold">
-              No grants matching criteria
-            </h3>
-            <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-              Try adjusting your search query or selecting a different category.
-            </p>
-            <Button
-              className="mt-5 rounded-xl"
-              onClick={() => {
-                setQuery('');
-                clear();
-              }}
-              variant="outline"
-            >
-              Reset filters
-            </Button>
-          </div>
-        )}
+          }
+          noun="grants"
+          resetKey={listingKey(query, selected)}
+        >
+          {filteredGrants.map((item) => (
+            <FundingCard grant={item} key={item.id} />
+          ))}
+        </LoadOnScroll>
       </section>
     </main>
   );
