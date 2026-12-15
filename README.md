@@ -95,21 +95,23 @@ In `funding.json`, `category` is the funding programme, `ELIXIR`, `Google
 Summer of Code` or `Horizon Europe`: it sets the card's logo, is a tag and its
 filter. `project` is the official title; an optional short `title` heads the
 card instead, with `project` under it. Without `title`, `funder`, the detailed
-grant type (for example `ELIXIR Strategic Implementation Study`, starting with the
-programme's name), is the subtitle, or the programme where they are equal.
-`recipients` are people (for example a GSoC contributor, with their photo where they
-are on the Contributors page) or organisations. `description` (at most four lines, checked by the data tests) and `links` (official pages, `{ "label", "url" }`, https only) are
-optional. The tags are the programme and the start year. Dates are `YYYY-MM-DD`;
-grants are listed by end date (newest first), then start date (oldest
-first), then name. `formattedDuration` is the period as shown on the card;
-keep it in step with the dates. A new programme needs its logo in `public/`
-and an entry in `PROGRAMMES` in [`src/lib/funding.ts`](src/lib/funding.ts);
-a logo with lettering gets a wide, taller tile (`wide`), so the lettering
-stays legible, and, where the lettering says more than the name, its own alt
-text (`alt`). EU-funded grants (`Horizon Europe`) show the EU emblem with
-"Funded by the European Union" (`public/eu-funded-en.png`), as the EU's
-visual identity rules ask: the European Commission's official file,
-unmodified and not covered by this repository's licence.
+grant type (for example `ELIXIR Strategic Implementation Study`, starting with
+the programme's name), is the subtitle, or the programme where they are equal.
+`recipients` are people (for example a GSoC contributor, with their photo
+where they are on the Contributors page) or organisations. `description` (at
+most four lines, checked by the data tests) and `links` (official pages, `{
+"label", "url" }`, https only) are optional. The tags are the programme and
+the start year. Dates are `YYYY-MM-DD`; grants are listed by end date (newest
+first), then start date (oldest first), then name. `formattedDuration` is the
+period as shown on the card; keep it in step with the dates. A new programme
+needs its logo in `public/` and an entry in `PROGRAMMES` in
+[`src/lib/funding.ts`](src/lib/funding.ts); a logo with lettering gets a wide
+tile (`wide`), so the lettering stays legible, and, where the lettering says
+more than the name, its own alt text (`alt`). EU-funded grants (`Horizon
+Europe`) show the EU emblem with "Funded by the European Union"
+(`public/eu-funded-en.png`), as the EU's visual identity rules ask: the
+European Commission's official file, unmodified and not covered by this
+repository's licence.
 
 GSoC grants and `GSoC 'YY Contributor` roles must match: every recipient
 of a GSoC grant has the role for the grant's start year, and every role
