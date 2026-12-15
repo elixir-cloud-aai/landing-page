@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import funding from '@/data/funding.json';
 import {
@@ -105,6 +106,18 @@ describe('Funding page', () => {
     const logo = within(card).getByAltText('Funded by the European Union');
     expect(logo).toHaveAttribute('src', '/eu-funded-en.png');
     expect(logo.closest('[data-logo]')).toHaveAttribute('data-logo', 'wide');
+  });
+
+  it('finds grants by the year on their card', async () => {
+    render(<FundingPage />);
+    await userEvent.setup().type(screen.getByRole('textbox'), '2021');
+    expect(
+      cards().map(
+        (card) => within(card).getByRole('heading', { level: 3 }).textContent,
+      ),
+    ).toEqual(
+      grants.filter((g) => grantTags(g).includes('2021')).map(grantTitle),
+    );
   });
 
   it('puts the cards on the card system', () => {

@@ -165,15 +165,34 @@ describe('Contributors page', () => {
     ).toEqual(['Email', 'LinkedIn', 'GitHub']);
   });
 
-  it('finds leads by their "Lead" tag', async () => {
-    const user = userEvent.setup();
+  const searchFor = async (text: string) => {
     render(<ContributorsPage />);
-    await user.type(
-      screen.getByPlaceholderText('Search contributors...'),
-      'lead',
+    await userEvent
+      .setup()
+      .type(screen.getByPlaceholderText('Search contributors...'), text);
+    return tiles().map(
+      (tile) => within(tile).getByRole('heading', { level: 3 }).textContent,
     );
-    const lead = find(isLead);
-    expect(tileOf(lead.name)).toBeTruthy();
+  };
+
+  it('finds leads by their "Lead" tag', async () => {
+    // Not by a role that has the word
+    const lead = find(
+      (p) => isLead(p) && !p.roles?.some((role) => /lead/i.test(role)),
+      false,
+    );
+    const other = find((p) => !tags(p).some((tag) => /lead/i.test(tag)));
+    const names = await searchFor('lead');
+    expect(names).toContain(lead.name);
+    expect(names).not.toContain(other.name);
+  });
+
+  it('finds people by their affiliation', async () => {
+    const members = contributors.filter((p) =>
+      p.roles?.includes('ELIXIR Switzerland'),
+    );
+    expect(members.length).toBeGreaterThan(0);
+    expect(await searchFor('switzerland')).toEqual(members.map((p) => p.name));
   });
 
   it('shows no website link', () => {

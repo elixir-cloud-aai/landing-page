@@ -27,6 +27,7 @@ const PROGRAMME_BY_NAME = Object.fromEntries(
   PROGRAMMES.map((programme) => [programme.name, programme]),
 );
 
+/** A grant of the Funding page */
 export function FundingCard({ grant }: { grant: Grant }) {
   const programme = PROGRAMME_BY_NAME[grant.category];
   const people = recipients(grant, contributors);

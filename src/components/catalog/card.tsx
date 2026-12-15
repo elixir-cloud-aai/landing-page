@@ -1,10 +1,9 @@
 // The card system of the Toolkit, Testbed, Trust, Funding and Contributors
-// pages: every card is a
-// stack of sections, one per row of its grid. A card spans as many rows of
-// its `CardGrid` as it has sections and passes them on (CSS subgrid), so the
-// n-th section of every card in a row starts at the same height. Each layout
-// has a fixed number of sections; a card leaves one empty rather than
-// skipping it. See "Cards" in the README.
+// pages: every card is a stack of sections, one per row of its grid. A card
+// spans as many rows of its `CardGrid` as it has sections and passes them on
+// (CSS subgrid), so the n-th section of every card in a row starts at the
+// same height. Each layout has a fixed number of sections; a card leaves one
+// empty rather than skipping it. See "Cards" in the README.
 import { ReactNode } from 'react';
 import Image from 'next/image';
 import {
@@ -112,28 +111,46 @@ export function Card({
 // - photo: a person's photo, round
 export type LogoKind = 'tile' | 'wide' | 'photo';
 
-// The width of the wide logo tile, in px
-const WIDE_LOGO_PX = 156;
+// The wide logo in px, without its tile: the EU emblem must be at least 1 cm
+// high (37.8 px in CSS), and the flag takes 86% of the height of its file. See
+// the Commission's rules,
+// https://commission.europa.eu/document/download/3192a0ef-6bda-4e1a-81ca-65ade2ffad73_en?filename=eu-emblem-rules_en.pdf
+export const WIDE_LOGO = { width: 202, height: 45 } as const;
 
 /** A person's photo, round and decorative (the name follows), else initials */
 export function PersonPhoto({
   name,
   photo,
+  small = false,
 }: {
   name: string;
   photo: string | null;
+  // 32 instead of 44 px, for the contact section
+  small?: boolean;
 }) {
   return (
     <div
-      className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border bg-muted"
+      className={cn(
+        'relative shrink-0 overflow-hidden rounded-full border bg-muted',
+        small ? 'h-8 w-8' : 'h-11 w-11',
+      )}
       data-logo="photo"
     >
       {photo ? (
-        <Image alt="" className="object-cover" fill sizes="44px" src={photo} />
+        <Image
+          alt=""
+          className="object-cover"
+          fill
+          sizes={small ? '32px' : '44px'}
+          src={photo}
+        />
       ) : (
         <div
           aria-hidden="true"
-          className="flex h-full w-full items-center justify-center text-sm font-semibold text-muted-foreground"
+          className={cn(
+            'flex h-full w-full items-center justify-center font-semibold text-muted-foreground',
+            small ? 'text-[11px]' : 'text-sm',
+          )}
         >
           {initials(name)}
         </div>
@@ -160,21 +177,30 @@ function LogoTile({
   if (!logo) {
     return <Monogram name={name} />;
   }
+  if (kind === 'wide') {
+    return (
+      <div className="shrink-0 rounded-xl border bg-white p-1" data-logo="wide">
+        <Image
+          alt={alt ?? `${name} logo`}
+          className="max-w-none object-contain"
+          src={logo}
+          style={WIDE_LOGO}
+          {...WIDE_LOGO}
+        />
+      </div>
+    );
+  }
   return (
     <div
-      className={cn(
-        'relative h-11 shrink-0 rounded-xl border bg-white p-1.5',
-        kind !== 'wide' && 'w-11',
-      )}
-      data-logo={kind}
-      style={kind === 'wide' ? { width: WIDE_LOGO_PX } : undefined}
+      className="relative h-11 w-11 shrink-0 rounded-xl border bg-white p-1.5"
+      data-logo="tile"
     >
       <div className="relative h-full w-full">
         <Image
           alt={alt ?? `${name} logo`}
           className="object-contain"
           fill
-          sizes={kind === 'wide' ? `${WIDE_LOGO_PX}px` : '44px'}
+          sizes="44px"
           src={logo}
         />
       </div>
@@ -192,8 +218,8 @@ export function ResourceHeader({
   badge,
 }: {
   name: string;
-  // One line at common laptop widths (data tests), e.g. a tagline or an
-  // affiliation with its flag
+  // A tagline (one line at common laptop widths, see the data tests), the
+  // official title or type of a grant, or an affiliation with its flag
   subtitle: ReactNode;
   logo?: string | null;
   // Replaces the default alt text "<name> logo"
@@ -202,7 +228,14 @@ export function ResourceHeader({
   badge?: ReactNode;
 }) {
   return (
-    <div className="flex items-start gap-4 px-6 pt-6" data-section="header">
+    <div
+      className={cn(
+        'flex items-start px-6 pt-6',
+        // A wide logo leaves no room for the title next to it
+        logo && logoKind === 'wide' ? 'flex-col gap-3' : 'gap-4',
+      )}
+      data-section="header"
+    >
       <LogoTile alt={logoAlt} kind={logoKind} logo={logo} name={name} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -415,23 +448,7 @@ export const EXTERNAL_NOTE = 'Maintained outside ELIXIR On-Cloud';
 function ContactPerson({ person }: { person: Owner }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
-      {person.image ? (
-        // Decorative: the name follows
-        <Image
-          alt=""
-          className="h-8 w-8 shrink-0 rounded-full object-cover"
-          height={32}
-          src={person.image}
-          width={32}
-        />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground"
-        >
-          {initials(person.name)}
-        </div>
-      )}
+      <PersonPhoto name={person.name} photo={person.image} small />
       {person.email ? (
         <a
           className="truncate text-sm font-medium text-foreground hover:text-primary"

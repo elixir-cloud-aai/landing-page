@@ -87,7 +87,10 @@ export default function ContributorsPage() {
       const matchesSearch =
         !q ||
         person.name.toLowerCase().includes(q) ||
-        tags(person).some((tag) => tag.toLowerCase().includes(q));
+        // `roles` includes the affiliations, which aren't tags
+        [...(person.roles ?? []), ...tags(person)].some((text) =>
+          text.toLowerCase().includes(q),
+        );
 
       return matchesSearch && matchesAny(selected, filterIds(person));
     });

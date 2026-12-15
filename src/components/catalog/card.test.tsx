@@ -102,6 +102,9 @@ describe('ResourceHeader', () => {
     );
     const logo = screen.getByAltText('Funded by the European Union');
     expect(logo.closest('[data-logo]')).toHaveAttribute('data-logo', 'wide');
+    // The flag, 86% of the file's height, is at least 1 cm (37.8 px) high, as
+    // the EU asks of its emblem
+    expect(0.857 * Number(logo.getAttribute('height'))).toBeGreaterThan(37.8);
   });
 
   it('shows a photo as a round, decorative image, else initials', () => {

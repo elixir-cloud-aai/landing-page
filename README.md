@@ -106,9 +106,9 @@ first), then start date (oldest first), then name. `formattedDuration` is the
 period as shown on the card; keep it in step with the dates. A new programme
 needs its logo in `public/` and an entry in `PROGRAMMES` in
 [`src/lib/funding.ts`](src/lib/funding.ts); a logo with lettering gets a wide
-tile (`wide`), so the lettering stays legible, and, where the lettering says
-more than the name, its own alt text (`alt`). EU-funded grants (`Horizon
-Europe`) show the EU emblem with "Funded by the European Union"
+tile (`wide`) above the title, so the lettering stays legible, and, where the
+lettering says more than the name, its own alt text (`alt`). EU-funded grants
+(`Horizon Europe`) show the EU emblem with "Funded by the European Union"
 (`public/eu-funded-en.png`), as the EU's visual identity rules ask: the
 European Commission's official file, unmodified and not covered by this
 repository's licence.

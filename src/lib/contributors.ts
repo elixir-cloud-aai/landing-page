@@ -119,7 +119,9 @@ export function roles(person: Contributor): string[] {
   return (person.roles ?? []).filter((role) => !isAffiliation(role));
 }
 
+/** The tag of who contributes now */
 export const ACTIVE = 'Active';
+/** The tag of the leads of ELIXIR On-Cloud */
 export const LEAD = 'Lead';
 
 /**

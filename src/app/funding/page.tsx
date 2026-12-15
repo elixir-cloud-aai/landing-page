@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AnimatedGridPattern } from '@/components/ui/animated-grid-pattern';
 import { checkFilterIds, filterId, matchesAny } from '@/lib/filters';
-import { ELIXIR, grants, GSOC, PROGRAMMES } from '@/lib/funding';
+import { ELIXIR, grants, grantTags, GSOC, PROGRAMMES } from '@/lib/funding';
 import { useUrlFilters } from '@/lib/use-url-filters';
 import { cn } from '@/lib/utils';
 
@@ -37,10 +37,15 @@ export default function FundingPage() {
     return grants.filter((item) => {
       const matchesSearch =
         !q ||
-        item.project.toLowerCase().includes(q) ||
-        item.title?.toLowerCase().includes(q) ||
-        item.funder.toLowerCase().includes(q) ||
-        item.recipients.some((r) => r.toLowerCase().includes(q));
+        // All texts of the card
+        [
+          item.project,
+          item.title ?? '',
+          item.description ?? '',
+          item.funder,
+          ...grantTags(item),
+          ...item.recipients,
+        ].some((text) => text.toLowerCase().includes(q));
 
       return matchesSearch && matchesAny(selected, [filterId(item.category)]);
     });

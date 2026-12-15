@@ -40,6 +40,7 @@ export function Affiliation({ person }: { person: Contributor }) {
   );
 }
 
+/** "Active" and "Lead" where they apply, then the roles */
 export function ContributorTags({ person }: { person: Contributor }) {
   return (
     <>
@@ -75,10 +76,12 @@ export function ContributorButtons({ person }: { person: Contributor }) {
   );
 }
 
+/** The id of a contributor's card: the globe scrolls to it */
 export function contributorId(name: string): string {
   return `contributor-${encodeURIComponent(name)}`;
 }
 
+/** A person of the Contributors page */
 export function ContributorCard({
   person,
   highlighted = false,
