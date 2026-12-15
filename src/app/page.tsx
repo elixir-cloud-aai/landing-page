@@ -3,12 +3,14 @@ import type { Metadata } from 'next';
 import { FC } from 'react';
 
 export const metadata: Metadata = {
-  // The home page leads with the site name, without the title template
+  // The home page leads with the site name, without the title template.
+  // Title and description say the mission and the vision of the page.
   title: {
-    absolute: 'ELIXIR On-Cloud: federated cloud for the life sciences',
+    absolute:
+      'ELIXIR On-Cloud: blueprints for compute federation in the life sciences',
   },
   description:
-    'Federated, GA4GH standards-based cloud infrastructure for the life sciences, built by the ELIXIR community: services, software and Nodes.',
+    'Blueprints for standards-based compute federation in the life sciences. Analyses travel to the data, wherever it lives – and its owners stay in control.',
 };
 
 const HomePage: FC = () => {
