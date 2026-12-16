@@ -322,14 +322,15 @@ Fontsource, SIL Open Font License 1.1). It is Tailwind's `font-mono`, so
 inline code, `pre` blocks and the terminal use it.
 
 **Colours:** only the brand colours, defined in
-[`src/lib/brand.ts`](src/lib/brand.ts) and, for Tailwind, as
-`--color-brand-*` in [`src/styles/globals.css`](src/styles/globals.css) (a test
-checks that they agree). Tailwind's own palette is switched off
-(`--color-*: initial`): use the theme tokens (`bg-primary`, `text-muted-foreground`, ...) or the
-brand colours (`bg-brand-royal`, `text-brand-teal`, ...), with any opacity.
-The tokens, in the same file, are RGB channels of brand colours, of their 75, 50 and 25 % tints (guidelines
-p. 14), or white. The tests check that no other colour is used and that the
-token pairs used together reach the WCAG contrast for text (4.5:1).
+[`src/lib/brand.ts`](src/lib/brand.ts) and, for Tailwind, as `--color-brand-*`
+in [`src/styles/globals.css`](src/styles/globals.css) (a test checks that they
+agree). Tailwind's own palette is switched off (`--color-*: initial`): use the
+theme tokens (`bg-primary`, `text-muted-foreground`, ...) or the brand colours
+(`bg-brand-royal`, `text-brand-teal`, ...), with any opacity. The tokens, in
+the same file, are RGB channels of brand colours, of their 75, 50 and 25 %
+tints (guidelines p. 14), or white. The tests check that no other colour is
+used and that the token pairs used together reach the WCAG contrast for text
+(4.5:1).
 
 | Colour     | Hex       | Brand kit role                                 | On the site (light mode / dark mode)                                          |
 | ---------- | --------- | ---------------------------------------------- | ----------------------------------------------------------------------------- |
