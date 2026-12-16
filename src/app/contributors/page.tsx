@@ -467,7 +467,7 @@ function ContributorListItem({
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
-    <div className="px-3 py-4 text-center sm:px-6" data-testid="stat">
+    <div className="px-2 py-4 text-center sm:px-6" data-testid="stat">
       <div className="text-xl font-bold tracking-tight sm:text-2xl">
         {value}
       </div>

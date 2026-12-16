@@ -48,7 +48,7 @@ export default function ProjectsPage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
-          <div className="grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 dark:text-white">
+          <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 dark:text-white">
             <div className="flex flex-col items-start">
               <Badge
                 className="mb-7 rounded-full px-4 py-1.5"
@@ -310,7 +310,7 @@ function FeaturedProject({
               <div className="space-y-2">
                 {project.liaisons.map((liaison: any) => (
                   <div
-                    className="flex items-center justify-between text-sm"
+                    className="flex flex-wrap items-center justify-between gap-x-3 text-sm"
                     key={liaison.email}
                   >
                     <span className="font-medium">{liaison.fullName}</span>
@@ -351,9 +351,12 @@ function FeaturedProject({
 
           {/* Metrics */}
           {project.metrics?.length > 0 && (
-            <div className="mt-7 grid grid-cols-3 gap-3">
+            <div className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
               {project.metrics.map((metric: any) => (
-                <div className="rounded-xl bg-muted/50 p-3" key={metric.label}>
+                <div
+                  className="rounded-xl bg-muted/50 px-1.5 py-3 sm:px-3"
+                  key={metric.label}
+                >
                   <p className="text-lg font-bold">{metric.value}</p>
                   <p className="mt-0.5 text-[12px] leading-4 text-muted-foreground">
                     {metric.label}
@@ -552,7 +555,7 @@ function Meta({
         {icon}
         <span className="text-[12px] uppercase tracking-wider">{label}</span>
       </div>
-      <p className="line-clamp-1 text-sm font-medium">{value || 'N/A'}</p>
+      <p className="text-sm font-medium">{value || 'N/A'}</p>
     </div>
   );
 }

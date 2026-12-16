@@ -624,6 +624,13 @@ describe('Type scale', () => {
     ]);
   });
 
+  it('sets text without a size class at text-base', () => {
+    const body = /\n  body\s*{([^}]*)}/.exec(
+      read('src/styles/globals.css'),
+    )![1];
+    expect(body).toContain('@apply text-base;');
+  });
+
   it('sets the cookie dialog at the size of text-base', () => {
     const dialog = /html #cc-main\s*{([^}]*)}/.exec(
       read('src/styles/globals.css'),

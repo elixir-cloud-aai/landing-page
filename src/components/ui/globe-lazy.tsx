@@ -7,7 +7,7 @@ export type { GlobeMarker } from './3d-globe';
 
 const placeholder = (
   <div className="flex h-[500px] w-full items-center justify-center">
-    <div className="h-64 w-64 animate-pulse rounded-full bg-muted" />
+    <div className="h-64 w-64 shrink-0 animate-pulse rounded-full bg-muted" />
   </div>
 );
 
@@ -41,7 +41,7 @@ export default function LazyGlobe3D(props: ComponentProps<typeof Globe3D>) {
   if (!webgl) {
     return (
       <div className="flex h-[500px] w-full items-center justify-center">
-        <div className="h-64 w-64 rounded-full bg-gradient-to-br from-brand-teal/30 via-brand-orange/20 to-transparent" />
+        <div className="h-64 w-64 shrink-0 rounded-full bg-gradient-to-br from-brand-teal/30 via-brand-orange/20 to-transparent" />
       </div>
     );
   }

@@ -123,6 +123,7 @@ html #cc-main {
     color-scheme: dark;
   }
   body {
+    @apply text-base;
     background-color: rgb(var(--background));
     color: rgb(var(--foreground));
     text-rendering: optimizeLegibility;
