@@ -4,28 +4,16 @@ export interface Owner {
   image: string | null;
 }
 
-export interface RelatedRepo {
-  name: string;
-  description: string;
-  url: string;
-}
+// The texts of the cards follow the limits of src/lib/card-text.ts (data
+// tests): `tagline` one line, `blurb` (the description) at most four lines,
+// exactly three `features` (value propositions) of at most two lines each.
 
 export interface Product {
   id: string;
   name: string;
   tagline: string;
   blurb: string;
-  description: string;
-  audience?: string[];
-  features?: string[];
-  howItWorks?: string[];
-  requirements?: string[];
-  deployment?: string[];
-  quickStart?: string[];
-  techStack?: string[];
-  relatedRepos?: RelatedRepo[];
-  extraLinks?: { label: string; url: string }[];
-  usageExample?: { language: string; code: string };
+  features: string[];
   status?: string;
   standards: string[];
   // Made by others and listed for how well it fits; the other products are
@@ -38,6 +26,8 @@ export interface Product {
   logo: string | null;
   repoUrl: string | null;
   docsUrl: string | null;
+  // The maintainer, for products in our GitHub organisation; none for the
+  // others, whose cards say "External"
   owner: Owner | null;
 }
 
@@ -58,11 +48,10 @@ export interface Service {
   name: string;
   tagline: string;
   blurb: string;
-  description: string | null;
-  audience: string[];
   features: string[];
   standards: string[];
   relatedProductId: string | null;
+  // The Nodes that run it; a core service has exactly one, its operator
   nodes: ServiceNode[];
   status: ServiceStatus | null;
   tags: string[];
@@ -71,12 +60,9 @@ export interface Service {
   docsUrl: string | null;
   repoUrl: string | null;
   trackingUrl: string | null;
+  // A core service has exactly one, its service owner: not necessarily the
+  // liaison of its Node
   owners: Owner[];
-}
-
-export interface NodeContact {
-  email: string | null;
-  url: string | null;
 }
 
 // A Node of the Testbed. Most are ELIXIR Nodes, whose `code` is their
@@ -94,8 +80,8 @@ export interface ElixirNode {
   institute: string | null;
   website: string | null;
   logo: string | null;
-  liaison: Owner | null;
-  contact: NodeContact | null;
+  // Their email, where set, is the "Contact" button
+  liaison: Owner;
 }
 
 // An authentication or authorisation standard of the Trust page
@@ -105,6 +91,9 @@ export interface Standard {
   tagline: string;
   blurb: string;
   features: string[];
+  // Shown as chips and offered as filters: what it does first
+  // (Authentication, Authorisation, Tokens), then who publishes it
+  tags: string[];
   // The specification, for the "Open standard" button
   specUrl: string;
   // A code repository and official docs, where they exist
@@ -112,4 +101,7 @@ export interface Standard {
   docsUrl: string | null;
   // An official logo whose terms allow its use here; the initials otherwise
   logo: string | null;
+  // Its editor, for standards of ELIXIR On-Cloud; none ("External")
+  // for the standards of others
+  contact: Owner | null;
 }

@@ -5,7 +5,6 @@ import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
 import { redirectFromHash } from '@/lib/hash-redirect';
 import { flagCode } from '@/lib/nodes';
-import { CONTACT_EMAIL } from '@/lib/site';
 import TestbedPage, { metadata } from './page';
 
 // Spy on the redirect; the real one still runs (and does nothing without
@@ -72,6 +71,12 @@ describe('Testbed page: core services', () => {
     render(<TestbedPage />);
     coreCards().forEach((card) => {
       const tile = within(card);
+      // The operator as on the Node cards, separate from the owner
+      expect(
+        tile.getByText('Berlin Institute of Health at Charité (BIH)'),
+      ).toBeInTheDocument();
+      expect(tile.getByText('Live')).toBeInTheDocument();
+      expect(tile.queryByText('About the software')).toBeNull();
       expect(tile.getByText('Service owner')).toBeInTheDocument();
       expect(tile.getByText('Valentin Schneider-Lunitz')).toBeInTheDocument();
       // Links to the Node's card further down the page
@@ -174,15 +179,15 @@ describe('Testbed page', () => {
   });
 });
 
-describe('Testbed page: card heights', () => {
-  // One height for all Node cards; the core service cards are another type
-  it('marks the Node cards, not the core service cards', () => {
+describe('Testbed page: card layouts', () => {
+  // The sections of the cards line up across a row (card.tsx)
+  it('builds the core services and Nodes from the shared sections', () => {
     render(<TestbedPage />);
-    nodeCards().forEach((card) =>
-      expect(card).toHaveAttribute('data-same-height', 'node-card'),
-    );
     coreCards().forEach((card) =>
-      expect(card).not.toHaveAttribute('data-same-height'),
+      expect(card).toHaveAttribute('data-card-layout', 'resource'),
+    );
+    nodeCards().forEach((card) =>
+      expect(card).toHaveAttribute('data-card-layout', 'organisation'),
     );
   });
 
@@ -190,9 +195,8 @@ describe('Testbed page: card heights', () => {
     render(<TestbedPage />);
     nodes.forEach((node) => {
       const card = within(cardFor(node));
-      if (node.liaison) {
-        expect(card.getByText('Node liaison')).toBeInTheDocument();
-      }
+      expect(card.getByText('Node liaison')).toBeInTheDocument();
+      expect(card.queryByText('External')).toBeNull();
     });
   });
 });
@@ -221,9 +225,7 @@ describe('Testbed page: Nodes', () => {
       expect(
         card.getByText(node.status === 'live' ? 'Live' : 'Onboarding'),
       ).toBeInTheDocument();
-      if (node.liaison) {
-        expect(card.getByText(node.liaison.name)).toBeInTheDocument();
-      }
+      expect(card.getByText(node.liaison.name)).toBeInTheDocument();
       if (node.website) {
         const host = new URL(node.website).hostname.replace(/^www\./, '');
         expect(card.getByRole('link', { name: host })).toHaveAttribute(
@@ -231,10 +233,13 @@ describe('Testbed page: Nodes', () => {
           node.website,
         );
       }
-      expect(card.getByRole('link', { name: 'Contact' })).toHaveAttribute(
-        'href',
-        `mailto:${node.contact?.email ?? CONTACT_EMAIL}`,
-      );
+      // The liaison's email only, no general address instead
+      expect(
+        card
+          .queryAllByRole('link', { name: /^Contact/ })
+          .map((link) => link.getAttribute('href')),
+        node.code,
+      ).toEqual(node.liaison.email ? [`mailto:${node.liaison.email}`] : []);
     });
   });
 
@@ -267,10 +272,9 @@ describe('Testbed page: Nodes', () => {
     expect(
       card.getByRole('link', { name: 'jandigitrust.org' }),
     ).toHaveAttribute('href', 'https://www.jandigitrust.org/');
-    expect(card.getByRole('link', { name: 'Contact' })).toHaveAttribute(
-      'href',
-      'mailto:pavel@jandigitrust.org',
-    );
+    expect(
+      card.getByRole('link', { name: 'Contact Pavel Nikonorov' }),
+    ).toHaveAttribute('href', 'mailto:pavel@jandigitrust.org');
     expect(article).not.toHaveTextContent(/ELIXIR/i);
   });
 

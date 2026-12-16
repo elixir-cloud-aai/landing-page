@@ -10,10 +10,12 @@
         "Keys and endpoints from the provider's discovery document",
         "Users identified by issuer and subject, also as task owners"
       ],
+      "tags": ["Authentication", "OpenID Foundation"],
       "specUrl": "https://openid.net/specs/openid-connect-core-1_0.html",
       "repoUrl": null,
       "docsUrl": "https://openid.net/developers/how-connect-works/",
-      "logo": null
+      "logo": null,
+      "contact": null
     },
     {
       "id": "oauth2",
@@ -25,10 +27,12 @@
         "401 with a Bearer challenge on protected endpoints",
         "Client credentials grant for calls between services"
       ],
+      "tags": ["Authorisation", "IETF"],
       "specUrl": "https://www.rfc-editor.org/rfc/rfc6749",
       "repoUrl": null,
       "docsUrl": null,
-      "logo": null
+      "logo": null,
+      "contact": null
     },
     {
       "id": "jwt-access-tokens",
@@ -40,10 +44,12 @@
         "Audience limited to the clients of a deployment",
         "Only tokens of type at+jwt, so ID tokens are refused"
       ],
+      "tags": ["Tokens", "IETF"],
       "specUrl": "https://www.rfc-editor.org/rfc/rfc9068",
       "repoUrl": null,
       "docsUrl": null,
-      "logo": null
+      "logo": null,
+      "contact": null
     },
     {
       "id": "aarc-g002",
@@ -55,10 +61,12 @@
         "Claim eduperson_entitlement, from the token or userinfo",
         "Task creation allowed by group membership"
       ],
+      "tags": ["Authorisation", "AARC"],
       "specUrl": "https://aarc-community.org/guidelines/aarc-g002/",
       "repoUrl": null,
       "docsUrl": null,
-      "logo": null
+      "logo": null,
+      "contact": null
     },
     {
       "id": "authzen",
@@ -70,10 +78,12 @@
         "Policy kept in one decision service, not in every service",
         "Reference decision services with OPA and OpenFGA (tes-authz)"
       ],
+      "tags": ["Authorisation", "OpenID Foundation"],
       "specUrl": "https://openid.net/specs/authorization-api-1_0.html",
       "repoUrl": null,
       "docsUrl": null,
-      "logo": null
+      "logo": null,
+      "contact": null
     },
     {
       "id": "tes-authzen",
@@ -85,10 +95,16 @@
         "By default, the decision service decides task creation",
         "Conformance harness for TES implementations"
       ],
+      "tags": ["Authorisation", "ELIXIR On-Cloud"],
       "specUrl": "https://tes-authz.readthedocs.io/en/latest/specification/",
       "repoUrl": "https://github.com/elixir-cloud-aai/tes-authz",
       "docsUrl": "https://tes-authz.readthedocs.io/en/latest/",
-      "logo": null
+      "logo": null,
+      "contact": {
+        "name": "Alex Kanitz",
+        "email": "alexander.kanitz@unibas.ch",
+        "image": "/contributors/alex_kanitz.jpg"
+      }
     }
   ]
 }

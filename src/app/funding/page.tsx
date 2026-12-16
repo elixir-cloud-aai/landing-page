@@ -1,38 +1,26 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import Image from 'next/image';
-import {
-  Award,
-  Calendar,
-  HeartHandshake,
-  Search,
-  Users,
-  X,
-} from 'lucide-react';
+import { useMemo } from 'react';
+import { Award, HeartHandshake, Search, X } from 'lucide-react';
 
+import { CARD_COLUMNS } from '@/lib/card-text';
+import { FundingCard } from '@/components/catalog/funding-card';
+import { LoadOnScroll } from '@/components/catalog/load-on-scroll';
 import { FilterChips } from '@/components/catalog/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { AnimatedGridPattern } from '@/components/ui/animated-grid-pattern';
-import { checkFilterIds, filterId, matchesAny } from '@/lib/filters';
 import {
-  ELIXIR,
-  type Grant,
-  grants,
-  grantType,
-  GSOC,
-  PROGRAMMES,
-} from '@/lib/funding';
+  checkFilterIds,
+  filterId,
+  listingKey,
+  matchesAny,
+} from '@/lib/filters';
+import { ELIXIR, grants, GSOC, PROGRAMMES } from '@/lib/funding';
+import { useHistoryState } from '@/lib/use-history-state';
 import { useUrlFilters } from '@/lib/use-url-filters';
 import { cn } from '@/lib/utils';
-
-// The logo of each programme (`category`)
-const LOGOS = Object.fromEntries(
-  PROGRAMMES.map(({ name, logo }) => [name, logo]),
-);
 
 // One filter per programme, in the order of PROGRAMMES
 const categoryOptions = checkFilterIds(
@@ -45,7 +33,7 @@ const categoryOptions = checkFilterIds(
 const categoryIds = categoryOptions.map((option) => option.value);
 
 export default function FundingPage() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useHistoryState('query', '');
   const { selected, toggle, clear } = useUrlFilters(categoryIds);
 
   // Filter logic
@@ -55,9 +43,19 @@ export default function FundingPage() {
     return grants.filter((item) => {
       const matchesSearch =
         !q ||
-        item.project.toLowerCase().includes(q) ||
-        item.funder.toLowerCase().includes(q) ||
-        item.recipients.some((r) => r.toLowerCase().includes(q));
+        // All texts of the card
+        [
+          item.project,
+          item.title ?? '',
+          item.description ?? '',
+          item.category,
+          item.funder,
+          item.grantNumber ?? '',
+          item.formattedDuration,
+          item.acknowledgement?.text ?? '',
+          ...item.recipients,
+          ...(item.links ?? []).map(({ label }) => label),
+        ].some((text) => text.toLowerCase().includes(q));
 
       return matchesSearch && matchesAny(selected, [filterId(item.category)]);
     });
@@ -131,7 +129,7 @@ export default function FundingPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Search Input */}
-            <div className="relative flex-1 sm:w-72 sm:flex-initial">
+            <div className="relative flex-1 sm:w-80 sm:flex-initial">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 className="h-10 rounded-xl pl-9 pr-9"
@@ -161,36 +159,39 @@ export default function FundingPage() {
         </div>
 
         {/* Funding Cards Grid */}
-        {filteredGrants.length > 0 ? (
-          <div className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredGrants.map((item) => (
-              <FundingCard item={item} key={item.id} />
-            ))}
-          </div>
-        ) : (
-          /* Empty State */
-          <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">
-            <div className="mb-4 rounded-2xl border bg-card p-4 shadow-sm">
-              <Award className="h-7 w-7 text-muted-foreground" />
+        <LoadOnScroll
+          columns={CARD_COLUMNS.funding}
+          empty={
+            <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">
+              <div className="mb-4 rounded-2xl border bg-card p-4 shadow-sm">
+                <Award className="h-7 w-7 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-semibold">
+                No grants matching criteria
+              </h3>
+              <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+                Try adjusting your search query or selecting a different
+                category.
+              </p>
+              <Button
+                className="mt-5 rounded-xl"
+                onClick={() => {
+                  setQuery('');
+                  clear();
+                }}
+                variant="outline"
+              >
+                Reset filters
+              </Button>
             </div>
-            <h3 className="text-lg font-semibold">
-              No grants matching criteria
-            </h3>
-            <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-              Try adjusting your search query or selecting a different category.
-            </p>
-            <Button
-              className="mt-5 rounded-xl"
-              onClick={() => {
-                setQuery('');
-                clear();
-              }}
-              variant="outline"
-            >
-              Reset filters
-            </Button>
-          </div>
-        )}
+          }
+          noun="grants"
+          resetKey={listingKey(query, selected)}
+        >
+          {filteredGrants.map((item) => (
+            <FundingCard grant={item} key={item.id} />
+          ))}
+        </LoadOnScroll>
       </section>
     </main>
   );
@@ -198,83 +199,13 @@ export default function FundingPage() {
 
 /* Helper Components */
 
-function FundingCard({ item }: { item: Grant }) {
-  const logo = LOGOS[item.category];
-  const type = grantType(item);
-
-  return (
-    <Card
-      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5"
-      role="article"
-    >
-      {/* Background Hover Effect */}
-      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/10 blur-2xl transition-opacity duration-300 opacity-0 group-hover:opacity-100" />
-
-      <div className="relative flex-1 space-y-4">
-        {/* Programme: logo, title and detailed grant type. The logo tile
-            stays white, as the logos are made for light backgrounds. */}
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border bg-white p-1.5">
-            {logo && (
-              <Image
-                alt={`${item.category} logo`}
-                className="h-full w-full object-contain"
-                height={24}
-                src={logo}
-                width={24}
-              />
-            )}
-          </div>
-          <div className="min-w-0">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {item.category}
-            </h4>
-            {type && (
-              <p
-                className="mt-0.5 text-xs text-muted-foreground"
-                data-testid="grant-type"
-              >
-                {type}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Project Title */}
-        <div>
-          <h3 className="text-base font-semibold text-card-foreground line-clamp-2 leading-snug">
-            {item.project}
-          </h3>
-        </div>
-      </div>
-
-      {/* Meta Footer Details */}
-      <div className="relative mt-5 space-y-2 border-t border-border/50 pt-3">
-        {/* Recipients */}
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Users className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70" />
-          <span className="truncate font-medium text-foreground">
-            {item.recipients.join(', ')}
-          </span>
-        </div>
-
-        {/* Duration */}
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Calendar className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70" />
-          <span className="truncate">{item.formattedDuration}</span>
-        </div>
-      </div>
-    </Card>
-  );
-}
-
 function Stat({ value, label }: { value: number; label: string }) {
   return (
     <div className="px-3 py-4 text-center sm:px-6" data-testid="stat">
       <div className="text-xl font-bold tracking-tight sm:text-2xl">
         {value}
       </div>
-      <div className="mt-1 text-[11px] text-muted-foreground sm:text-xs">
+      <div className="mt-1 text-[12px] text-muted-foreground sm:text-xs">
         {label}
       </div>
     </div>

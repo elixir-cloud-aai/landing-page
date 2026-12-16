@@ -68,7 +68,7 @@ export function PageHero({
           {stats.map((stat, index) => (
             <div
               className={
-                'relative flex flex-col-reverse px-4 py-5 text-center ' +
+                'relative flex flex-col-reverse justify-end px-2 py-5 text-center ' +
                 (stat.href ? 'transition-colors hover:bg-muted ' : '') +
                 (stats.length in STATS_GRID
                   ? index > 0

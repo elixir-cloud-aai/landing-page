@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowDown, Boxes } from 'lucide-react';
 import productsData from '@/data/product.json';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
@@ -32,13 +33,13 @@ export default function ToolkitPage() {
     <div className="bg-background">
       <PageHero
         actions={
-          <a
+          <Link
             className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
             href="#catalog"
           >
             Browse the Toolkit
             <ArrowDown className="h-4 w-4" />
-          </a>
+          </Link>
         }
         description={DESCRIPTION}
         eyebrow="Open-source software"

@@ -68,13 +68,16 @@ export function useUrlFilters(
   );
 
   const toggle = useCallback(
-    (id: string) =>
+    (id: string) => {
+      // From the URL, which may be newer than the last render
+      const current = parseFilters(getSearch(), ids, param);
       select(
-        selected.includes(id)
-          ? selected.filter((value) => value !== id)
-          : [...selected, id],
-      ),
-    [select, selected],
+        current.includes(id)
+          ? current.filter((value) => value !== id)
+          : [...current, id],
+      );
+    },
+    [select, ids, param],
   );
 
   const clear = useCallback(() => select([]), [select]);

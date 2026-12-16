@@ -12,8 +12,7 @@
         "name": "Lukáš Hejtmánek",
         "email": null,
         "image": "/contributors/lukas_hejtmanek.jpg"
-      },
-      "contact": null
+      }
     },
     {
       "code": "DE",
@@ -27,8 +26,7 @@
         "name": "Valentin Schneider-Lunitz",
         "email": null,
         "image": null
-      },
-      "contact": null
+      }
     },
     {
       "code": "FI",
@@ -42,8 +40,7 @@
         "name": "Álvaro González Álvarez",
         "email": null,
         "image": "/contributors/alvaro_gonzalez.jpg"
-      },
-      "contact": null
+      }
     },
     {
       "code": "GR",
@@ -57,8 +54,7 @@
         "name": "Eleni Adamidi",
         "email": null,
         "image": null
-      },
-      "contact": null
+      }
     },
     {
       "code": "NL",
@@ -72,8 +68,7 @@
         "name": "Mirela Minkova",
         "email": null,
         "image": null
-      },
-      "contact": null
+      }
     },
     {
       "code": "JAN-DIGITRUST",
@@ -87,12 +82,8 @@
       "logo": "/nodes/jan-digitrust.png",
       "liaison": {
         "name": "Pavel Nikonorov",
-        "email": null,
-        "image": "/contributors/pavel_nikonorov.jpg"
-      },
-      "contact": {
         "email": "pavel@jandigitrust.org",
-        "url": null
+        "image": "/contributors/pavel_nikonorov.jpg"
       }
     }
   ]
