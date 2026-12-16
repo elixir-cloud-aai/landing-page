@@ -1,4 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   checkVersion,
   localDate,
@@ -79,4 +83,49 @@ describe('checkVersion', () => {
 describe('localDate', () => {
   it('pads month and day', () =>
     expect(localDate(new Date(2027, 0, 2))).toBe('2027-01-02'));
+});
+
+describe('command line', () => {
+  const script = resolve('scripts/check-release-version.mjs');
+  let repo: string;
+
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: repo });
+  const run = (...args: string[]) =>
+    spawnSync('node', [script, ...args], {
+      cwd: repo,
+      encoding: 'utf8',
+      env: { ...process.env, GITHUB_ACTIONS: 'true' },
+    });
+
+  // A repository that is its own `origin`, with the tag v2026.12.0
+  beforeEach(() => {
+    repo = mkdtempSync(join(tmpdir(), 'release-'));
+    git('init', '--quiet');
+    git('config', 'user.name', 'Test');
+    git('config', 'user.email', 'test@example.org');
+    git('config', 'commit.gpgSign', 'false');
+    git('commit', '--quiet', '--allow-empty', '--message', 'Test');
+    git('update-ref', 'refs/tags/v2026.12.0', 'HEAD');
+    git('remote', 'add', 'origin', repo);
+    writeFileSync(join(repo, 'package.json'), '{"version": "2026.12.1"}');
+  });
+
+  afterEach(() => rmSync(repo, { recursive: true }));
+
+  it('reads package.json and the tags of origin', () => {
+    const { status, stdout } = run('v2026.12.1', '2026-12-16');
+    expect(stdout).toContain('v2026.12.1 can be released');
+    expect(status).toBe(0);
+  });
+
+  it('reports every problem and fails', () => {
+    const { status, stderr } = run('v2026.12.3', '2027-01-01');
+    expect(stderr.match(/^::error::/gm)).toHaveLength(3);
+    expect(status).toBe(1);
+  });
+
+  it('fails if the tags cannot be read', () => {
+    git('remote', 'remove', 'origin');
+    expect(run('v2026.12.1', '2026-12-16').status).not.toBe(0);
+  });
 });

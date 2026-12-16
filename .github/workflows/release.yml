@@ -195,16 +195,14 @@ jobs:
           category: release
           upload: 'false'
 
+  # The steps of the shared action `release-image` of elixir-cloud-aai/.github,
+  # which is in no release yet (v1.3.0): switch to it once it is
   release-image:
-    name: Publish image
+    name: Release image
     needs: [prepare, push, scan]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: release
-    # One at a time, so that `latest` is decided in order
-    concurrency:
-      group: ${{ github.workflow }}-release-image
-      cancel-in-progress: false
     permissions:
       contents: read
       packages: write # tag the image, push its attestation and signature
@@ -255,17 +253,22 @@ jobs:
       - name: Sign image
         run: cosign sign --yes "${IMAGE_NAME}@${DIGEST}"
 
-      # `latest` only for the highest version, so that a re-run of an older
-      # release doesn't move it back
+      # `latest` unless a higher version is released already, so that a re-run of
+      # an older release doesn't move it back. Tags without a release (failed or
+      # mistyped) don't count
       - name: Tag image
         env:
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          highest="$(git ls-remote --tags --refs "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" 'v*' \
-              | sed 's|.*refs/tags/||' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
+          released="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+              --jq '.[] | select(.draft or .prerelease | not) | .tag_name')"
+          highest="$(printf '%s\n' "${released}" "${TAG}" | sort -V | tail -n 1)"
           tags=("${IMAGE_NAME}:${VERSION}")
           if [[ "${highest}" == "${TAG}" ]]; then
               tags+=("${IMAGE_NAME}:latest")
+          else
+              echo "::notice::${highest} is released already: latest stays"
           fi
           for tag in "${tags[@]}"; do
               docker buildx imagetools create --tag "${tag}" "${IMAGE_NAME}@${DIGEST}"

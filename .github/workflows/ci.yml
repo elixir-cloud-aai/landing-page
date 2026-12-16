@@ -84,6 +84,22 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # The Release workflow refuses malformed notes only once the tag is
+      # pushed, too late to fix them. Same checker, at the commit that
+      # `release.yml` pins
+      - name: Check release notes
+        run: |
+          pin="$(grep -m 1 -oE 'actions/publish-release@[0-9a-f]{40}' .github/workflows/release.yml)"
+          curl -fsSL -o "${RUNNER_TEMP}/publish.py" \
+              "https://raw.githubusercontent.com/elixir-cloud-aai/.github/${pin#*@}/actions/publish-release/publish.py"
+          shopt -s nullglob
+          status=0
+          for notes in docs/releases/*; do
+              echo "${notes}"
+              python3 -I "${RUNNER_TEMP}/publish.py" check "${notes}" || status=1
+          done
+          exit "${status}"
+
   test:
     name: Test
     runs-on: ubuntu-latest

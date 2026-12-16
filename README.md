@@ -475,7 +475,8 @@ services, products and Nodes, and that every referenced image exists.
 - `PR title`: the title follows Conventional Commits and has at most 50
   characters (see [Contributing](#contributing)).
 - `Lint`: lints all JavaScript and TypeScript sources with ESLint
-  (`npm run lint`); errors and warnings fail it.
+  (`npm run lint`); errors and warnings fail it. Also checks the format of the
+  [release notes](#releases) in `docs/releases/`.
 - `Test`: runs the tests with coverage and reports it to
   [Codecov][badge-url-coverage]. [`codecov.yml`](codecov.yml) states the target
   of this repo (70%, working up from about 38%); the status only reports for
@@ -584,7 +585,7 @@ skipped or used twice, also if a release failed.
    them, neither (delete the local tag then: `git tag -d v2026.12.0`). From
    here on, the host deploys the commit on its own.
 
-3. **Approve** the job `Publish image` of the
+3. **Approve** the job `Release image` of the
    [Release workflow](.github/workflows/release.yml) in the `release`
    environment. The workflow checks the tag and the commit, builds, scans and
    signs the image, and creates the GitHub release.
