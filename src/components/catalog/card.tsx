@@ -147,7 +147,7 @@ export function PersonPhoto({
           aria-hidden="true"
           className={cn(
             'flex h-full w-full items-center justify-center font-semibold text-muted-foreground',
-            small ? 'text-[11px]' : 'text-sm',
+            small ? 'text-[12px]' : 'text-sm',
           )}
         >
           {initials(name)}
@@ -251,7 +251,7 @@ export function CardDetails({
       {details.map(({ label, value }, index) => (
         <div
           className={cn(
-            'grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 px-6 text-sm leading-5',
+            'grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 px-6 text-sm',
             index === 0 ? 'pt-5' : 'pt-2',
           )}
           data-section="detail"
@@ -312,7 +312,7 @@ export function ValuePoints({ points }: { points: string[] }) {
             aria-hidden="true"
             className="mt-0.5 h-4 w-4 shrink-0 text-success"
           />
-          <span className="min-w-0 leading-5 text-foreground/80">{point}</span>
+          <span className="min-w-0 text-foreground/80">{point}</span>
         </li>
       ))}
     </ul>
@@ -353,7 +353,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-md px-2 py-0.5 text-[11px]',
+        'inline-flex items-center rounded-md px-2 py-0.5 text-[12px]',
         tone === 'neutral' &&
           'border bg-secondary font-medium text-secondary-foreground',
         tone === 'teal' && 'bg-brand-teal/15 font-semibold text-foreground',
@@ -406,7 +406,7 @@ function StatusBadge({ status }: { status: NodeStatus }) {
   return (
     <span
       className={cn(
-        'shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-foreground',
+        'shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold text-foreground',
         status === 'live' ? 'bg-success/15' : 'bg-warning/15',
       )}
     >

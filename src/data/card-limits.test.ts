@@ -10,12 +10,13 @@ import {
   CARD_LAYOUT,
   CARD_LIMITS,
   CARD_TAGS,
-  CARD_TITLE_PX,
   type CardColumns,
   cardTextProblems,
   cardTextWidths,
   lineCount,
+  SAFETY,
   textWidth,
+  titleWidth,
   visibleTagCount,
 } from '@/lib/card-text';
 import {
@@ -95,7 +96,8 @@ describe('cards of the grants', () => {
     '%s keeps its title and period to one line',
     (_, grant) => {
       const width = cardTextWidths(CARD_COLUMNS.funding).largeHeader;
-      expect(textWidth(grantTitle(grant), CARD_TITLE_PX)).toBeLessThan(width);
+      // One short line, whose width was measured: no extra margin
+      expect(titleWidth(grantTitle(grant))).toBeLessThan(width / SAFETY);
       expect(textWidth(grant.formattedDuration)).toBeLessThan(width);
     },
   );
@@ -153,7 +155,7 @@ describe('cards of the contributors', () => {
 
   it('fit every name on one line', () => {
     contributors.forEach(({ name }) =>
-      expect(textWidth(name, CARD_TITLE_PX), name).toBeLessThan(beside),
+      expect(titleWidth(name), name).toBeLessThan(beside),
     );
   });
 

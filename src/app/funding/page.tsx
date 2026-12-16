@@ -122,7 +122,7 @@ export default function FundingPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Search Input */}
-            <div className="relative flex-1 sm:w-72 sm:flex-initial">
+            <div className="relative flex-1 sm:w-80 sm:flex-initial">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 className="h-10 rounded-xl pl-9 pr-9"
@@ -195,7 +195,7 @@ function Stat({ value, label }: { value: number; label: string }) {
       <div className="text-xl font-bold tracking-tight sm:text-2xl">
         {value}
       </div>
-      <div className="mt-1 text-[11px] text-muted-foreground sm:text-xs">
+      <div className="mt-1 text-[12px] text-muted-foreground sm:text-xs">
         {label}
       </div>
     </div>

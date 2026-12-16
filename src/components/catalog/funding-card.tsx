@@ -43,7 +43,7 @@ function Acknowledgement({
           />
         </div>
       )}
-      <p className="text-xs leading-5 text-muted-foreground">{text}</p>
+      <p className="text-xs text-muted-foreground">{text}</p>
     </>
   );
 }

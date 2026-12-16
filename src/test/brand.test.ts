@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BRAND, tint, TINT_LEVELS } from '@/lib/brand';
+import { CARD_TEXT_PX, CARD_TITLE_PX } from '@/lib/card-text';
 import baseSeo from '@/seo/base-seo';
 import defaultTheme from 'tailwindcss/defaultTheme';
 import tailwindConfig from '../../tailwind.config';
@@ -586,6 +587,83 @@ describe('Brand font', () => {
     used.forEach((name) =>
       expect(loaded, `font-${name}`).toContain(weights[name]),
     );
+  });
+});
+
+// Lato's lower-case letters are shorter than those of most system fonts, so
+// the small text sizes are about 7 % larger than Tailwind's (README, "Brand")
+describe('Type scale', () => {
+  const { fontSize: sizes } = tailwindConfig.theme.extend;
+  const toPx = (rem: string) => parseFloat(rem) * 16;
+
+  it('tunes the text sizes up to lg to Lato and keeps the larger ones', () => {
+    // [font size, line height] in px, at the browser's default of 16 px
+    const px = Object.fromEntries(
+      Object.entries(sizes).map(([name, [size, { lineHeight }]]) => {
+        // rem, so that the sizes follow the visitor's browser settings
+        expect(size).toMatch(/^[\d.]+rem$/);
+        expect(lineHeight).toMatch(/^[\d.]+rem$/);
+        return [name, [toPx(size), toPx(lineHeight)]];
+      }),
+    );
+    expect(px).toEqual({
+      xs: [13, 18],
+      sm: [15, 22],
+      base: [17, 26],
+      lg: [19, 28],
+    });
+  });
+
+  it('measures the card texts and titles at their sizes', () => {
+    expect(CARD_TEXT_PX).toBe(toPx(sizes.sm[0]));
+    expect(CARD_TITLE_PX).toBe(toPx(sizes.lg[0]));
+  });
+
+  // Sizes written out in classes don't follow the scale: keep them few
+  it('allows only these small sizes outside the scale', () => {
+    const small = sources(src)
+      .flatMap((file) => [
+        ...readFileSync(file, 'utf8').matchAll(/text-\[([\d.]+)(px|rem)\]/g),
+      ])
+      .filter(([, size, unit]) => Number(size) * (unit === 'rem' ? 16 : 1) < 20)
+      .map(([name]) => name);
+    expect([...new Set(small)].sort()).toEqual([
+      'text-[0.85rem]', // small buttons, between xs and sm
+      'text-[11px]', // counts in the filter chips
+      'text-[12px]', // tags, badges and small labels
+    ]);
+  });
+
+  // The declarations of all rules for an element, so that a later rule that
+  // overrides an earlier one fails the tests too
+  const rules = (pattern: RegExp) =>
+    [...read('src/styles/globals.css').matchAll(pattern)]
+      .map(([, declarations]) => declarations)
+      .join('\n');
+
+  it('sets text without a size class at the size of text-base, with a line height that follows smaller sizes', () => {
+    const body = rules(/(?<=^|[\s,])body\s*{([^}]*)}/g);
+    expect(body.match(/font-size:/g)).toHaveLength(1);
+    expect(body).toContain(`font-size: ${sizes.base[0]};`);
+    // A fixed line height (as text-base sets) would be inherited by 12 px tags.
+    expect(body).not.toMatch(/line-height|@apply[^;]*text-/);
+  });
+
+  it('sets the cookie dialog at the size of text-base', () => {
+    const dialog = rules(/#cc-main\s*{([^}]*)}/g);
+    expect(dialog.match(/font-size:/g)).toHaveLength(1);
+    expect(dialog).toContain(`font-size: ${sizes.base[0]};`);
+  });
+
+  it('is stated in the README', () => {
+    const readme = read('README.md').replace(/ +/g, ' ');
+    Object.entries(sizes).forEach(([name, [size, { lineHeight }]]) => {
+      expect(readme).toMatch(
+        new RegExp(
+          `\\| \`text-${name}\` \\|.*\\| ${toPx(size)} / ${toPx(lineHeight)} px \\|`,
+        ),
+      );
+    });
   });
 });
 

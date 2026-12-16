@@ -54,8 +54,8 @@ Content lives in JSON files under [`src/data/`](src/data/):
 | `funding.json`     | [Funding](https://elixir-on.cloud/funding)                                                                      |
 
 In `contributor.json`, `roles` holds a contributor's affiliation and their
-roles. The affiliation is an ELIXIR Node (e.g. `ELIXIR Finland`, also `ELIXIR
-Hub` and `EMBL-EBI`), `Academic contributor`, `Industry contributor`,
+roles. The affiliation is an ELIXIR Node (for example `ELIXIR Finland`, also
+`ELIXIR Hub` and `EMBL-EBI`), `Academic contributor`, `Industry contributor`,
 `Freelancing contributor`, `OSS contributor` or `External contributor` (in any
 capitalisation); it is shown under the name, a Node with its flag, and sets
 the ELIXIR, OSS and External filters (External: all but the Nodes and OSS). A
@@ -222,16 +222,16 @@ load: the rows have room for one line of name and affiliation, two lines of
 tags and the buttons (`EQUAL_HEIGHT` in `card.tsx`). The tags that don't fit
 are behind the button "More..." (`visibleTagCount` in
 [`src/lib/card-text.ts`](src/lib/card-text.ts)); opening it makes the cards of
-that row taller. The list view shows and hides the same tags. On phones, with one column,
-each card is as high as its content.
+that row taller. The list view shows and hides the same tags. On phones, with
+one column, each card is as high as its content.
 
 The texts of Resource cards must fit their sections at common laptop widths
 (1366 and 1440 px, the same card widths as any window from about 1300 px; on
 tablets, cards are narrower and texts may take more lines):
 the subtitle (`tagline`) one line, the description (`blurb`) at most four
 lines, exactly three value propositions (`features`) of at most two lines
-each. As a rough guide, that is about 38 characters for a tagline on the
-Toolkit (three columns) and 65 on two-column cards. The data tests
+each. As a rough guide, that is about 36 characters for a tagline on the
+Toolkit (three columns) and 60 on two-column cards. The data tests
 (`src/data/card-limits.test.ts`) check the real widths: they add up the glyph
 widths of Lato ([`src/lib/lato-widths.json`](src/lib/lato-widths.json), written
 by [`scripts/lato-widths.py`](scripts/lato-widths.py) from the site's font
@@ -269,6 +269,24 @@ need no network and visitors' browsers don't contact Google. Tailwind's
 in-between weights map to the loaded ones: `font-medium` is regular,
 `font-semibold` bold and `font-extrabold` black (`fontWeight` in
 [`tailwind.config.ts`](tailwind.config.ts)).
+
+**Type scale:** Lato's lower-case letters are shorter than those of many
+system fonts at the same size (its x-height is only 0.51 em), so small text
+in Tailwind's sizes looks too small. The four small sizes are therefore about
+7 % larger (`fontSize` in [`tailwind.config.ts`](tailwind.config.ts)); headings
+from `text-xl` on keep Tailwind's sizes:
+
+| Class       | Used for                                          | Size / line height | Tailwind's default |
+| ----------- | ------------------------------------------------- | ------------------ | ------------------ |
+| `text-xs`   | captions, filter chips, footer notes              | 13 / 18 px         | 12 / 16 px         |
+| `text-sm`   | header and footer links, card texts, buttons      | 15 / 22 px         | 14 / 20 px         |
+| `text-base` | body text, mobile menu, cookie dialog (base size) | 17 / 26 px         | 16 / 24 px         |
+| `text-lg`   | lead paragraphs, card titles                      | 19 / 28 px         | 18 / 28 px         |
+
+Use these classes rather than sizes of your own. The few exceptions (12 px
+for tags, status badges and small labels, 11 px for the counts in filter
+chips, 0.85 rem for small buttons) are listed in `src/test/brand.test.ts`,
+which also pins the scale.
 
 **Code font:** Noto Sans Mono, the brand kit's font for code, commands and
 identifiers, regular and bold, Latin only, served from the repository like

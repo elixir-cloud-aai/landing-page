@@ -99,7 +99,7 @@ const Home: FC = () => {
 
       <main className="relative mx-auto flex min-h-screen flex-col px-4 py-6 sm:px-6 md:px-10 md:py-10 lg:px-16">
         <section className="flex flex-1">
-          <div className="grid w-full min-w-0 gap-12 p-5 sm:p-8 md:p-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:p-16 bg-card/85 border border-border rounded-[11px] dark:border-white/10 dark:bg-brand-royal-deep/70 dark:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.75)]">
+          <div className="grid w-full min-w-0 grid-cols-1 gap-12 p-5 sm:p-8 md:p-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:p-16 bg-card/85 border border-border rounded-[11px] dark:border-white/10 dark:bg-brand-royal-deep/70 dark:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.75)]">
             <ZoomIn>
               <div className="flex flex-col justify-center">
                 <div className="inline-flex w-fit items-center rounded-full border border-brand-teal/30 bg-brand-teal/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.3em] text-foreground shadow-sm dark:border-brand-teal/40 dark:bg-brand-teal/10">
@@ -107,7 +107,7 @@ const Home: FC = () => {
                 </div>
 
                 <div className="mt-8 space-y-6">
-                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                  <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                     A service of the ELIXIR Compute Platform · GA4GH Driver
                     Project
                   </p>
@@ -123,7 +123,7 @@ const Home: FC = () => {
                     </span>
                     <span className="block">{renderTextLoop()}</span>
                   </h1>
-                  <p className="max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
+                  <p className="max-w-2xl text-pretty text-base leading-8 text-muted-foreground md:text-lg">
                     Analyses travel to the data, wherever it lives – and its
                     owners stay in control.
                   </p>
