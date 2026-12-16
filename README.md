@@ -55,32 +55,47 @@ Content lives in JSON files under [`src/data/`](src/data/):
 
 In `contributor.json`, `roles` holds a contributor's affiliation and their
 roles. The affiliation is an ELIXIR Node (e.g. `ELIXIR Finland`, also `ELIXIR
-Hub` and `EMBL-EBI`), `OSS Contributor` or `External Contributor`; it is shown
-under the name, a Node with its flag, and sets the ELIXIR, OSS and External
-filters. A new Node needs its flag in `public/flags/` and an entry in
-`NODE_FLAGS` in [`src/lib/contributors.ts`](src/lib/contributors.ts), which
-also lists the leads (Lead filter and tag). Node names must match it exactly.
-All other entries, for example `GSoC '21 Contributor`, are roles; those with
-`GSoC` set the GSoC filter. `active: true` marks who contributes now (tag and
-filter "Active"); without it, nobody shows as active. The card's one tag list
-is "Active", "Lead", then the roles. Contributors are listed by name. Each
-card links `email`, `linkedin`, `github` and `orcid` as buttons, where set
-(`website` stays in the data, unshown). `orcid` is the full URL,
-`https://orcid.org/<iD>`; the tests check its format and check digit.
+Hub` and `EMBL-EBI`), `Academic contributor`, `Industry contributor`,
+`Freelancing contributor`, `OSS contributor` or `External contributor` (in any
+capitalisation); it is shown under the name, a Node with its flag, and sets
+the ELIXIR, OSS and External filters (External: all but the Nodes and OSS). A
+new Node needs its flag in `public/flags/` and an entry in `NODE_FLAGS` in
+[`src/lib/contributors.ts`](src/lib/contributors.ts), which also lists the
+leads (Lead filter and tag). Node names must match it exactly. All other
+entries, for example `GSoC '21 Contributor`, are roles; those with `GSoC` set
+the GSoC filter. `active: true` marks who contributes now (tag and filter
+"Active"); leave it out for everyone else. The card's one tag list is
+"Active", "Lead", then the roles; what doesn't fit two lines is behind the
+button "More...". Contributors are listed by name. Each card links `email`,
+`linkedin`, `github` and `orcid` as buttons, where set (`website` stays in the
+data, unshown). `orcid` is the full URL, `https://orcid.org/<iD>`; the tests
+check its format and check digit.
 
 The button of an ORCID iD shows ORCID's icon for [unauthenticated
 iDs][orcid-display], as our iDs come from a file and not from a sign-in with
 ORCID. The card departs from these guidelines in two points, for lack of
 space: the icon stands alone in a button, without the iD or a text, and
 "(unauthenticated)", which should follow the link, is only in the tooltip and
-the accessible name. The two files in `public/orcid/` are from the [ORCID
-Brand Library][orcid-library], unmodified (a test compares their checksums):
-black for light mode and white for dark mode, as the green icon has too little
-contrast on light backgrounds. Never change or recolour them. ORCID's [brand
-guidelines][orcid-brand] apply, and the terms shown on download in the library
-("for the sole intended use of advertising or promoting ORCID products only");
-the icons aren't covered by this repository's licence. ORCID™, the ORCID logo,
-and iD logo are trademarks of ORCID, Inc. and used herein with permission.
+the accessible name. ORCID's [brand guidelines][orcid-brand] apply, and the
+terms shown on download in the library ("for the sole intended use of
+advertising or promoting ORCID products only"); the icons aren't covered by
+this repository's licence. ORCID™, the ORCID logo, and iD logo are trademarks
+of ORCID, Inc. and used herein with permission.
+
+The logomarks on these buttons are the brands' own files, unmodified (a test
+compares their checksums): black for light mode, white for dark mode. Never
+change or recolour them, as each brand forbids it; the envelope, an icon of Lucide,
+takes the same black and white, so that the four look like one set.
+
+- LinkedIn (`public/linkedin/`, the "[in] Logo" ZIP of its
+  [downloads][linkedin-downloads]): the logo may be [blue, black or
+  white][linkedin-logo], also in a row of social media icons.
+- GitHub (`public/github/`, the ZIP of its [logo page][github-logo]): the
+  Invertocat should be [white or black][github-logo] and may be a social
+  button that links to a profile.
+- ORCID (`public/orcid/`, the [ORCID Brand Library][orcid-library]): green in
+  most cases, [black or white where contrast requires it][orcid-display]; the
+  green has less than 3:1 on paper.
 
 In `nodes.json`, `code` is the Node's country code (its flag in
 `public/flags/` and its anchor on the Testbed page, for example `#cz`). A Node
@@ -112,16 +127,17 @@ then on.
 In `funding.json`, `category` is the funding programme, `ELIXIR`, `Google
 Summer of Code` or `Horizon Europe`: the filter, the card's logo and, without
 a `title`, its heading. `title` is a short title of one line (for example
-`24-TECH-COMPUTE`), `project` the official title, `funder` the grant type (for
-example `ELIXIR Strategic Implementation Study`, starting with the programme)
-and `grantNumber` the funder's number or code; the last three are the card's
-details, and a missing number shows as a dash. Optional are `description` (at
-most four lines), `links` (official pages, each with `label` and `url`, https
-only) and `logo` (the project's own, for example ELIXIR-STEERS). `recipients`
-are people or organisations; people on the Contributors page get their photo
-from there. Dates are `YYYY-MM-DD`, `formattedDuration` is the same period in
-words (the tests compare them); grants are listed by end date (newest first),
-then start date (oldest first), then `project`.
+`2024-TECHNOLOGY-Compute`), `project` the official title, `funder` the grant
+type (for example `ELIXIR Strategic Implementation Study`, starting with the
+programme) and `grantNumber` the funder's number or code; the last three are
+the card's details, and a missing number shows as a dash. Optional are
+`description` (at most four lines), `links` (official pages, each with `label`
+and `url`, https only) and `logo` (the project's own, for example
+ELIXIR-STEERS). `recipients` are people or organisations; people on the
+Contributors page get their photo from there. Dates are `YYYY-MM-DD`,
+`formattedDuration` is the same period in words (the tests compare them);
+grants are listed by end date (newest first), then start date (oldest first),
+then `project`.
 
 `acknowledgement` is what the funder asks to be said, in its own words
 (`text`): take it from the funder's current rules or the grant agreement and
@@ -187,18 +203,27 @@ skipping it.
 Every card ends with the buttons: links on the left, then "Contact", and the
 main action on the right. They have an icon and a text, except on
 contributors' cards, where four with text don't fit on one line: there they
-are logomarks of 44 px, with the text on hover and keyboard focus (touch
-screens show the logomarks alone). Every card but a contributor's has a
-contact section before them: people under a role label (Maintainer, Editor,
-Service owner, Node liaison, Provider liaison, Recipient), or "External" where
-the data names nobody (products outside our GitHub organisation, standards of
-others). "Contact" writes to the person of the contact section; without an
-`email` in the data, there is no such button, and recipients of grants never
-have one. Tags (with a search box and filters) are only for listings that can
-grow long: Toolkit products, AAAI standards and contributors; grants have
-filters but no tags, which would repeat the details. The operator of a core
-service is the Node it names in `nodes` (exactly one), shown as on the Node
-cards.
+are black or white logomarks of 44 px, with the text on hover and keyboard
+focus (touch screens show the logomarks alone). Every card but a contributor's
+has a contact section before them: people under a role label (Maintainer,
+Editor, Service owner, Node liaison, Provider liaison, Recipient), or
+"External" where the data names nobody (products outside our GitHub
+organisation, standards of others). "Contact" writes to the person of the
+contact section; without an `email` in the data, there is no such button, and
+recipients of grants never have one. Tags (with a search box and filters) are
+only for listings that can grow long: Toolkit products, AAAI standards and
+contributors; grants have filters but no tags, which would repeat the details.
+The operator of a core service is the Node it names in `nodes` (exactly one),
+shown as on the Node cards.
+
+Where the grid has several columns, all cards of people have the same height,
+whatever their tags and buttons, so that nothing moves while more of them
+load: the rows have room for one line of name and affiliation, two lines of
+tags and the buttons (`EQUAL_HEIGHT` in `card.tsx`). The tags that don't fit
+are behind the button "More..." (`visibleTagCount` in
+[`src/lib/card-text.ts`](src/lib/card-text.ts)), in the list view as well;
+opening it makes the cards of that row taller. On phones, with one column,
+each card is as high as its content.
 
 The texts of Resource cards must fit their sections at common laptop widths
 (1366 and 1440 px, the same card widths as any window from about 1300 px; on
@@ -574,6 +599,9 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [contributors]: https://elixir-on.cloud/contributors
 [elixir-brand]: https://elixir-europe.org/sites/default/files/documents/elixir-brand-guidelines-2025.pdf
 [ga4gh-driver-project]: https://www.ga4gh.org/driver_project/elixir-cloud-and-aai/
+[github-logo]: https://brand.github.com/foundations/logo
+[linkedin-downloads]: https://brand.linkedin.com/downloads
+[linkedin-logo]: https://brand.linkedin.com/in-logo
 [orcid-brand]: https://info.orcid.org/brand-guidelines/
 [orcid-display]: https://info.orcid.org/documentation/integration-guide/orcid-id-display-guidelines/
 [orcid-library]: https://orcid.filecamp.com/s/o/LdPTOOrMoSrjElD5/OJjCdaqbG7Jdu0ga
