@@ -428,6 +428,18 @@ describe('contributor.json', () => {
     expect(without).toEqual([]);
   });
 
+  // Personal file links don't belong in a public repository: photos go into
+  // public/contributors. Names only, so that the test log doesn't show a link.
+  it('has no links to private file storage', () => {
+    // Hosts in URLs only: an email address at icloud.com is fine
+    const storage =
+      /\/\/([\w-]+\.)*((drive|docs|photos|drive\.usercontent)\.google|googleusercontent|dropbox|dropboxusercontent|onedrive\.live|sharepoint|icloud)\.com\b|\/\/(photos\.app\.goo\.gl|1drv\.ms)\b/i;
+    const linking = contributors
+      .filter((c) => storage.test(JSON.stringify(c)))
+      .map((c) => c.name);
+    expect(linking).toEqual([]);
+  });
+
   it("shows Pavel Nikonorov's image and JAN DIGITRUST links", () => {
     const pavel = contributors.find((c) => c.name === 'Pavel Nikonorov')!;
     expect(pavel.image).toBe('/contributors/pavel_nikonorov.jpg');
