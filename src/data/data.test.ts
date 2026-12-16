@@ -428,6 +428,17 @@ describe('contributor.json', () => {
     expect(without).toEqual([]);
   });
 
+  // Personal file links don't belong in a public repository: photos go into
+  // public/contributors. Names only, so that the test log doesn't show a link.
+  it('has no links to private file storage', () => {
+    const storage =
+      /\b(drive|docs|photos)\.google\.com|\bdropbox(usercontent)?\.com|\b(1drv\.ms|onedrive\.live\.com)|\.sharepoint\.com|\bicloud\.com/i;
+    const linking = contributors
+      .filter((c) => storage.test(JSON.stringify(c)))
+      .map((c) => c.name);
+    expect(linking).toEqual([]);
+  });
+
   it("shows Pavel Nikonorov's image and JAN DIGITRUST links", () => {
     const pavel = contributors.find((c) => c.name === 'Pavel Nikonorov')!;
     expect(pavel.image).toBe('/contributors/pavel_nikonorov.jpg');
