@@ -624,19 +624,24 @@ describe('Type scale', () => {
     ]);
   });
 
+  // The declarations of all rules for an element, so that a later rule that
+  // overrides an earlier one fails the tests too
+  const rules = (pattern: RegExp) =>
+    [...read('src/styles/globals.css').matchAll(pattern)]
+      .map(([, declarations]) => declarations)
+      .join('\n');
+
   it('sets text without a size class at the size of text-base, with a line height that follows smaller sizes', () => {
-    const body = /\n  body\s*{([^}]*)}/.exec(
-      read('src/styles/globals.css'),
-    )![1];
+    const body = rules(/(?<=^|[\s,])body\s*{([^}]*)}/g);
+    expect(body.match(/font-size:/g)).toHaveLength(1);
     expect(body).toContain(`font-size: ${sizes.base[0]};`);
     // A fixed line height (as text-base sets) would be inherited by 12 px tags.
     expect(body).not.toMatch(/line-height|@apply[^;]*text-/);
   });
 
   it('sets the cookie dialog at the size of text-base', () => {
-    const dialog = /html #cc-main\s*{([^}]*)}/.exec(
-      read('src/styles/globals.css'),
-    )![1];
+    const dialog = rules(/#cc-main\s*{([^}]*)}/g);
+    expect(dialog.match(/font-size:/g)).toHaveLength(1);
     expect(dialog).toContain(`font-size: ${sizes.base[0]};`);
   });
 
