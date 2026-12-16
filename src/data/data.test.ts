@@ -42,6 +42,24 @@ const expectHttpsOrNull = (url: string | null | undefined) => {
   expect(parsed.hostname, url).toMatch(/^[^.]+(\.[^.]+)+$/);
 };
 
+const sha256 = (path: string) =>
+  createHash('sha256').update(readFileSync(path)).digest('hex');
+
+// An ORCID iD as a URL, with its check digit (ISO 7064 MOD 11-2)
+const isOrcidUrl = (url: string) => {
+  const iD = /^https:\/\/orcid\.org\/((?:\d{4}-){3}\d{3}[\dX])$/.exec(url)?.[1];
+  if (!iD) {
+    return false;
+  }
+  const digits = iD.replaceAll('-', '');
+  const sum = [...digits.slice(0, -1)].reduce(
+    (total, digit) => (total + Number(digit)) * 2,
+    0,
+  );
+  const check = (12 - (sum % 11)) % 11;
+  return digits.at(-1) === (check === 10 ? 'X' : String(check));
+};
+
 const expectImageExists = (owner: Owner | null) => {
   if (owner?.image) {
     expect(publicFile(owner.image), owner.image).toBe(true);
@@ -210,8 +228,7 @@ describe('funding.json', () => {
   // unmodified: its SHA-256 (the "Funded by the European Union" PNG,
   // English, positive, of the Commission's download centre)
   it('serves the official EU emblem, unmodified', () => {
-    const file = readFileSync(join(process.cwd(), 'public', EU_EMBLEM.src));
-    expect(createHash('sha256').update(file).digest('hex')).toBe(
+    expect(sha256(join(process.cwd(), 'public', EU_EMBLEM.src))).toBe(
       'd075e964f944e97fbc543ef883415da8397a1fe148c324724612109dc7735375',
     );
   });
@@ -249,6 +266,29 @@ describe('contributor.json', () => {
       expectHttpsOrNull(c.linkedin);
       expectHttpsOrNull(c.website);
     });
+  });
+
+  // The full URL, as ORCID asks for it, with a valid check digit (the last
+  // character, ISO 7064 MOD 11-2), so that a typo doesn't link a stranger
+  it('gives ORCID iDs as https://orcid.org/<iD>', () => {
+    const invalid = contributors
+      .map((c) => c.orcid)
+      .filter((orcid) => orcid != null && !isOrcidUrl(orcid));
+    expect(invalid).toEqual([]);
+  });
+
+  it.each([
+    ['https://orcid.org/0000-0002-1825-0097', true],
+    // Check digit X, which stands for 10
+    ['https://orcid.org/0000-0002-1694-233X', true],
+    ['https://orcid.org/0000-0002-1825-0098', false],
+    ['0000-0002-1825-0097', false],
+    ['http://orcid.org/0000-0002-1825-0097', false],
+    ['https://orcid.org/0000000218250097', false],
+    ['https://orcid.org/0000-0002-1825-0097/', false],
+    ['', false],
+  ])('checks the ORCID iD "%s": %s', (url, valid) => {
+    expect(isOrcidUrl(url)).toBe(valid);
   });
 
   it('only references images that exist', () => {
