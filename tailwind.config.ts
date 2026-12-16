@@ -87,7 +87,8 @@ const config = {
       // (its x-height is only 0.51 em), so the sizes of small text are
       // about 7 % larger than Tailwind's (12, 14, 16 and 18 px); headings
       // from `text-xl` keep Tailwind's sizes. Keep in step with CARD_TEXT_PX
-      // in src/lib/card-text.ts and the cookie dialog in globals.css.
+      // and CARD_TITLE_PX in src/lib/card-text.ts and the cookie dialog in
+      // globals.css.
       fontSize: {
         xs: ['0.8125rem', { lineHeight: '1.125rem' }], // 13 / 18 px
         sm: ['0.9375rem', { lineHeight: '1.375rem' }], // 15 / 22 px

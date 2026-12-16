@@ -218,7 +218,7 @@ describe('funding.json', () => {
   // Title and dates of the two studies as in their project plans
   it('lists the container grants once each', () => {
     const containers = funding.filter(
-      (grant) => grant.title === 'Container Orchestration',
+      (grant) => grant.funder === 'ELIXIR Strategic Implementation Study',
     );
     expect(
       containers.map(({ title, project, startDate, endDate }) => [
@@ -229,13 +229,13 @@ describe('funding.json', () => {
       ]),
     ).toEqual([
       [
-        'Container Orchestration',
+        'Container Services',
         'Making container services integratable, sustainable and widely used',
         '2021-06-01',
         '2023-05-31',
       ],
       [
-        'Container Orchestration',
+        'Reproducible Containers',
         'Deploying Reproducible Containers and Workflows Across Cloud Environments',
         '2019-06-01',
         '2021-05-31',

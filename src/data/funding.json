@@ -220,7 +220,7 @@
   },
   {
     "id": "12",
-    "title": "Container Orchestration",
+    "title": "Container Services",
     "project": "Making container services integratable, sustainable and widely used",
     "funder": "ELIXIR Strategic Implementation Study",
     "description": "Builds on the first containers study to help the wider ELIXIR community adopt and deploy its protocols and services at scale, and to plan how they are sustained.",
@@ -340,7 +340,7 @@
   },
   {
     "id": "19",
-    "title": "Container Orchestration",
+    "title": "Reproducible Containers",
     "project": "Deploying Reproducible Containers and Workflows Across Cloud Environments",
     "funder": "ELIXIR Strategic Implementation Study",
     "description": "Brought together expertise of the Compute and Tools Platforms to establish ELIXIR-wide standards, protocols and processes for orchestrating containerised applications.",
