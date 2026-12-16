@@ -1,7 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { checkFilterIds, filterId, matchesAny } from '@/lib/filters';
+import { useMemo } from 'react';
+import {
+  checkFilterIds,
+  filterId,
+  listingKey,
+  matchesAny,
+} from '@/lib/filters';
 import {
   CLOUD_NATIVE,
   OWN_PRODUCTS,
@@ -10,12 +15,12 @@ import {
   sortProducts,
 } from '@/lib/products';
 import { CARD_COLUMNS } from '@/lib/card-text';
+import { useHistoryState } from '@/lib/use-history-state';
 import { useUrlFilters } from '@/lib/use-url-filters';
 import {
   ButtonBar,
   Card,
   CardDescription,
-  CardGrid,
   CardTags,
   CodeButton,
   ContactSection,
@@ -24,6 +29,7 @@ import {
   Tag,
   ValuePoints,
 } from './card';
+import { LoadOnScroll } from './load-on-scroll';
 import { EmptyState, FilterBar, matchesQuery } from './shared';
 import type { Product } from './types';
 
@@ -77,7 +83,7 @@ export function ProductCatalog({
   products: Product[];
 }) {
   const products = useMemo(() => sortProducts(unsorted), [unsorted]);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useHistoryState('query', '');
 
   // Whose products and cloud native first, then the standards, the most
   // common first
@@ -125,20 +131,23 @@ export function ProductCatalog({
         resultCount={filtered.length}
         selected={selected}
       />
-      {filtered.length ? (
-        <CardGrid columns={CARD_COLUMNS.products}>
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </CardGrid>
-      ) : (
-        <EmptyState
-          onReset={() => {
-            setQuery('');
-            clear();
-          }}
-        />
-      )}
+      <LoadOnScroll
+        columns={CARD_COLUMNS.products}
+        empty={
+          <EmptyState
+            onReset={() => {
+              setQuery('');
+              clear();
+            }}
+          />
+        }
+        noun="products"
+        resetKey={listingKey(query, selected)}
+      >
+        {filtered.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </LoadOnScroll>
     </>
   );
 }
