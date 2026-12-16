@@ -432,7 +432,7 @@ describe('contributor.json', () => {
   // public/contributors. Names only, so that the test log doesn't show a link.
   it('has no links to private file storage', () => {
     const storage =
-      /\b(drive|docs|photos)\.google\.com|\bdropbox(usercontent)?\.com|\b(1drv\.ms|onedrive\.live\.com)|\.sharepoint\.com|\bicloud\.com/i;
+      /\b(drive|docs|photos)\.google\.com|\bphotos\.app\.goo\.gl|\.googleusercontent\.com|\bdropbox(usercontent)?\.com|\b(1drv\.ms|onedrive\.live\.com)|\.sharepoint\.com|\bicloud\.com/i;
     const linking = contributors
       .filter((c) => storage.test(JSON.stringify(c)))
       .map((c) => c.name);
