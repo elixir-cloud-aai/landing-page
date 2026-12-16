@@ -32,6 +32,7 @@
   },
   {
     "name": "Alex Kanitz",
+    "active": true,
     "image": "/contributors/alex_kanitz.jpg",
     "lat": 47.3769,
     "lng": 8.5417,
@@ -42,10 +43,12 @@
     ],
     "email": "[alexander.kanitz@alumni.ethz.ch](mailto:alexander.kanitz@alumni.ethz.ch)",
     "github": "https://github.com/uniqueg",
-    "linkedin": "https://www.linkedin.com/in/alexanderkanitz/"
+    "linkedin": "https://www.linkedin.com/in/alexanderkanitz/",
+    "orcid": "https://orcid.org/0000-0002-3468-0652"
   },
   {
     "name": "Álvaro González Álvarez",
+    "active": true,
     "image": "/contributors/alvaro_gonzalez.jpg",
     "lat": 60.1699,
     "lng": 24.9384,
@@ -63,6 +66,7 @@
   },
   {
     "name": "Anurag Gupta",
+    "active": true,
     "image": "/contributors/anurag_gupta.jpg",
     "lat": 28.6139,
     "lng": 77.209,
@@ -108,7 +112,8 @@
     "lng": 7.5886,
     "roles": ["ELIXIR Switzerland"],
     "email": "[christina.herrmann@unibas.ch](mailto:christina.herrmann@unibas.ch)",
-    "github": "https://github.com/ninsch3000"
+    "github": "https://github.com/ninsch3000",
+    "orcid": "https://orcid.org/0000-0003-1649-3463"
   },
   {
     "name": "Dominik František Bučík",
@@ -122,7 +127,8 @@
     ],
     "email": "[bucik@ics.muni.cz](mailto:bucik@ics.muni.cz)",
     "github": "https://github.com/dBucik",
-    "linkedin": "https://www.linkedin.com/in/dominik-frantisek-bucik/"
+    "linkedin": "https://www.linkedin.com/in/dominik-frantisek-bucik/",
+    "orcid": "https://orcid.org/0000-0001-8552-349X"
   },
   {
     "name": "Gavin Farrell",
@@ -135,20 +141,24 @@
       "ELIXIR Data Platform: Officer"
     ],
     "email": "[gavin.farrell@elixir-europe.org](mailto:gavin.farrell@elixir-europe.org)",
-    "linkedin": "https://www.linkedin.com/in/gavin-farrell97/"
+    "linkedin": "https://www.linkedin.com/in/gavin-farrell97/",
+    "orcid": "https://orcid.org/0000-0001-5166-8551"
   },
   {
     "name": "Harald Wagener",
+    "active": true,
     "image": "/contributors/harald_wagener.jpg",
     "lat": 52.52,
     "lng": 13.405,
     "roles": ["ELIXIR Germany", "ELIXIR Compute Platform: Lead"],
     "email": "[harald.wagener@bih-charite.de](mailto:harald.wagener@bih-charite.de)",
     "github": "https://github.com/oliof",
-    "website": "https://haraldwagener.com/"
+    "website": "https://haraldwagener.com/",
+    "orcid": "https://orcid.org/0000-0003-1073-4991"
   },
   {
     "name": "Ivar Janmaat",
+    "active": true,
     "image": null,
     "lat": 52.3676,
     "lng": 4.9041,
@@ -156,6 +166,7 @@
   },
   {
     "name": "Javed Habib",
+    "active": true,
     "image": null,
     "lat": 28.6139,
     "lng": 77.209,
@@ -170,6 +181,7 @@
   },
   {
     "name": "Jemal Tahir",
+    "active": true,
     "image": null,
     "lat": 60.1699,
     "lng": 24.9384,
@@ -180,6 +192,7 @@
   },
   {
     "name": "Jonathan Tedds",
+    "active": true,
     "image": "/contributors/jonathan_tedds.jpg",
     "lat": 51.5074,
     "lng": -0.1278,
@@ -187,28 +200,32 @@
       "ELIXIR Hub",
       "ELIXIR Compute Platform: Coordinator",
       "ELIXIR Tools Platform: Coordinator",
-      "ELIXIR EOSC CoordinatorMore..."
+      "ELIXIR EOSC Coordinator"
     ],
     "email": "[jonathan.tedds@elixir-europe.org](mailto:jonathan.tedds@elixir-europe.org)",
     "github": "https://github.com/jtedds",
-    "linkedin": "https://www.linkedin.com/in/jtedds/"
+    "linkedin": "https://www.linkedin.com/in/jtedds/",
+    "orcid": "https://orcid.org/0000-0003-2829-4584"
   },
   {
     "name": "Joris Vankerschaver",
     "image": "/contributors/joris_vankerschaver.jpg",
     "lat": 50.8503,
     "lng": 4.3517,
-    "roles": ["External Contributor"]
+    "roles": ["External Contributor"],
+    "orcid": "https://orcid.org/0000-0002-5813-5659"
   },
   {
     "name": "Juha Törnroos",
+    "active": true,
     "image": null,
     "lat": 60.1699,
     "lng": 24.9384,
     "roles": ["ELIXIR Finland", "ELIXIR Compute Platform: Lead"],
     "email": "[juha.tornroos@csc.fi](mailto:juha.tornroos@csc.fi)",
     "github": "https://github.com/juhtornr",
-    "linkedin": "https://es.linkedin.com/in/juha-t%C3%B6rnroos-1b6ba766"
+    "linkedin": "https://es.linkedin.com/in/juha-t%C3%B6rnroos-1b6ba766",
+    "orcid": "https://orcid.org/0000-0001-9216-0455"
   },
   {
     "name": "Justin Clark-Casey",
@@ -261,7 +278,8 @@
     "roles": ["ELIXIR Greece"],
     "email": "[konstantinos.zagganas@gmail.com](mailto:konstantinos.zagganas@gmail.com)",
     "github": "https://github.com/zagganas",
-    "linkedin": "https://www.linkedin.com/in/kostis-zagganas/"
+    "linkedin": "https://www.linkedin.com/in/kostis-zagganas/",
+    "orcid": "https://orcid.org/0000-0001-9148-4984"
   },
   {
     "name": "Lakshya Garg",
@@ -288,6 +306,7 @@
   },
   {
     "name": "Ludek Matyska",
+    "active": true,
     "image": null,
     "lat": 49.1951,
     "lng": 16.6068,
@@ -295,13 +314,15 @@
   },
   {
     "name": "Lukáš Hejtmánek",
+    "active": true,
     "image": "/contributors/lukas_hejtmanek.jpg",
     "lat": 49.1951,
     "lng": 16.6068,
     "roles": ["ELIXIR Czech Republic"],
     "email": "[xhejtman@ics.muni.cz](mailto:xhejtman@ics.muni.cz)",
     "github": "https://github.com/xhejtman",
-    "website": "https://is.muni.cz/osoba/xhejtman"
+    "website": "https://is.muni.cz/osoba/xhejtman",
+    "orcid": "https://orcid.org/0000-0002-2078-8638"
   },
   {
     "name": "Manthos Pitoulias",
@@ -315,7 +336,8 @@
     ],
     "email": "[manthos.pitoulias@elixir-europe.org](mailto:manthos.pitoulias@elixir-europe.org)",
     "github": "https://github.com/mattpito",
-    "linkedin": "https://www.linkedin.com/in/manthospitoulias/"
+    "linkedin": "https://www.linkedin.com/in/manthospitoulias/",
+    "orcid": "https://orcid.org/0000-0002-9814-0604"
   },
   {
     "name": "Marius Dieckmann",
@@ -326,23 +348,27 @@
   },
   {
     "name": "Martin Kuba",
+    "active": true,
     "image": "/contributors/martin_kuba.jpg",
     "lat": 49.1951,
     "lng": 16.6068,
     "roles": ["ELIXIR Czech Republic", "GA4GH Driver Project Champion"],
     "email": "[makub@ics.muni.cz](mailto:makub@ics.muni.cz)",
     "github": "https://github.com/martin-kuba",
-    "linkedin": "https://www.linkedin.com/in/martin-kuba-9637a0"
+    "linkedin": "https://www.linkedin.com/in/martin-kuba-9637a0",
+    "orcid": "https://orcid.org/0000-0002-0305-7446"
   },
   {
     "name": "Michael R. Crusoe",
+    "active": true,
     "image": "/contributors/michael_crusoe.jpg",
     "lat": 52.52,
     "lng": 13.405,
     "roles": ["ELIXIR Germany", "ELIXIR Compute Platform: WP5 Lead"],
     "email": "[michael.crusoe@vu.nl](mailto:michael.crusoe@vu.nl)",
     "github": "https://github.com/mr-c",
-    "linkedin": "https://www.linkedin.com/in/biocrusoe/"
+    "linkedin": "https://www.linkedin.com/in/biocrusoe/",
+    "orcid": "https://orcid.org/0000-0002-2961-9670"
   },
   {
     "name": "Mikael Linden",
@@ -358,7 +384,8 @@
     "lng": 16.6068,
     "roles": ["ELIXIR Czech Republic"],
     "email": "[milan.danecek@cesnet.cz](mailto:milan.danecek@cesnet.cz)",
-    "github": "https://github.com/milkydan"
+    "github": "https://github.com/milkydan",
+    "orcid": "https://orcid.org/0000-0003-4927-5366"
   },
   {
     "name": "Nidhi",
@@ -372,6 +399,7 @@
   },
   {
     "name": "Nils Hoffmann",
+    "active": true,
     "image": null,
     "lat": 50.9413,
     "lng": 6.9583,
@@ -381,17 +409,20 @@
       "ELIXIR Interop Platform: Coordinator DE"
     ],
     "email": "[n.hoffmann@fz-juelich.de](mailto:n.hoffmann@fz-juelich.de)",
-    "github": "https://github.com/nilshoffmann"
+    "github": "https://github.com/nilshoffmann",
+    "orcid": "https://orcid.org/0000-0002-6540-6875"
   },
   {
     "name": "Pavel Nikonorov",
+    "active": true,
     "image": "/contributors/pavel_nikonorov.jpg",
     "lat": 50.8503,
     "lng": 4.3517,
     "roles": ["External Contributor"],
     "email": "[pavel@jandigitrust.org](mailto:pavel@jandigitrust.org)",
     "linkedin": "https://www.linkedin.com/in/pavelnikonorov",
-    "website": "https://www.jandigitrust.org/"
+    "website": "https://www.jandigitrust.org/",
+    "orcid": "https://orcid.org/0000-0002-8471-2069"
   },
   {
     "name": "Philip R. Kensche",
@@ -422,6 +453,7 @@
   },
   {
     "name": "Salihu Baba-Saliu",
+    "active": true,
     "image": "/contributors/salihu_baba-saliu.jpg",
     "lat": 9.0765,
     "lng": 7.3986,
@@ -443,9 +475,9 @@
   {
     "name": "Shubham Kapoor",
     "image": "/contributors/shubham_kapoor.jpg",
-    "lat": 60.1699,
-    "lng": 24.9384,
-    "roles": ["ELIXIR Finland"],
+    "lat": 47.3769,
+    "lng": 8.5417,
+    "roles": ["ELIXIR Switzerland"],
     "email": "[shubham.kapoor@sib.swiss](mailto:shubham.kapoor@sib.swiss)"
   },
   {
@@ -467,7 +499,8 @@
     "email": "[soiland-reyes@manchester.ac.uk](mailto:soiland-reyes@manchester.ac.uk)",
     "github": "https://github.com/stain/",
     "linkedin": "https://www.linkedin.com/in/stain/",
-    "website": null
+    "website": null,
+    "orcid": "https://orcid.org/0000-0001-9842-9718"
   },
   {
     "name": "Susheel Varma",
@@ -478,7 +511,8 @@
     "email": "[susheel.varma@gmail.com](mailto:susheel.varma@gmail.com)",
     "github": "https://github.com/susheel",
     "linkedin": "https://www.linkedin.com/in/susheelvarma/",
-    "website": "https://susheelvarma.com"
+    "website": "https://susheelvarma.com",
+    "orcid": "https://orcid.org/0000-0003-1687-2754"
   },
   {
     "name": "Suyash Gupta",
@@ -488,17 +522,20 @@
     "roles": ["OSS Contributor", "GSoC '22 Contributor"],
     "email": "[sgalpha01@gmail.com](mailto:sgalpha01@gmail.com)",
     "github": "https://github.com/sgalpha01",
-    "linkedin": "https://www.linkedin.com/in/sgalpha01/"
+    "linkedin": "https://www.linkedin.com/in/sgalpha01/",
+    "orcid": "https://orcid.org/0000-0001-9995-1858"
   },
   {
     "name": "Sven Twardziok",
+    "active": true,
     "image": "/contributors/sven_twardziok.jpg",
     "lat": 52.52,
     "lng": 13.405,
     "roles": ["ELIXIR Germany", "ELIXIR Compute Platform: WP3 Lead"],
     "email": "[sven.twardziok@bih-charite.de](mailto:sven.twardziok@bih-charite.de)",
     "github": "https://github.com/svedziok",
-    "linkedin": "https://www.linkedin.com/in/sven-twardziok-0bb538a0/"
+    "linkedin": "https://www.linkedin.com/in/sven-twardziok-0bb538a0/",
+    "orcid": "https://orcid.org/0000-0002-0326-5704"
   },
   {
     "name": "Tanya Kumari",
@@ -520,6 +557,7 @@
   },
   {
     "name": "Thanasis Vergoulis",
+    "active": true,
     "image": "/contributors/thanasis_vergoulis.jpg",
     "lat": 38.0,
     "lng": 23.75,
@@ -527,25 +565,30 @@
     "email": "[vergoulis@athenarc.gr](mailto:vergoulis@athenarc.gr)",
     "github": "https://github.com/vergoulis",
     "linkedin": "https://www.linkedin.com/in/thanasis-vergoulis-863b8152",
-    "website": null
+    "website": null,
+    "orcid": "https://orcid.org/0000-0003-0555-4128"
   },
   {
     "name": "Tommi Nyrönen",
+    "active": true,
     "image": "/contributors/tommi_nyronen.jpg",
     "lat": 60.1699,
     "lng": 24.9384,
     "roles": ["ELIXIR Finland", "ELIXIR Head of Node"],
     "email": "[nyronen@csc.fi](mailto:nyronen@csc.fi)",
     "github": "https://github.com/nyronen",
-    "linkedin": "https://www.linkedin.com/in/nyronen"
+    "linkedin": "https://www.linkedin.com/in/nyronen",
+    "orcid": "https://orcid.org/0000-0002-5569-5183"
   },
   {
     "name": "Valentin Schneider-Lunitz",
+    "active": true,
     "image": null,
     "lat": 52.52,
     "lng": 13.405,
     "roles": ["ELIXIR Germany"],
-    "email": "[valentin.schneider-lunitz@bih-charite.de](mailto:valentin.schneider-lunitz@bih-charite.de)"
+    "email": "[valentin.schneider-lunitz@bih-charite.de](mailto:valentin.schneider-lunitz@bih-charite.de)",
+    "orcid": "https://orcid.org/0000-0002-3980-3789"
   },
   {
     "name": "Vani Singh",
@@ -562,7 +605,8 @@
     "lat": 49.1951,
     "lng": 16.6068,
     "roles": ["ELIXIR Czech Republic", "ELIXIR Compute Platform: WP4 Lead"],
-    "email": "[spisakova@ics.muni.cz](mailto:spisakova@ics.muni.cz)"
+    "email": "[spisakova@ics.muni.cz](mailto:spisakova@ics.muni.cz)",
+    "orcid": "https://orcid.org/0000-0001-5204-1478"
   },
   {
     "name": "Vincent Emonet",
@@ -573,7 +617,8 @@
     "email": "[vincent.emonet@gmail.com](mailto:vincent.emonet@gmail.com)",
     "github": "https://github.com/vemonet",
     "linkedin": "https://www.linkedin.com/in/vincent-emonet/",
-    "website": "https://vemonet.github.io/"
+    "website": "https://vemonet.github.io/",
+    "orcid": "https://orcid.org/0000-0002-1501-1082"
   },
   {
     "name": "Vipul Chhabra",
@@ -584,7 +629,8 @@
     "email": "[vipulchhabraiiit@gmail.com](mailto:vipulchhabraiiit@gmail.com)",
     "github": "https://github.com/vipulchhabra99",
     "linkedin": "https://www.linkedin.com/in/vipul-chhabra/",
-    "website": "https://vipulchhabra.netlify.app/"
+    "website": "https://vipulchhabra.netlify.app/",
+    "orcid": "https://orcid.org/0000-0002-6985-3517"
   },
   {
     "name": "Kushagra Nagori",
@@ -602,6 +648,7 @@
   },
   {
     "name": "Mirela Minkova",
+    "active": true,
     "image": null,
     "imageSource": "https://drive.google.com/open?id=1JFAJ5EJ0AKF0OgP-VtJ0qK8E2v12eXgp",
     "lat": 52.3667,
@@ -614,6 +661,7 @@
   },
   {
     "name": "Gopi Kishan",
+    "active": true,
     "image": null,
     "imageSource": "https://drive.google.com/open?id=1biHq_S94khXwR368oOo3r5XzHgCGuAzk",
     "lat": null,
@@ -625,6 +673,7 @@
   },
   {
     "name": "Revaa Rathore",
+    "active": true,
     "image": null,
     "imageSource": "https://drive.google.com/file/d/1e_moPZz42fiWl8Isd6mLF9Ujg2drVhhY/view?usp=sharing",
     "lat": null,
@@ -636,11 +685,12 @@
   },
   {
     "name": "Keshav Dayal",
+    "active": true,
     "image": null,
     "imageSource": "https://drive.google.com/open?id=10IWQ8IEqOedCF4x0I6fQ7oZ5GiDy4ApX",
     "lat": null,
     "lng": null,
-    "roles": ["ELIXIR Switzerland", "OSS Contributor"],
+    "roles": ["OSS Contributor"],
     "email": "keshxvdayal@gmail.com",
     "orcid": "https://orcid.org/0009-0008-2594-0548",
     "linkedin": "https://www.linkedin.com/in/keshav-dayal/",
@@ -649,6 +699,7 @@
   },
   {
     "name": "Chitransh Verma",
+    "active": true,
     "image": null,
     "lat": null,
     "lng": null,

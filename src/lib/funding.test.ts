@@ -8,6 +8,7 @@ import {
   grants,
   grantTitle,
   GSOC,
+  HORIZON_EUROPE,
   type Programme,
   recipientLabel,
   recipients,
@@ -97,15 +98,36 @@ describe('checkGrants', () => {
     expect(checkGrants(grants)).toBe(grants);
   });
 
-  it('rejects a link that is not https', () => {
+  it.each([
+    'javascript:alert(1)',
+    'http://example.org/',
+    'https://',
+    'https:example.org',
+    '/funding',
+  ])('rejects the link %s, which is not a full https URL', (url) => {
     expect(() =>
       checkGrants([
         {
           ...grant('a', '2020-01-01', '2021-01-01'),
-          links: [{ label: 'Page', url: 'javascript:alert(1)' }],
+          links: [{ label: 'Page', url }],
         },
       ]),
     ).toThrow('The grant "a" has a link that is not https: "Page"');
+  });
+
+  it.each([
+    undefined,
+    { text: 'Funded by the European Union.' },
+    { euEmblem: true, text: ' ' },
+  ])('rejects a Horizon Europe grant with acknowledgement %j', (ack) => {
+    expect(() =>
+      checkGrants([
+        {
+          ...grant('a', '2020-01-01', '2021-01-01', HORIZON_EUROPE),
+          acknowledgement: ack,
+        },
+      ]),
+    ).toThrow('The Horizon Europe grant "a" needs the EU emblem and a text');
   });
 });
 

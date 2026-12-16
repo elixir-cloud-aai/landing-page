@@ -39,7 +39,7 @@ function ProductCard({ product }: { product: Product }) {
       <ResourceHeader
         badge={
           product.status && (
-            <span className="rounded-full bg-warning/15 px-2 py-0.5 text-[11px] font-medium text-foreground">
+            <span className="rounded-full bg-warning/15 px-2 py-0.5 text-[12px] font-medium text-foreground">
               {product.status.split(';')[0]}
             </span>
           )

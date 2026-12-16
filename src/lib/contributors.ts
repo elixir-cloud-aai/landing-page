@@ -1,8 +1,8 @@
 import contributorData from '@/data/contributor.json';
 
 // A person on the Contributors page. `roles` mixes affiliations (an ELIXIR
-// Node, "OSS Contributor", "External Contributor") with roles proper, e.g.
-// "GSoC '21 Contributor" or "GA4GH Driver Project Champion". `active` marks
+// Node or one of OTHER_AFFILIATIONS) with roles proper, e.g. "GSoC '21
+// Contributor" or "GA4GH Driver Project Champion". `active` marks
 // who contributes now (tag and filter "Active"); without it, nobody is.
 export type Contributor = {
   name: string;
@@ -12,6 +12,8 @@ export type Contributor = {
   email?: string | null;
   github?: string | null;
   linkedin?: string | null;
+  // The full URL, https://orcid.org/<iD>
+  orcid?: string | null;
   website?: string | null;
 };
 
@@ -34,8 +36,19 @@ export const NODE_FLAGS: Readonly<Record<string, string>> = {
 // Nodes but is not one of them.
 const NOT_NODES = new Set(['ELIXIR Hub']);
 
-const OSS = 'oss contributor';
-const EXTERNAL = 'external contributor';
+const OSS = 'OSS contributor';
+const EXTERNAL = 'External contributor';
+
+// The affiliations of people outside the ELIXIR Nodes, as the cards show
+// them; the data may capitalise them otherwise ("OSS Contributor"). All but
+// "OSS contributor" count as external.
+export const OTHER_AFFILIATIONS: readonly string[] = [
+  'Academic contributor',
+  'Industry contributor',
+  'Freelancing contributor',
+  OSS,
+  EXTERNAL,
+];
 
 // The leads of ELIXIR On-Cloud, marked with a "Lead" badge
 export const LEADS: readonly string[] = [
@@ -49,9 +62,12 @@ const lower = (role: string) => role.toLowerCase();
 // Node names must match NODE_FLAGS exactly (own keys only)
 const isNode = (role: string) => Object.hasOwn(NODE_FLAGS, role);
 
-// An ELIXIR Node, "OSS Contributor" or "External Contributor"
+// One of OTHER_AFFILIATIONS, in the spelling of the cards
+const otherAffiliation = (role: string) =>
+  OTHER_AFFILIATIONS.find((label) => lower(label) === lower(role));
+
 const isAffiliation = (role: string) =>
-  isNode(role) || [OSS, EXTERNAL].includes(lower(role));
+  isNode(role) || otherAffiliation(role) !== undefined;
 
 /**
  * The contributor's ELIXIR affiliation, if any: an ELIXIR Node, the ELIXIR
@@ -67,15 +83,15 @@ export function isELIXIR(person: Contributor): boolean {
 }
 
 /**
- * Whether one of the contributor's roles is an affiliation: an ELIXIR Node,
- * "OSS Contributor" or "External Contributor".
+ * Whether one of the contributor's roles is an affiliation: an ELIXIR Node or
+ * one of OTHER_AFFILIATIONS.
  */
 export function hasAffiliation(person: Contributor): boolean {
   return (person.roles ?? []).some(isAffiliation);
 }
 
 export function isOSS(person: Contributor): boolean {
-  return (person.roles ?? []).some((role) => lower(role) === OSS);
+  return (person.roles ?? []).some((role) => otherAffiliation(role) === OSS);
 }
 
 export function isGSoC(person: Contributor): boolean {
@@ -98,7 +114,7 @@ export function isExternal(person: Contributor): boolean {
 
 /**
  * The subtitle under the contributor's name: their ELIXIR Node with its
- * flag, or else "OSS contributor" or "External contributor".
+ * flag, or else the first of OTHER_AFFILIATIONS in their roles.
  */
 export function affiliation(person: Contributor): {
   label: string;
@@ -109,7 +125,7 @@ export function affiliation(person: Contributor): {
     return { label: node, flag: NODE_FLAGS[node] };
   }
   return {
-    label: isOSS(person) ? 'OSS contributor' : 'External contributor',
+    label: (person.roles ?? []).map(otherAffiliation).find(Boolean) ?? EXTERNAL,
     flag: null,
   };
 }

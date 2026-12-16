@@ -42,6 +42,24 @@ const expectHttpsOrNull = (url: string | null | undefined) => {
   expect(parsed.hostname, url).toMatch(/^[^.]+(\.[^.]+)+$/);
 };
 
+const sha256 = (path: string) =>
+  createHash('sha256').update(readFileSync(path)).digest('hex');
+
+// An ORCID iD as a URL, with its check digit (ISO 7064 MOD 11-2)
+const isOrcidUrl = (url: string) => {
+  const iD = /^https:\/\/orcid\.org\/((?:\d{4}-){3}\d{3}[\dX])$/.exec(url)?.[1];
+  if (!iD) {
+    return false;
+  }
+  const digits = iD.replaceAll('-', '');
+  const sum = [...digits.slice(0, -1)].reduce(
+    (total, digit) => (total + Number(digit)) * 2,
+    0,
+  );
+  const check = (12 - (sum % 11)) % 11;
+  return digits.at(-1) === (check === 10 ? 'X' : String(check));
+};
+
 const expectImageExists = (owner: Owner | null) => {
   if (owner?.image) {
     expect(publicFile(owner.image), owner.image).toBe(true);
@@ -197,6 +215,55 @@ describe('funding.json', () => {
     });
   });
 
+  // Title and dates of the two studies as in their project plans
+  it('lists the container grants once each', () => {
+    const containers = funding.filter(
+      (grant) => grant.funder === 'ELIXIR Strategic Implementation Study',
+    );
+    expect(
+      containers.map(({ title, project, startDate, endDate }) => [
+        title,
+        project,
+        startDate,
+        endDate,
+      ]),
+    ).toEqual([
+      [
+        'Container Services',
+        'Making container services integratable, sustainable and widely used',
+        '2021-06-01',
+        '2023-05-31',
+      ],
+      [
+        'Reproducible Containers',
+        'Deploying Reproducible Containers and Workflows Across Cloud Environments',
+        '2019-06-01',
+        '2021-05-31',
+      ],
+    ]);
+  });
+
+  it('lists the two earlier grants of the Compute Platform', () => {
+    expect(
+      funding
+        .filter((grant) => grant.funder === 'ELIXIR Platform Task')
+        .map(({ title, startDate, endDate }) => [title, startDate, endDate]),
+    ).toEqual([
+      ['Compute Platform 2022-23', '2022-01-01', '2023-12-31'],
+      ['Compute Platform 2019-21', '2019-06-01', '2021-05-31'],
+    ]);
+  });
+
+  // The code of ELIXIR's website, also in the acknowledgement
+  it('names the Compute Platform grant by one code', () => {
+    const grant = funding.find(
+      (g) => g.project === 'ELIXIR Compute Platform (2024-26)',
+    )!;
+    const code = '2024-TECHNOLOGY-Compute';
+    expect([grant.title, grant.grantNumber]).toEqual([code, code]);
+    expect(grant.acknowledgement!.text).toContain(code);
+  });
+
   it.each(funding.map((grant) => [grant.project, grant] as const))(
     '%s has a logo for its card',
     (_, grant) => {
@@ -210,8 +277,7 @@ describe('funding.json', () => {
   // unmodified: its SHA-256 (the "Funded by the European Union" PNG,
   // English, positive, of the Commission's download centre)
   it('serves the official EU emblem, unmodified', () => {
-    const file = readFileSync(join(process.cwd(), 'public', EU_EMBLEM.src));
-    expect(createHash('sha256').update(file).digest('hex')).toBe(
+    expect(sha256(join(process.cwd(), 'public', EU_EMBLEM.src))).toBe(
       'd075e964f944e97fbc543ef883415da8397a1fe148c324724612109dc7735375',
     );
   });
@@ -251,11 +317,79 @@ describe('contributor.json', () => {
     });
   });
 
+  // The full URL, as ORCID asks for it, with a valid check digit (the last
+  // character, ISO 7064 MOD 11-2), so that a typo doesn't link a stranger
+  it('gives ORCID iDs as https://orcid.org/<iD>', () => {
+    const invalid = contributors
+      .map((c) => c.orcid)
+      .filter((orcid) => orcid != null && !isOrcidUrl(orcid));
+    expect(invalid).toEqual([]);
+  });
+
+  it.each([
+    ['https://orcid.org/0000-0002-1825-0097', true],
+    // Check digit X, which stands for 10
+    ['https://orcid.org/0000-0002-1694-233X', true],
+    ['https://orcid.org/0000-0002-1825-0098', false],
+    ['0000-0002-1825-0097', false],
+    ['http://orcid.org/0000-0002-1825-0097', false],
+    ['https://orcid.org/0000000218250097', false],
+    ['https://orcid.org/0000-0002-1825-0097/', false],
+    ['', false],
+  ])('checks the ORCID iD "%s": %s', (url, valid) => {
+    expect(isOrcidUrl(url)).toBe(valid);
+  });
+
+  // SHA-256 of the files in the brands' own downloads (see the README)
+  it.each([
+    [
+      'github',
+      {
+        'GitHub_Invertocat_Black.svg':
+          '693d7abe6f899646cc2e96856723b45e95f71885a54910b2749f6decdf7e1ee1',
+        'GitHub_Invertocat_White.svg':
+          'ccd84c89b1056345608fc3489357f8acc7397e49a3cdc2d418b6c8016911d47b',
+      },
+    ],
+    [
+      'linkedin',
+      {
+        'InBug-Black.png':
+          'b80ab65537aad1b5013da98fe82d1c36c1bb4ca896fe7829a880cc5f307693ca',
+        'InBug-White.png':
+          'ed22a5ab46c171e3449708ff34923de7298da00ac204c7f85444db05bf888791',
+      },
+    ],
+    [
+      'orcid',
+      {
+        'ORCID-iD_icon_unauth_BW_vector.svg':
+          'dfd6c0853aeaa93ab1a74ba9cfe5a6a06ebad9db1b8907c19c2c6ba5a4ea24c2',
+        'ORCID-iD_icon_unauth_reversed_vector.svg':
+          'a57548603389ee889ebd39682564173f7c16c6f47db4dfaca1cf1dabaa152b30',
+      },
+    ],
+  ])('serves the logomarks of %s, unmodified', (brand, files) => {
+    const folder = join(process.cwd(), 'public', brand);
+    expect(readdirSync(folder).sort()).toEqual(Object.keys(files));
+    Object.entries(files).forEach(([name, hash]) => {
+      expect(sha256(join(folder, name)), name).toBe(hash);
+    });
+  });
+
   it('only references images that exist', () => {
     const missing = contributors
       .map((c) => c.image)
       .filter((image): image is string => !!image && !publicFile(image));
     expect(missing).toEqual([]);
+  });
+
+  // Left over when copying from a page that cuts long lists ("More...")
+  it('has no cut-off or untrimmed roles', () => {
+    const slips = contributors
+      .flatMap((c) => c.roles ?? [])
+      .filter((role) => role !== role.trim() || /\.\.\.|…/.test(role));
+    expect(slips).toEqual([]);
   });
 
   // A Node spelt with other capitals would show as a role, not a subtitle

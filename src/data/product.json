@@ -53,7 +53,7 @@
     {
       "id": "cloud-registry",
       "name": "Cloud Registry",
-      "tagline": "GA4GH Service Registry for your network",
+      "tagline": "GA4GH Service Registry for networks",
       "blurb": "A registry of web services that lets clients find the GA4GH and other services of a project, network or infrastructure, with their types, versions and operators.",
       "features": [
         "Implements the GA4GH Service Registry API",
@@ -106,7 +106,7 @@
       "tagline": "Web components for GA4GH front ends",
       "blurb": "A library of web components that lets developers add views and forms for GA4GH and ELIXIR On-Cloud API services to any web front end, in any framework or in plain HTML.",
       "features": [
-        "Works with the GA4GH Service Registry, TRS, WES and DRS APIs and ELIXIR On-Cloud Services",
+        "Works with the GA4GH Service Registry, TRS, WES and DRS APIs and ELIXIR On-Cloud",
         "Runs in any web framework or plain HTML, with React wrappers",
         "Connects to your API endpoints through replaceable providers"
       ],
@@ -153,7 +153,7 @@
     {
       "id": "pubgrade",
       "name": "Pubgrade",
-      "tagline": "Image update notifications for deployments",
+      "tagline": "Image update notices for deployments",
       "blurb": "A publish-subscribe service that notifies deployments of new images of the software they run, so that each deployment can update itself.",
       "features": [
         "Receives new images from a repository's CI",
@@ -271,7 +271,7 @@
     {
       "id": "trs-filer",
       "name": "TRS-Filer",
-      "tagline": "GA4GH TRS for your tools and workflows",
+      "tagline": "GA4GH TRS for tools and workflows",
       "blurb": "A registry of tools and workflows that lets workflow engines and execution services find them, with their versions and descriptors, and fetch their files.",
       "features": [
         "Implements the GA4GH TRS API",

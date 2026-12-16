@@ -2,8 +2,13 @@ import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // The buttons in the bottom bar of the cards
-export const linkButton =
-  'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted';
+const outlinedButton =
+  'inline-flex items-center rounded-lg border bg-background transition-colors hover:bg-muted';
+
+export const linkButton = `${outlinedButton} h-9 gap-1.5 px-3 text-sm font-medium`;
+
+// With a logomark only, a touch target of 44 px
+export const logoButton = `${outlinedButton} h-11 w-11 justify-center`;
 
 export const primaryButton =
   'inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90';
@@ -92,7 +97,7 @@ export function FilterChips({
           <button
             aria-pressed={active}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+              'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium transition-colors',
               active
                 ? 'border-primary bg-primary text-primary-foreground'
                 : 'bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
@@ -104,7 +109,7 @@ export function FilterChips({
             {option.label}
             <span
               className={cn(
-                'rounded-full px-1.5 text-[10px]',
+                'rounded-full px-1.5 text-[11px]',
                 active ? 'bg-white/20' : 'bg-muted',
               )}
             >

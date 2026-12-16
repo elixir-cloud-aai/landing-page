@@ -355,7 +355,9 @@ function ContributorListItem({
   return (
     <div
       className={cn(
-        'group relative flex flex-col justify-between gap-4 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-md sm:flex-row sm:items-center',
+        // Tags below the name on tablets, beside it from `xl`: there the first
+        // column has a fixed width, so that the tags of all rows line up
+        'group relative flex flex-col gap-4 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-md md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center xl:grid-cols-[15rem_minmax(0,1fr)_auto]',
         highlighted && 'border-primary ring-2 ring-primary/60',
       )}
       role="article"
@@ -372,11 +374,18 @@ function ContributorListItem({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 sm:justify-center">
+      <div
+        className={cn(
+          'flex flex-wrap items-center gap-1.5 md:order-last md:col-span-2 xl:order-none xl:col-span-1',
+          // Without tags, no empty line; from `xl`, an empty column
+          tags(person).length === 0 && 'hidden xl:flex',
+        )}
+        data-section="tags"
+      >
         <ContributorTags person={person} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-t pt-3 sm:border-0 sm:pt-0">
+      <div className="flex flex-wrap items-center gap-2 border-t pt-3 md:border-0 md:pt-0">
         <ContributorButtons person={person} />
       </div>
     </div>
@@ -385,11 +394,11 @@ function ContributorListItem({
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
-    <div className="px-3 py-4 text-center sm:px-6" data-testid="stat">
+    <div className="px-2 py-4 text-center sm:px-6" data-testid="stat">
       <div className="text-xl font-bold tracking-tight sm:text-2xl">
         {value}
       </div>
-      <div className="mt-1 text-[11px] text-muted-foreground sm:text-xs">
+      <div className="mt-1 text-[12px] text-muted-foreground sm:text-xs">
         {label}
       </div>
     </div>

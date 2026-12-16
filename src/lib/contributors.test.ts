@@ -71,6 +71,18 @@ describe('affiliations', () => {
     });
   });
 
+  it.each([
+    ['Academic Contributor', 'Academic contributor'],
+    ['Industry contributor', 'Industry contributor'],
+    ['Freelancing Contributor', 'Freelancing contributor'],
+  ])('knows "%s", an external contributor without a flag', (role, label) => {
+    const member = person('a', role, 'RO-Crate: Lead');
+    expect(affiliation(member)).toEqual({ label, flag: null });
+    expect(hasAffiliation(member)).toBe(true);
+    expect(isExternal(member)).toBe(true);
+    expect(roles(member)).toEqual(['RO-Crate: Lead']);
+  });
+
   it('treats as external everyone who is neither OSS nor ELIXIR', () => {
     expect(isExternal(external)).toBe(true);
     expect(isExternal(person('No roles'))).toBe(true);

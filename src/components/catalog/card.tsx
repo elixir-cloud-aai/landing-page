@@ -42,6 +42,15 @@ export const ROW_SPAN: Record<CardLayout, string> = {
   person: 'row-span-3',
 };
 
+// Cards of people have few sections, and many have no tags or no buttons, so
+// rows of cards would differ in height. Where the grid has several columns,
+// these rows have room for two lines of tags (CARD_TAGS) and for the buttons
+// on every card: all cards are of one height, also while more are loading.
+// Buttons: 44 px, 2 x 16 px padding (`ButtonBar`), 1 px border. Tags: 20 px
+// above and 24 px below (`CardTags`), two lines of up to 25 px, 6 px between.
+const EQUAL_HEIGHT =
+  'md:[&>[data-section=buttons]]:min-h-[77px] md:[&>[data-section=tags]]:min-h-[100px]';
+
 /** The grid of a page section: one column on phones, then two or three */
 export function CardGrid({
   columns,
@@ -87,6 +96,7 @@ export function Card({
         // the sections bring their spacing
         'grid min-w-0 scroll-mt-28 grid-rows-subgrid gap-y-0 rounded-2xl border bg-card text-card-foreground shadow-sm transition-[border-color,box-shadow] duration-200 [overflow-wrap:anywhere] hover:shadow-lg target:ring-2 target:ring-primary/30',
         ROW_SPAN[layout],
+        layout === 'person' && EQUAL_HEIGHT,
         dashed
           ? 'border-dashed hover:border-warning/50'
           : 'hover:border-primary/40',
@@ -137,7 +147,7 @@ export function PersonPhoto({
           aria-hidden="true"
           className={cn(
             'flex h-full w-full items-center justify-center font-semibold text-muted-foreground',
-            small ? 'text-[11px]' : 'text-sm',
+            small ? 'text-[12px]' : 'text-sm',
           )}
         >
           {initials(name)}
@@ -241,7 +251,7 @@ export function CardDetails({
       {details.map(({ label, value }, index) => (
         <div
           className={cn(
-            'grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 px-6 text-sm leading-5',
+            'grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 px-6 text-sm',
             index === 0 ? 'pt-5' : 'pt-2',
           )}
           data-section="detail"
@@ -302,7 +312,7 @@ export function ValuePoints({ points }: { points: string[] }) {
             aria-hidden="true"
             className="mt-0.5 h-4 w-4 shrink-0 text-success"
           />
-          <span className="min-w-0 leading-5 text-foreground/80">{point}</span>
+          <span className="min-w-0 text-foreground/80">{point}</span>
         </li>
       ))}
     </ul>
@@ -334,14 +344,16 @@ export function CardTags({
 export function Tag({
   children,
   tone = 'neutral',
+  className,
 }: {
   children: ReactNode;
+  className?: string;
   tone?: 'neutral' | 'teal' | 'olive' | 'outline' | 'success';
 }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-md px-2 py-0.5 text-[11px]',
+        'inline-flex items-center rounded-md px-2 py-0.5 text-[12px]',
         tone === 'neutral' &&
           'border bg-secondary font-medium text-secondary-foreground',
         tone === 'teal' && 'bg-brand-teal/15 font-semibold text-foreground',
@@ -349,6 +361,7 @@ export function Tag({
         tone === 'outline' &&
           'text-muted-foreground ring-1 ring-inset ring-border',
         tone === 'success' && 'bg-success/15 font-semibold text-foreground',
+        className,
       )}
       data-testid="tag"
     >
@@ -393,7 +406,7 @@ function StatusBadge({ status }: { status: NodeStatus }) {
   return (
     <span
       className={cn(
-        'shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-foreground',
+        'shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold text-foreground',
         status === 'live' ? 'bg-success/15' : 'bg-warning/15',
       )}
     >
@@ -571,7 +584,7 @@ export function ButtonBar({
   );
 }
 
-// Opens in a new tab, as all links of the bar but "Contact" and "Email"
+// Opens in a new tab, as all links of the bar but "Contact"
 export function OutLink({
   href,
   label,
@@ -648,19 +661,5 @@ export function ActionButton({
       {children}
       <ExternalLink className="h-3 w-3 opacity-70" />
     </OutLink>
-  );
-}
-
-/** A person's address, as a plain button of the bar */
-export function EmailButton({ name, email }: { name: string; email: string }) {
-  return (
-    <a
-      aria-label={`Email ${name}`}
-      className={linkButton}
-      href={`mailto:${email}`}
-    >
-      <Mail className="h-4 w-4" />
-      Email
-    </a>
   );
 }
