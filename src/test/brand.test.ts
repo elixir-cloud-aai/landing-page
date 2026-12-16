@@ -624,11 +624,13 @@ describe('Type scale', () => {
     ]);
   });
 
-  it('sets text without a size class at text-base', () => {
+  it('sets text without a size class at the size of text-base, with a line height that follows smaller sizes', () => {
     const body = /\n  body\s*{([^}]*)}/.exec(
       read('src/styles/globals.css'),
     )![1];
-    expect(body).toContain('@apply text-base;');
+    expect(body).toContain(`font-size: ${sizes.base[0]};`);
+    // A fixed line height (as text-base sets) would be inherited by 12 px tags.
+    expect(body).not.toMatch(/line-height|@apply[^;]*text-/);
   });
 
   it('sets the cookie dialog at the size of text-base', () => {

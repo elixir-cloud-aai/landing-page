@@ -209,23 +209,23 @@ in-between weights map to the loaded ones: `font-medium` is regular,
 `font-semibold` bold and `font-extrabold` black (`fontWeight` in
 [`tailwind.config.ts`](tailwind.config.ts)).
 
-**Type scale:** Lato's lower-case letters are shorter than those of most
-system fonts at the same size (x-height 0.51 em, against 0.55 em in Inter),
-so small text in Tailwind's sizes looks too small. The four small sizes are
-therefore about 7 % larger (`fontSize` in
-[`tailwind.config.ts`](tailwind.config.ts)); headings from `text-xl` on keep
-Tailwind's sizes:
+**Type scale:** Lato's lower-case letters are shorter than those of many
+system fonts at the same size (its x-height is only 0.51 em), so small text
+in Tailwind's sizes looks too small. The four small sizes are therefore about
+7 % larger (`fontSize` in [`tailwind.config.ts`](tailwind.config.ts)); headings
+from `text-xl` on keep Tailwind's sizes:
 
-| Class       | Used for                                     | Size / line height | Tailwind's default |
-| ----------- | -------------------------------------------- | ------------------ | ------------------ |
-| `text-xs`   | captions, filter chips, footer notes         | 13 / 18 px         | 12 / 16 px         |
-| `text-sm`   | header and footer links, card texts, buttons | 15 / 22 px         | 14 / 20 px         |
-| `text-base` | body text, mobile menu, cookie dialog        | 17 / 26 px         | 16 / 24 px         |
-| `text-lg`   | lead paragraphs, card titles                 | 19 / 28 px         | 18 / 28 px         |
+| Class       | Used for                                          | Size / line height | Tailwind's default |
+| ----------- | ------------------------------------------------- | ------------------ | ------------------ |
+| `text-xs`   | captions, filter chips, footer notes              | 13 / 18 px         | 12 / 16 px         |
+| `text-sm`   | header and footer links, card texts, buttons      | 15 / 22 px         | 14 / 20 px         |
+| `text-base` | body text, mobile menu, cookie dialog (base size) | 17 / 26 px         | 16 / 24 px         |
+| `text-lg`   | lead paragraphs, card titles                      | 19 / 28 px         | 18 / 28 px         |
 
 Use these classes rather than sizes of your own. The few exceptions (12 px
-for tags and badges, 11 px for the counts in filter chips, 0.85 rem for small
-buttons) are listed in `src/test/brand.test.ts`, which also pins the scale.
+for tags, status badges and small labels, 11 px for the counts in filter
+chips, 0.85 rem for small buttons) are listed in `src/test/brand.test.ts`,
+which also pins the scale.
 
 **Code font:** Noto Sans Mono, the brand kit's font for code, commands and
 identifiers, regular and bold, Latin only, served from the repository like

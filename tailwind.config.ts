@@ -83,8 +83,8 @@ const config = {
           'monospace',
         ],
       },
-      // Lato's lower-case letters are shorter than those of most system fonts
-      // (x-height 0.51 em against about 0.54), so the sizes of small text are
+      // Lato's lower-case letters are shorter than those of many system fonts
+      // (its x-height is only 0.51 em), so the sizes of small text are
       // about 7 % larger than Tailwind's (12, 14, 16 and 18 px); headings
       // from `text-xl` keep Tailwind's sizes. Keep in step with CARD_TEXT_PX
       // in src/lib/card-text.ts and the cookie dialog in globals.css.

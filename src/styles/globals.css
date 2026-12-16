@@ -123,7 +123,9 @@ html #cc-main {
     color-scheme: dark;
   }
   body {
-    @apply text-base;
+    /* The size of text-base; the line height stays relative (1.5), so that tags
+       and labels with a smaller size of their own get lower lines. */
+    font-size: 1.0625rem;
     background-color: rgb(var(--background));
     color: rgb(var(--foreground));
     text-rendering: optimizeLegibility;
