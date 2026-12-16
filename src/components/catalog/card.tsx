@@ -46,6 +46,8 @@ export const ROW_SPAN: Record<CardLayout, string> = {
 // rows of cards would differ in height. Where the grid has several columns,
 // these rows have room for two lines of tags (CARD_TAGS) and for the buttons
 // on every card: all cards are of one height, also while more are loading.
+// Buttons: 44 px, 2 x 16 px padding (`ButtonBar`), 1 px border. Tags: 20 px
+// above and 24 px below (`CardTags`), two lines of up to 25 px, 6 px between.
 const EQUAL_HEIGHT =
   'md:[&>[data-section=buttons]]:min-h-[77px] md:[&>[data-section=tags]]:min-h-[100px]';
 

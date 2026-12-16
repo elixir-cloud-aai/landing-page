@@ -395,9 +395,9 @@ function ContributorListItem({
   return (
     <div
       className={cn(
-        // Fixed width of the first column, so that the tags of all rows start
-        // at the same place
-        'group relative flex flex-col gap-4 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-md md:grid md:grid-cols-[15rem_minmax(0,1fr)_auto] md:items-center',
+        // Tags below the name on tablets, beside it from `xl`: there the first
+        // column has a fixed width, so that the tags of all rows line up
+        'group relative flex flex-col gap-4 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-md md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center xl:grid-cols-[15rem_minmax(0,1fr)_auto]',
         highlighted && 'border-primary ring-2 ring-primary/60',
       )}
       role="article"
@@ -414,7 +414,14 @@ function ContributorListItem({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5" data-section="tags">
+      <div
+        className={cn(
+          'flex flex-wrap items-center gap-1.5 md:order-last md:col-span-2 xl:order-none xl:col-span-1',
+          // Without tags, no empty line; from `xl`, an empty column
+          tags(person).length === 0 && 'hidden xl:flex',
+        )}
+        data-section="tags"
+      >
         <ContributorTags person={person} />
       </div>
 

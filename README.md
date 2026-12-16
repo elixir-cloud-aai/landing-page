@@ -78,14 +78,14 @@ space: the icon stands alone in a button, without the iD or a text, and
 "(unauthenticated)", which should follow the link, is only in the tooltip and
 the accessible name. ORCID's [brand guidelines][orcid-brand] apply, and the
 terms shown on download in the library ("for the sole intended use of
-advertising or promoting ORCID products only"); the icons aren't covered by
-this repository's licence. ORCID™, the ORCID logo, and iD logo are trademarks
-of ORCID, Inc. and used herein with permission.
+advertising or promoting ORCID products only"). ORCID™, the ORCID logo, and iD
+logo are trademarks of ORCID, Inc. and used herein with permission.
 
 The logomarks on these buttons are the brands' own files, unmodified (a test
 compares their checksums): black for light mode, white for dark mode. Never
-change or recolour them, as each brand forbids it; the envelope, an icon of Lucide,
-takes the same black and white, so that the four look like one set.
+change or recolour them, as each brand forbids it. They belong to their owners
+and aren't covered by this repository's licence. The envelope, an icon of
+Lucide, takes the same black and white, so that the four look like one set.
 
 - LinkedIn (`public/linkedin/`, the "[in] Logo" ZIP of its
   [downloads][linkedin-downloads]): the logo may be [blue, black or
@@ -221,8 +221,8 @@ whatever their tags and buttons, so that nothing moves while more of them
 load: the rows have room for one line of name and affiliation, two lines of
 tags and the buttons (`EQUAL_HEIGHT` in `card.tsx`). The tags that don't fit
 are behind the button "More..." (`visibleTagCount` in
-[`src/lib/card-text.ts`](src/lib/card-text.ts)), in the list view as well;
-opening it makes the cards of that row taller. On phones, with one column,
+[`src/lib/card-text.ts`](src/lib/card-text.ts)); opening it makes the cards of
+that row taller. The list view shows and hides the same tags. On phones, with one column,
 each card is as high as its content.
 
 The texts of Resource cards must fit their sections at common laptop widths

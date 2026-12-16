@@ -23,6 +23,13 @@ import ContributorsPage from './page';
 // The globe needs WebGL, which jsdom lacks
 vi.mock('@/components/ui/globe-lazy', () => ({ default: () => null }));
 
+// The tags on a card before "More..." (with three columns; jsdom has no widths)
+const shownTags = (person: Contributor) =>
+  tags(person).slice(0, visibleTagCount(tags(person), 'wide'));
+
+const tagTexts = (tile: Pick<typeof screen, 'getAllByTestId'>) =>
+  tile.getAllByTestId('tag').map((tag) => tag.textContent);
+
 // Filters live in the URL; start every test unfiltered
 afterEach(() => {
   window.history.replaceState(null, '', '/');
@@ -47,13 +54,6 @@ const find = (test: (person: Contributor) => boolean, firstPage = true) => {
   }
   return person;
 };
-
-// The tags on a card before "More..." (with three columns; jsdom has no widths)
-const shownTags = (person: Contributor) =>
-  tags(person).slice(0, visibleTagCount(tags(person), 'wide'));
-
-const tagTexts = (tile: Pick<typeof screen, 'getAllByTestId'>) =>
-  tile.getAllByTestId('tag').map((tag) => tag.textContent);
 
 describe('Contributors page', () => {
   it('shows the stats, with the ELIXIR Nodes represented', () => {
@@ -251,10 +251,12 @@ describe('Contributors page', () => {
     await user.click(screen.getByRole('button', { name: 'List view' }));
     tiles().forEach((tile) => {
       // The same columns in every row, and no centring
-      expect(tile).toHaveClass('md:grid-cols-[15rem_minmax(0,1fr)_auto]');
-      expect(
-        tile.querySelector('[data-section="tags"]')!.className,
-      ).not.toMatch(/justify/);
+      expect(tile).toHaveClass('xl:grid-cols-[15rem_minmax(0,1fr)_auto]');
+      const list = tile.querySelector('[data-section="tags"]')!;
+      expect(list.className).not.toMatch(/justify/);
+      // On tablets, a line of their own: beside the buttons, they would need
+      // more than two lines
+      expect(list).toHaveClass('md:order-last', 'md:col-span-2');
     });
     const person = find((p) => shownTags(p).length < tags(p).length);
     const item = within(tileOf(person.name));

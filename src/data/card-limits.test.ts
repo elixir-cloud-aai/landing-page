@@ -138,6 +138,7 @@ describe('cards of the contributors', () => {
     2 * CARD_LAYOUT.padding -
     CARD_LAYOUT.logo;
 
+  // Luxembourg has no contributor yet, but one of the longest names
   it.each([...Object.keys(NODE_FLAGS), 'ELIXIR Luxembourg'])(
     'fit "%s" with its flag on one line',
     (node) => {

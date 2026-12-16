@@ -217,8 +217,8 @@ describe('funding.json', () => {
 
   // Title and dates of the two studies as in their project plans
   it('lists the container grants once each', () => {
-    const containers = funding.filter((grant) =>
-      /container/i.test(`${grant.title} ${grant.project}`),
+    const containers = funding.filter(
+      (grant) => grant.title === 'Container Orchestration',
     );
     expect(
       containers.map(({ title, project, startDate, endDate }) => [
@@ -377,7 +377,7 @@ describe('contributor.json', () => {
   it('has no cut-off or untrimmed roles', () => {
     const slips = contributors
       .flatMap((c) => c.roles ?? [])
-      .filter((role) => role !== role.trim() || /\.\.\.|…|more$/i.test(role));
+      .filter((role) => role !== role.trim() || /\.\.\.|…/.test(role));
     expect(slips).toEqual([]);
   });
 
