@@ -32,6 +32,7 @@
   },
   {
     "name": "Alex Kanitz",
+    "active": true,
     "image": "/contributors/alex_kanitz.jpg",
     "lat": 47.3769,
     "lng": 8.5417,
@@ -47,6 +48,7 @@
   },
   {
     "name": "Álvaro González Álvarez",
+    "active": true,
     "image": "/contributors/alvaro_gonzalez.jpg",
     "lat": 60.1699,
     "lng": 24.9384,
@@ -64,6 +66,7 @@
   },
   {
     "name": "Anurag Gupta",
+    "active": true,
     "image": "/contributors/anurag_gupta.jpg",
     "lat": 28.6139,
     "lng": 77.209,
@@ -143,6 +146,7 @@
   },
   {
     "name": "Harald Wagener",
+    "active": true,
     "image": "/contributors/harald_wagener.jpg",
     "lat": 52.52,
     "lng": 13.405,
@@ -154,6 +158,7 @@
   },
   {
     "name": "Ivar Janmaat",
+    "active": true,
     "image": null,
     "lat": 52.3676,
     "lng": 4.9041,
@@ -161,6 +166,7 @@
   },
   {
     "name": "Javed Habib",
+    "active": true,
     "image": null,
     "lat": 28.6139,
     "lng": 77.209,
@@ -175,6 +181,7 @@
   },
   {
     "name": "Jemal Tahir",
+    "active": true,
     "image": null,
     "lat": 60.1699,
     "lng": 24.9384,
@@ -185,6 +192,7 @@
   },
   {
     "name": "Jonathan Tedds",
+    "active": true,
     "image": "/contributors/jonathan_tedds.jpg",
     "lat": 51.5074,
     "lng": -0.1278,
@@ -192,7 +200,7 @@
       "ELIXIR Hub",
       "ELIXIR Compute Platform: Coordinator",
       "ELIXIR Tools Platform: Coordinator",
-      "ELIXIR EOSC CoordinatorMore..."
+      "ELIXIR EOSC Coordinator"
     ],
     "email": "[jonathan.tedds@elixir-europe.org](mailto:jonathan.tedds@elixir-europe.org)",
     "github": "https://github.com/jtedds",
@@ -209,6 +217,7 @@
   },
   {
     "name": "Juha Törnroos",
+    "active": true,
     "image": null,
     "lat": 60.1699,
     "lng": 24.9384,
@@ -297,6 +306,7 @@
   },
   {
     "name": "Ludek Matyska",
+    "active": true,
     "image": null,
     "lat": 49.1951,
     "lng": 16.6068,
@@ -304,6 +314,7 @@
   },
   {
     "name": "Lukáš Hejtmánek",
+    "active": true,
     "image": "/contributors/lukas_hejtmanek.jpg",
     "lat": 49.1951,
     "lng": 16.6068,
@@ -337,6 +348,7 @@
   },
   {
     "name": "Martin Kuba",
+    "active": true,
     "image": "/contributors/martin_kuba.jpg",
     "lat": 49.1951,
     "lng": 16.6068,
@@ -348,6 +360,7 @@
   },
   {
     "name": "Michael R. Crusoe",
+    "active": true,
     "image": "/contributors/michael_crusoe.jpg",
     "lat": 52.52,
     "lng": 13.405,
@@ -386,6 +399,7 @@
   },
   {
     "name": "Nils Hoffmann",
+    "active": true,
     "image": null,
     "lat": 50.9413,
     "lng": 6.9583,
@@ -400,6 +414,7 @@
   },
   {
     "name": "Pavel Nikonorov",
+    "active": true,
     "image": "/contributors/pavel_nikonorov.jpg",
     "lat": 50.8503,
     "lng": 4.3517,
@@ -438,6 +453,7 @@
   },
   {
     "name": "Salihu Baba-Saliu",
+    "active": true,
     "image": "/contributors/salihu_baba-saliu.jpg",
     "lat": 9.0765,
     "lng": 7.3986,
@@ -459,9 +475,9 @@
   {
     "name": "Shubham Kapoor",
     "image": "/contributors/shubham_kapoor.jpg",
-    "lat": 60.1699,
-    "lng": 24.9384,
-    "roles": ["ELIXIR Finland"],
+    "lat": 47.3769,
+    "lng": 8.5417,
+    "roles": ["ELIXIR Switzerland"],
     "email": "[shubham.kapoor@sib.swiss](mailto:shubham.kapoor@sib.swiss)"
   },
   {
@@ -511,6 +527,7 @@
   },
   {
     "name": "Sven Twardziok",
+    "active": true,
     "image": "/contributors/sven_twardziok.jpg",
     "lat": 52.52,
     "lng": 13.405,
@@ -540,6 +557,7 @@
   },
   {
     "name": "Thanasis Vergoulis",
+    "active": true,
     "image": "/contributors/thanasis_vergoulis.jpg",
     "lat": 38.0,
     "lng": 23.75,
@@ -552,6 +570,7 @@
   },
   {
     "name": "Tommi Nyrönen",
+    "active": true,
     "image": "/contributors/tommi_nyronen.jpg",
     "lat": 60.1699,
     "lng": 24.9384,
@@ -563,6 +582,7 @@
   },
   {
     "name": "Valentin Schneider-Lunitz",
+    "active": true,
     "image": null,
     "lat": 52.52,
     "lng": 13.405,
@@ -628,6 +648,7 @@
   },
   {
     "name": "Mirela Minkova",
+    "active": true,
     "image": null,
     "imageSource": "https://drive.google.com/open?id=1JFAJ5EJ0AKF0OgP-VtJ0qK8E2v12eXgp",
     "lat": 52.3667,
@@ -640,6 +661,7 @@
   },
   {
     "name": "Gopi Kishan",
+    "active": true,
     "image": null,
     "imageSource": "https://drive.google.com/open?id=1biHq_S94khXwR368oOo3r5XzHgCGuAzk",
     "lat": null,
@@ -651,6 +673,7 @@
   },
   {
     "name": "Revaa Rathore",
+    "active": true,
     "image": null,
     "imageSource": "https://drive.google.com/file/d/1e_moPZz42fiWl8Isd6mLF9Ujg2drVhhY/view?usp=sharing",
     "lat": null,
@@ -662,11 +685,12 @@
   },
   {
     "name": "Keshav Dayal",
+    "active": true,
     "image": null,
     "imageSource": "https://drive.google.com/open?id=10IWQ8IEqOedCF4x0I6fQ7oZ5GiDy4ApX",
     "lat": null,
     "lng": null,
-    "roles": ["ELIXIR Switzerland", "OSS Contributor"],
+    "roles": ["OSS Contributor"],
     "email": "keshxvdayal@gmail.com",
     "orcid": "https://orcid.org/0009-0008-2594-0548",
     "linkedin": "https://www.linkedin.com/in/keshav-dayal/",
@@ -675,6 +699,7 @@
   },
   {
     "name": "Chitransh Verma",
+    "active": true,
     "image": null,
     "lat": null,
     "lng": null,
