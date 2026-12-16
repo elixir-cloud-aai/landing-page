@@ -84,7 +84,7 @@ export default function FundingPage() {
         <div className="mx-auto mt-24 max-w-7xl rounded-[16px] border border-border bg-card/85 px-6 pb-14 pt-20 shadow-[0_8px_32px_0_rgba(2,52,82,0.2)] lg:px-8 lg:pb-20">
           <div className="mx-auto max-w-3xl text-center">
             <Badge
-              className="mb-5 rounded-full border px-4 py-1.5 text-xs font-medium shadow-sm"
+              className="mb-5 rounded-full border px-4 py-1.5 text-xs font-medium shadow-xs"
               variant="secondary"
             >
               <HeartHandshake className="mr-1.5 h-3.5 w-3.5 text-primary" />
@@ -106,7 +106,7 @@ export default function FundingPage() {
           </div>
 
           {/* Stats Bar */}
-          <div className="mx-auto mt-12 grid max-w-3xl grid-cols-3 divide-x rounded-2xl border bg-card/70 p-1 shadow-sm">
+          <div className="mx-auto mt-12 grid max-w-3xl grid-cols-3 rounded-2xl border bg-card/70 p-1 shadow-xs *:not-first:border-l">
             <Stat label="Total grants" value={grants.length} />
             <Stat label="ELIXIR grants" value={elixirCount} />
             <Stat label="GSoC projects" value={gsocCount} />
@@ -163,7 +163,7 @@ export default function FundingPage() {
           columns={CARD_COLUMNS.funding}
           empty={
             <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">
-              <div className="mb-4 rounded-2xl border bg-card p-4 shadow-sm">
+              <div className="mb-4 rounded-2xl border bg-card p-4 shadow-xs">
                 <Award className="h-7 w-7 text-muted-foreground" />
               </div>
               <h3 className="text-lg font-semibold">

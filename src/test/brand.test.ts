@@ -4,8 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { BRAND, tint, TINT_LEVELS } from '@/lib/brand';
 import { CARD_TEXT_PX, CARD_TITLE_PX } from '@/lib/card-text';
 import baseSeo from '@/seo/base-seo';
-import defaultTheme from 'tailwindcss/defaultTheme';
-import tailwindConfig from '../../tailwind.config';
 
 // Checks that the site follows the ELIXIR brand (ELIXIR Brand Guidelines
 // 2025, which apply to ELIXIR Commissioned Services): the brand colours only,
@@ -14,6 +12,32 @@ import tailwindConfig from '../../tailwind.config';
 const root = resolve(__dirname, '../..');
 const src = join(root, 'src');
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
+
+// The variables in a stylesheet's `@theme` blocks (without nested blocks)
+const themeIn = (path: string) =>
+  new Map(
+    [
+      ...read(path)
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .matchAll(/@theme(?: [\w ]+)?\s*{([^}]*)}/g),
+    ].flatMap(([, block]) =>
+      [...block.matchAll(/--([\w*-]+):\s*([^;]+);/g)].map(
+        ([, name, value]): [string, string] => [
+          name,
+          value.replace(/\s+/g, ' '),
+        ],
+      ),
+    ),
+  );
+const theme = themeIn('src/styles/globals.css');
+
+// A theme's variables in one namespace, e.g. `text` for `--text-*`
+const themeOf = (namespace: string, from = theme): Record<string, string> =>
+  Object.fromEntries(
+    [...from]
+      .filter(([name]) => name.startsWith(`${namespace}-`))
+      .map(([name, value]) => [name.slice(namespace.length + 1), value]),
+  );
 
 // The ELIXIR On-Cloud brand kit (v1.1.0) files the site serves
 const BRAND_KIT = '/brand/';
@@ -240,12 +264,34 @@ describe('Brand colours', () => {
   });
 
   it('gives Tailwind only the brand colours and the theme tokens', () => {
-    const colors = tailwindConfig.theme?.colors as Record<string, unknown>;
-    // `theme.colors`, not `theme.extend.colors`: Tailwind's palette is gone
-    expect(tailwindConfig.theme?.extend).not.toHaveProperty('colors');
-    expect(colors.brand).toEqual(BRAND);
-    const literals = JSON.stringify(colors).match(/#[0-9a-fA-F]{3,8}\b/g) ?? [];
-    literals.forEach((hex) => expect(allowed).toContain(hex.toUpperCase()));
+    const { '*': palette, white, black, ...colors } = themeOf('color');
+    // Tailwind's palette is gone
+    expect(palette).toBe('initial');
+    expect([white, black]).toEqual(['#ffffff', '#000000']);
+    const brand = Object.entries(colors).filter(([name]) =>
+      name.startsWith('brand-'),
+    );
+    expect(
+      Object.fromEntries(
+        brand.map(([name, hex]) => [
+          name.replace('brand-', ''),
+          hex.toUpperCase(),
+        ]),
+      ),
+    ).toEqual(BRAND);
+    const tokens = Object.entries(colors).filter(
+      ([name]) => !name.startsWith('brand-'),
+    );
+    // Exactly the tokens that globals.css defines
+    const rootBlock = /:root\s*{([^}]*)}/.exec(
+      read('src/styles/globals.css'),
+    )![1];
+    expect(tokens.map(([name]) => name).sort()).toEqual(
+      Object.keys(tokensOf(rootBlock)).sort(),
+    );
+    tokens.forEach(([name, value]) =>
+      expect(value).toBe(`rgb(var(--${name}))`),
+    );
   });
 
   it('sets every theme token to a brand colour or tint', () => {
@@ -383,7 +429,7 @@ const hexRgb = (hex: string): Rgb =>
 
 describe('Brand contrast', () => {
   const css = read('src/styles/globals.css');
-  const light = tokensOf(/:root\s*{([^}]*)}/.exec(css.split('.dark')[0])![1]);
+  const light = tokensOf(/:root\s*{([^}]*)}/.exec(css)![1]);
   const dark = {
     ...light,
     ...tokensOf(/\.dark\s*{([^}]*)}/.exec(css)![1]),
@@ -504,14 +550,13 @@ describe('Brand font', () => {
   );
 
   it('sets Lato, the ELIXIR web font, as the sans-serif font', () => {
-    const fonts = tailwindConfig.theme?.extend?.fontFamily as Record<
-      string,
-      string[]
-    >;
-    expect(fonts.sans[0]).toBe('Lato');
-    // Lato and the code font only: no aliases such as the old `font-pop`
-    expect(Object.keys(fonts)).toEqual(['sans', 'mono']);
-    expect(JSON.stringify(tailwindConfig)).not.toContain('Inter');
+    expect(theme.get('font-sans')).toMatch(/^'Lato', .*\bsans-serif$/);
+    // Lato and the code font only: no aliases such as the old `font-pop`, nor
+    // Tailwind's own fonts
+    expect(
+      [...theme.keys()].filter((name) => /^font-(?!weight-)/.test(name)),
+    ).toEqual(['font-*', 'font-sans', 'font-mono']);
+    expect(theme.get('font-*')).toBe('initial');
   });
 
   it('serves Lato from the repository, without Google Fonts', () => {
@@ -570,8 +615,8 @@ describe('Brand font', () => {
 
   it('maps every font weight the site uses to a loaded one', () => {
     const weights = {
-      ...defaultTheme.fontWeight,
-      ...(tailwindConfig.theme?.extend?.fontWeight as Record<string, string>),
+      ...themeOf('font-weight', themeIn('node_modules/tailwindcss/theme.css')),
+      ...themeOf('font-weight'),
     } as Record<string, string>;
     const loaded = new Set(faces.map(({ weight }) => weight));
     const used = new Set(
@@ -593,13 +638,21 @@ describe('Brand font', () => {
 // Lato's lower-case letters are shorter than those of most system fonts, so
 // the small text sizes are about 7 % larger than Tailwind's (README, "Brand")
 describe('Type scale', () => {
-  const { fontSize: sizes } = tailwindConfig.theme.extend;
+  // [font size, line height] of each class
+  const sizes = Object.fromEntries(
+    Object.entries(themeOf('text'))
+      .filter(([name]) => !name.includes('--'))
+      .map(([name, size]) => [
+        name,
+        [size, theme.get(`text-${name}--line-height`)!],
+      ]),
+  );
   const toPx = (rem: string) => parseFloat(rem) * 16;
 
   it('tunes the text sizes up to lg to Lato and keeps the larger ones', () => {
     // [font size, line height] in px, at the browser's default of 16 px
     const px = Object.fromEntries(
-      Object.entries(sizes).map(([name, [size, { lineHeight }]]) => {
+      Object.entries(sizes).map(([name, [size, lineHeight]]) => {
         // rem, so that the sizes follow the visitor's browser settings
         expect(size).toMatch(/^[\d.]+rem$/);
         expect(lineHeight).toMatch(/^[\d.]+rem$/);
@@ -657,7 +710,7 @@ describe('Type scale', () => {
 
   it('is stated in the README', () => {
     const readme = read('README.md').replace(/ +/g, ' ');
-    Object.entries(sizes).forEach(([name, [size, { lineHeight }]]) => {
+    Object.entries(sizes).forEach(([name, [size, lineHeight]]) => {
       expect(readme).toMatch(
         new RegExp(
           `\\| \`text-${name}\` \\|.*\\| ${toPx(size)} / ${toPx(lineHeight)} px \\|`,
@@ -682,12 +735,7 @@ describe('Brand code font', () => {
   );
 
   it('sets Noto Sans Mono as the mono font, for code and pre', () => {
-    const fonts = tailwindConfig.theme?.extend?.fontFamily as Record<
-      string,
-      string[]
-    >;
-    expect(fonts.mono[0]).toBe('Noto Sans Mono');
-    expect(fonts.mono).toContain('monospace');
+    expect(theme.get('font-mono')).toMatch(/^'Noto Sans Mono', .*\bmonospace$/);
   });
 
   it('serves regular and bold Latin from the repository, with the licence', () => {

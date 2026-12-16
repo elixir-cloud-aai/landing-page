@@ -1,13 +1,12 @@
 /**
  * The colours of the site: the palette of the ELIXIR On-Cloud brand kit
  * (release v1.1.0, https://github.com/elixir-cloud-aai/brand/releases/tag/v1.1.0),
- * the ELIXIR brand colours and the kit's own additions. `tailwind.config.ts`
- * takes them from here
- * (classes such as `bg-brand-royal`). The theme tokens in
- * `src/styles/globals.css` and a few literals (e.g. three.js colours, the
- * home page background) are written out separately;
- * `src/test/brand.test.ts` checks that each is one of these colours or one
- * of their tints. See "Brand" in the README for their roles.
+ * the ELIXIR brand colours and the kit's own additions. Tailwind's theme in
+ * `src/styles/globals.css` repeats them (for classes such as
+ * `bg-brand-royal`). Its theme tokens and a few literals (e.g. three.js
+ * colours, the home page background) are written out separately as well;
+ * `src/test/brand.test.ts` checks that the theme has exactly these colours,
+ * and that each of the others is one of them or of their tints. See "Brand" in the README for their roles.
  */
 export const BRAND = {
   // Each comment: the role in the brand kit, then the site's use where it

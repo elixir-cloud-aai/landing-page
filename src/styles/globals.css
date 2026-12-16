@@ -1,9 +1,100 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind CSS 4, configured here (see "Styling" in the README) */
+@import 'tailwindcss' source('..');
 
-.space-x-6 > :not([hidden]) ~ :not([hidden]) {
-  margin-left: 0;
+/* Dark mode follows the class that next-themes sets on <html> */
+@custom-variant dark (&:is(.dark *));
+/* Hover styles on every device, not only where the main pointer can hover */
+@custom-variant hover (&:hover);
+
+@theme {
+  /* In px, so that they don't follow the visitor's font size */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Replaces Tailwind's palette: the site uses only the brand colours and the
+     theme tokens built from them (below) */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  /* The same as BRAND in src/lib/brand.ts */
+  --color-brand-royal: #023452;
+  --color-brand-royal-deep: #012538;
+  --color-brand-grey: #4d4848;
+  --color-brand-orange: #f47d20;
+  --color-brand-teal: #2aabbf;
+  --color-brand-olive: #bebf32;
+  --color-brand-paper: #faf9f6;
+  --color-brand-tint: #eef2f4;
+  --color-brand-muted: #8a9ba6;
+  --color-brand-muted-dark: #9fb6c6;
+
+  --font-*: initial;
+  /* Lato is the ELIXIR font for websites (ELIXIR Brand Guidelines 2025,
+     pp. 15-17), served from src/fonts/lato/ */
+  --font-sans:
+    'Lato', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Noto Sans Mono, the brand kit's font for code, served from
+     src/fonts/noto-sans-mono/; Tailwind's base styles give it to code, kbd,
+     samp and pre */
+  --font-mono:
+    'Noto Sans Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Lato's lower-case letters are shorter than those of many system fonts (its
+     x-height is only 0.51 em), so the sizes of small text are about 7 % larger
+     than Tailwind's (12, 14, 16 and 18 px); headings from `text-xl` keep
+     Tailwind's sizes. Keep in step with CARD_TEXT_PX and CARD_TITLE_PX in
+     src/lib/card-text.ts and with the cookie dialog and body below. */
+  --text-xs: 0.8125rem; /* 13 / 18 px */
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem; /* 15 / 22 px */
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1.0625rem; /* 17 / 26 px */
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.1875rem; /* 19 / 28 px */
+  --text-lg--line-height: 1.75rem;
+
+  /* The site loads Lato in 400, 700 and 900 only (src/fonts/lato/), so the
+     weights in between map to those, instead of letting browsers pick or fake
+     one: medium is regular, semibold is bold, extrabold is black */
+  --font-weight-medium: 400;
+  --font-weight-semibold: 700;
+  --font-weight-extrabold: 900;
+}
+
+/* The theme tokens defined for light and dark mode below. `inline`: the
+   classes use the tokens themselves, so that they follow the mode. */
+@theme inline {
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-heading: rgb(var(--heading));
+  --color-card: rgb(var(--card));
+  --color-card-foreground: rgb(var(--card-foreground));
+  --color-popover: rgb(var(--popover));
+  --color-popover-foreground: rgb(var(--popover-foreground));
+  --color-primary: rgb(var(--primary));
+  --color-primary-foreground: rgb(var(--primary-foreground));
+  --color-secondary: rgb(var(--secondary));
+  --color-secondary-foreground: rgb(var(--secondary-foreground));
+  --color-muted: rgb(var(--muted));
+  --color-muted-foreground: rgb(var(--muted-foreground));
+  --color-accent: rgb(var(--accent));
+  --color-accent-foreground: rgb(var(--accent-foreground));
+  --color-link: rgb(var(--link));
+  --color-highlight: rgb(var(--highlight));
+  --color-destructive: rgb(var(--destructive));
+  --color-success: rgb(var(--success));
+  --color-warning: rgb(var(--warning));
+  --color-border: rgb(var(--border));
+  --color-input: rgb(var(--input));
+  --color-ring: rgb(var(--ring));
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
 }
 
 /* Respect users who ask the OS for less motion. */
@@ -27,7 +118,7 @@ ion-icon {
 
 /* The cookie banner in the brand colours and font, light and dark */
 html #cc-main {
-  font-size: 1.0625rem; /* text-base in tailwind.config.ts */
+  font-size: 1.0625rem; /* text-base */
   --cc-font-family: Lato, sans-serif;
   --cc-bg: rgb(var(--card));
   --cc-primary-color: rgb(var(--foreground));
@@ -55,8 +146,8 @@ html #cc-main {
 
 @layer base {
   /*
-   * Design tokens. Values are bare RGB channels ("R G B") so Tailwind's
-   * opacity modifiers work, e.g. `bg-card/70` -> rgb(var(--card) / 0.7).
+   * Design tokens. Values are bare RGB channels ("R G B") so that
+   * they take an opacity here, e.g. `rgb(var(--ring) / 0.18)`.
    * Every value is a brand colour or one of its tints (src/lib/brand.ts;
    * roles in "Brand" in the README); src/test/brand.test.ts checks this.
    */
@@ -115,8 +206,16 @@ html #cc-main {
     border-color: rgb(var(--border));
     outline-color: rgb(var(--ring));
   }
+  /* Tailwind 4 leaves the default cursor on buttons */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Nor does it remove the native look of search fields (Safari) */
+  [type='search'] {
+    appearance: textfield;
+  }
   html {
-    @apply font-sans;
     color-scheme: light;
   }
   html.dark {

@@ -63,7 +63,7 @@ export default function PrivacyPage() {
   return (
     <div className="bg-background">
       <div className="mx-auto max-w-3xl px-6 py-16 lg:py-20">
-        <span className="inline-flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-sm">
+        <span className="inline-flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-xs">
           <ShieldCheck className="h-3.5 w-3.5 text-primary" />
           Privacy
         </span>

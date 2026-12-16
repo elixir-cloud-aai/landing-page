@@ -94,7 +94,7 @@ export function Card({
       className={cn(
         // Sections sit on the rows of the grid; the card's own gap is 0, as
         // the sections bring their spacing
-        'grid min-w-0 scroll-mt-28 grid-rows-subgrid gap-y-0 rounded-2xl border bg-card text-card-foreground shadow-sm transition-[border-color,box-shadow] duration-200 [overflow-wrap:anywhere] hover:shadow-lg target:ring-2 target:ring-primary/30',
+        'grid min-w-0 scroll-mt-28 grid-rows-subgrid gap-y-0 rounded-2xl border bg-card text-card-foreground shadow-xs transition-[border-color,box-shadow] duration-200 [overflow-wrap:anywhere] hover:shadow-lg target:ring-2 target:ring-primary/30',
         ROW_SPAN[layout],
         layout === 'person' && EQUAL_HEIGHT,
         dashed

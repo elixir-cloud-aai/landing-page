@@ -162,7 +162,7 @@ export function FilterBar({
           <span className="sr-only">Search {noun}</span>
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
-            className="h-10 w-full rounded-lg border border-input bg-card pl-9 pr-9 text-sm shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+            className="h-10 w-full rounded-lg border border-input bg-card pl-9 pr-9 text-sm shadow-xs outline-hidden transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder={placeholder}
             type="search"
@@ -171,7 +171,7 @@ export function FilterBar({
           {query && (
             <button
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-[0.25rem] p-1 text-muted-foreground hover:text-foreground"
               onClick={() => onQueryChange('')}
               type="button"
             >

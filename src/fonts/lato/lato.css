@@ -4,7 +4,7 @@
  * files stay pinned. Files from Fontsource (@fontsource/lato 5.3.1), split
  * into Latin and Latin Extended by unicode-range, so browsers only download
  * the subset a page needs. Licence: SIL Open Font License 1.1 (OFL.txt).
- * Tailwind maps its weights to these (fontWeight in tailwind.config.ts).
+ * Tailwind maps its weights to these (--font-weight-* in globals.css).
  */
 
 @font-face {

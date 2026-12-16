@@ -9,7 +9,7 @@ function Card({
   return (
     <div
       className={cn(
-        'flex flex-col overflow-hidden rounded-xl border bg-card text-sm text-card-foreground shadow-sm',
+        'flex flex-col overflow-hidden rounded-xl border bg-card text-sm text-card-foreground shadow-xs',
         size === 'sm' ? 'gap-3' : 'gap-4',
         className,
       )}

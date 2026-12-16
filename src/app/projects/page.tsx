@@ -189,7 +189,7 @@ function FeaturedProject({
   reversed: boolean;
 }) {
   return (
-    <Card className="group overflow-hidden rounded-3xl border-border/60 bg-card/70 shadow-sm transition-all duration-300 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/5">
+    <Card className="group overflow-hidden rounded-3xl border-border/60 bg-card/70 shadow-xs transition-all duration-300 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/5">
       <div
         className={`grid lg:grid-cols-2 ${reversed ? 'lg:[&>*:first-child]:order-2' : ''}`}
       >
@@ -232,14 +232,14 @@ function FeaturedProject({
             </div>
           )}
 
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-royal-deep/60 via-brand-royal-deep/10 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t/srgb from-brand-royal-deep/60 via-brand-royal-deep/10 to-transparent" />
 
           <div className="absolute left-5 top-5 flex flex-wrap gap-2">
             <Badge className="rounded-full bg-background/90 text-foreground hover:bg-background">
               {project.category}
             </Badge>
             <Badge
-              className="rounded-full bg-brand-royal-deep/50 text-white backdrop-blur"
+              className="rounded-full bg-brand-royal-deep/50 text-white backdrop-blur-sm"
               variant="secondary"
             >
               {project.status}
@@ -438,7 +438,7 @@ function ProjectCard({ project }: { project: any }) {
             src={project.images.thumbnail || project.images.cover}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-royal-deep/50 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t/srgb from-brand-royal-deep/50 via-transparent to-transparent" />
         <div className="absolute left-4 top-4">
           <Badge className="rounded-full bg-background/90 text-foreground hover:bg-background">
             {project.category}
@@ -446,7 +446,7 @@ function ProjectCard({ project }: { project: any }) {
         </div>
         <div className="absolute bottom-4 right-4">
           <Badge
-            className="rounded-full bg-brand-royal-deep/60 text-white backdrop-blur"
+            className="rounded-full bg-brand-royal-deep/60 text-white backdrop-blur-sm"
             variant="secondary"
           >
             {project.status}

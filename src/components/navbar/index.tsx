@@ -96,7 +96,7 @@ const NavBar: FC<NavbarProps> = ({
           incomplete and/or outdated content.
           <button
             aria-label="Dismiss banner"
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 hover:bg-white/15"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-[0.25rem] p-1 hover:bg-white/15"
             onClick={() => {
               setShowBanner(false);
               try {
