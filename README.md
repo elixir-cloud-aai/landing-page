@@ -294,14 +294,14 @@ The font files are in the repository ([`src/fonts/lato/`](src/fonts/lato/),
 from Fontsource, under the SIL Open Font License 1.1 in `OFL.txt`), so builds
 need no network and visitors' browsers don't contact Google. Tailwind's
 in-between weights map to the loaded ones: `font-medium` is regular,
-`font-semibold` bold and `font-extrabold` black (`fontWeight` in
-[`tailwind.config.ts`](tailwind.config.ts)).
+`font-semibold` bold and `font-extrabold` black (`--font-weight-*` in
+[`src/styles/globals.css`](src/styles/globals.css)).
 
 **Type scale:** Lato's lower-case letters are shorter than those of many
 system fonts at the same size (its x-height is only 0.51 em), so small text
 in Tailwind's sizes looks too small. The four small sizes are therefore about
-7 % larger (`fontSize` in [`tailwind.config.ts`](tailwind.config.ts)); headings
-from `text-xl` on keep Tailwind's sizes:
+7 % larger (`--text-*` in [`src/styles/globals.css`](src/styles/globals.css));
+headings from `text-xl` on keep Tailwind's sizes:
 
 | Class       | Used for                                          | Size / line height | Tailwind's default |
 | ----------- | ------------------------------------------------- | ------------------ | ------------------ |
@@ -322,12 +322,12 @@ Fontsource, SIL Open Font License 1.1). It is Tailwind's `font-mono`, so
 inline code, `pre` blocks and the terminal use it.
 
 **Colours:** only the brand colours, defined in
-[`src/lib/brand.ts`](src/lib/brand.ts) for Tailwind. Tailwind's own palette
-is switched off (`theme.colors` in [`tailwind.config.ts`](tailwind.config.ts)):
-use the theme tokens (`bg-primary`, `text-muted-foreground`, ...) or the
+[`src/lib/brand.ts`](src/lib/brand.ts) and, for Tailwind, as
+`--color-brand-*` in [`src/styles/globals.css`](src/styles/globals.css) (a test
+checks that they agree). Tailwind's own palette is switched off
+(`--color-*: initial`): use the theme tokens (`bg-primary`, `text-muted-foreground`, ...) or the
 brand colours (`bg-brand-royal`, `text-brand-teal`, ...), with any opacity.
-The tokens in [`src/styles/globals.css`](src/styles/globals.css) are RGB
-channels of brand colours, of their 75, 50 and 25 % tints (guidelines
+The tokens, in the same file, are RGB channels of brand colours, of their 75, 50 and 25 % tints (guidelines
 p. 14), or white. The tests check that no other colour is used and that the
 token pairs used together reach the WCAG contrast for text (4.5:1).
 
@@ -399,6 +399,23 @@ icons in
 header on desktop, 130 px on phones and 145 px in the footer (decision of
 13 Dec). A 300 px lockup would need an 83 px high header and wouldn't fit
 next to the menu on phones.
+
+## Styling
+
+The site uses [Tailwind CSS](https://tailwindcss.com/) 4, as a PostCSS plugin
+([`postcss.config.js`](postcss.config.js)). There is no JavaScript
+configuration: the theme (`@theme`), the variants and the base styles are in
+[`src/styles/globals.css`](src/styles/globals.css). Tailwind looks for class
+names in `src/` only.
+
+Some settings keep what Tailwind 4 would change: breakpoints are in px, hover
+styles also apply on touch screens, and buttons have the pointer cursor.
+Gradients name their colour space (`bg-linear-to-t/srgb`), as Tailwind 4 mixes
+colours in Oklab otherwise.
+
+**Browsers:** Tailwind 4 needs at least Safari 16.4, Chrome 111 or Firefox 128
+(see its [upgrade guide][tailwind-browsers]); in older browsers, parts of the
+site may look wrong.
 
 ## Development
 
@@ -650,4 +667,5 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [orcid-brand]: https://info.orcid.org/brand-guidelines/
 [orcid-display]: https://info.orcid.org/documentation/integration-guide/orcid-id-display-guidelines/
 [orcid-library]: https://orcid.filecamp.com/s/o/LdPTOOrMoSrjElD5/OJjCdaqbG7Jdu0ga
+[tailwind-browsers]: https://tailwindcss.com/docs/upgrade-guide#browser-requirements
 [website]: https://elixir-on.cloud/
