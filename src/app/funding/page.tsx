@@ -131,7 +131,7 @@ export default function FundingPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Search Input */}
-            <div className="relative flex-1 sm:w-72 sm:flex-initial">
+            <div className="relative flex-1 sm:w-80 sm:flex-initial">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 className="h-10 rounded-xl pl-9 pr-9"
@@ -252,7 +252,7 @@ function FundingCard({ item }: { item: Grant }) {
 
         {/* Project Title */}
         <div>
-          <h3 className="text-base font-semibold text-card-foreground line-clamp-2 leading-snug">
+          <h3 className="text-base font-semibold text-card-foreground line-clamp-4 leading-snug">
             {item.project}
           </h3>
         </div>
@@ -271,7 +271,7 @@ function FundingCard({ item }: { item: Grant }) {
         {/* Duration */}
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Calendar className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70" />
-          <span className="truncate">{item.formattedDuration}</span>
+          <span>{item.formattedDuration}</span>
         </div>
       </div>
     </Card>
@@ -284,7 +284,7 @@ function Stat({ value, label }: { value: number; label: string }) {
       <div className="text-xl font-bold tracking-tight sm:text-2xl">
         {value}
       </div>
-      <div className="mt-1 text-[11px] text-muted-foreground sm:text-xs">
+      <div className="mt-1 text-[12px] text-muted-foreground sm:text-xs">
         {label}
       </div>
     </div>

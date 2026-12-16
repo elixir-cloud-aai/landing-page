@@ -149,7 +149,7 @@ export function ValuePoints({ points }: { points: string[] }) {
             aria-hidden="true"
             className="mt-0.5 h-4 w-4 shrink-0 text-success"
           />
-          <span className="min-w-0 leading-5 text-foreground/80">{point}</span>
+          <span className="min-w-0 text-foreground/80">{point}</span>
         </li>
       ))}
     </ul>
@@ -178,7 +178,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-md px-2 py-0.5 text-[11px]',
+        'inline-flex items-center rounded-md px-2 py-0.5 text-[12px]',
         tone === 'neutral' &&
           'border bg-secondary font-medium text-secondary-foreground',
         tone === 'teal' && 'bg-brand-teal/15 font-semibold text-foreground',
@@ -228,7 +228,7 @@ function StatusBadge({ status }: { status: NodeStatus }) {
   return (
     <span
       className={cn(
-        'shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-foreground',
+        'shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold text-foreground',
         status === 'live' ? 'bg-success/15' : 'bg-warning/15',
       )}
     >
@@ -339,7 +339,7 @@ export function ContactSection({
             ) : (
               <div
                 aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-[12px] font-semibold text-muted-foreground"
               >
                 {initials(person.name)}
               </div>

@@ -467,11 +467,11 @@ function ContributorListItem({
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
-    <div className="px-3 py-4 text-center sm:px-6" data-testid="stat">
+    <div className="px-2 py-4 text-center sm:px-6" data-testid="stat">
       <div className="text-xl font-bold tracking-tight sm:text-2xl">
         {value}
       </div>
-      <div className="mt-1 text-[11px] text-muted-foreground sm:text-xs">
+      <div className="mt-1 text-[12px] text-muted-foreground sm:text-xs">
         {label}
       </div>
     </div>
@@ -539,7 +539,7 @@ function ContributorCard({
         {/* Roles; affiliations are in the subtitle */}
         {roles.length > 0 && (
           <div className="space-y-2 pt-2">
-            <span className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+            <span className="text-[12px] font-semibold tracking-wider text-muted-foreground uppercase">
               Roles
             </span>
             <div className="flex flex-wrap gap-1.5">

@@ -8,9 +8,9 @@ const WIDTHS: Record<string, number> = widths;
 // Characters missing from the table count as wide as the widest letter
 const FALLBACK = WIDTHS.W;
 
-// Font size of the card texts in px (Tailwind `text-sm`); change it with the
+// Font size of the card texts in px (`text-sm` in tailwind.config.ts); change it with the
 // classes of the sections in src/components/catalog/card.tsx
-export const CARD_TEXT_PX = 14;
+export const CARD_TEXT_PX = 15;
 
 // A text may use this share of the space it has
 export const SAFETY = 0.97;

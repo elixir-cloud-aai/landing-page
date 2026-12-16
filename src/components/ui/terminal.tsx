@@ -496,12 +496,12 @@ export function Terminal({
             <div className="h-3 w-3 rounded-full bg-brand-olive transition-colors hover:bg-brand-olive/80" />
             <div className="h-3 w-3 rounded-full bg-brand-teal transition-colors hover:bg-brand-teal/80" />
           </div>
-          <div className="flex-1 text-center">
-            <span className="truncate text-xs text-brand-muted-dark">
+          <div className="min-w-0 flex-1 truncate text-center">
+            <span className="text-xs text-brand-muted-dark">
               {username} — bash
             </span>
           </div>
-          <div className="w-[52px]" />
+          <div className="hidden w-[52px] sm:block" />
         </div>
 
         {/* Terminal Content */}

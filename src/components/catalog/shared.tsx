@@ -92,7 +92,7 @@ export function FilterChips({
           <button
             aria-pressed={active}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+              'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium transition-colors',
               active
                 ? 'border-primary bg-primary text-primary-foreground'
                 : 'bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
@@ -104,7 +104,7 @@ export function FilterChips({
             {option.label}
             <span
               className={cn(
-                'rounded-full px-1.5 text-[10px]',
+                'rounded-full px-1.5 text-[11px]',
                 active ? 'bg-white/20' : 'bg-muted',
               )}
             >

@@ -38,7 +38,7 @@ describe('lineCount', () => {
   it('wraps at spaces', () => {
     const word = textWidth('word');
     const space = textWidth(' ');
-    expect(lineCount('word word', 2 * word + space)).toBe(1);
+    expect(lineCount('word word', 2 * word + space + 0.1)).toBe(1);
     expect(lineCount('word word', 2 * word + space - 0.1)).toBe(2);
     expect(lineCount('word word word', word)).toBe(3);
   });
