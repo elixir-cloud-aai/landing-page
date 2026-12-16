@@ -104,7 +104,7 @@ export function FilterChips({
             {option.label}
             <span
               className={cn(
-                'rounded-full px-1.5 text-[10px]',
+                'rounded-full px-1.5 text-[11px]',
                 active ? 'bg-white/20' : 'bg-muted',
               )}
             >

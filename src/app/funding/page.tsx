@@ -284,7 +284,7 @@ function Stat({ value, label }: { value: number; label: string }) {
       <div className="text-xl font-bold tracking-tight sm:text-2xl">
         {value}
       </div>
-      <div className="mt-1 text-[11px] text-muted-foreground sm:text-xs">
+      <div className="mt-1 text-[12px] text-muted-foreground sm:text-xs">
         {label}
       </div>
     </div>

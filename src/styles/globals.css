@@ -27,6 +27,7 @@ ion-icon {
 
 /* The cookie banner in the brand colours and font, light and dark */
 html #cc-main {
+  font-size: 1.0625rem; /* text-base in tailwind.config.ts */
   --cc-font-family: Lato, sans-serif;
   --cc-bg: rgb(var(--card));
   --cc-primary-color: rgb(var(--foreground));

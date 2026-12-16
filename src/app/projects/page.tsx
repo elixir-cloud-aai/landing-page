@@ -355,7 +355,7 @@ function FeaturedProject({
               {project.metrics.map((metric: any) => (
                 <div className="rounded-xl bg-muted/50 p-3" key={metric.label}>
                   <p className="text-lg font-bold">{metric.value}</p>
-                  <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+                  <p className="mt-0.5 text-[12px] leading-4 text-muted-foreground">
                     {metric.label}
                   </p>
                 </div>
@@ -550,7 +550,7 @@ function Meta({
     <div>
       <div className="mb-1.5 flex items-center gap-1.5 text-muted-foreground">
         {icon}
-        <span className="text-[11px] uppercase tracking-wider">{label}</span>
+        <span className="text-[12px] uppercase tracking-wider">{label}</span>
       </div>
       <p className="line-clamp-1 text-sm font-medium">{value || 'N/A'}</p>
     </div>
