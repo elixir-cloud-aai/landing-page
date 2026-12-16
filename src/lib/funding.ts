@@ -139,23 +139,36 @@ export function recipientLabel(count: number): string {
   return count === 1 ? 'Recipient' : 'Recipients';
 }
 
+// A full https URL with a host. A pattern, as this also runs in browsers,
+// where older ones lack `URL.canParse`.
+const isHttpsUrl = (url: string) => /^https:\/\/[^\s/?#]+/.test(url);
+
 /**
  * Returns the grants after checking that each names a known programme, so
- * that none is listed without its logo and filter, and that its links use
- * https. Pages are prerendered, so a bad entry fails the build.
+ * that none is listed without its logo and filter, that Horizon Europe
+ * grants have the EU emblem and a text to acknowledge it, and that links are
+ * full https URLs. Pages are prerendered, so a bad entry fails the build.
  */
 export function checkGrants(
   data: readonly (Omit<Grant, 'category'> & { category: string })[],
 ): Grant[] {
   const known = new Set<string>(PROGRAMMES.map(({ name }) => name));
-  data.forEach(({ project, category, links }) => {
+  data.forEach(({ project, category, acknowledgement, links }) => {
     if (!known.has(category)) {
       throw new Error(
         `The grant "${project}" has the unknown programme "${category}"`,
       );
     }
+    if (
+      category === HORIZON_EUROPE &&
+      !(acknowledgement?.euEmblem && acknowledgement.text.trim())
+    ) {
+      throw new Error(
+        `The Horizon Europe grant "${project}" needs the EU emblem and a text`,
+      );
+    }
     links?.forEach(({ label, url }) => {
-      if (!url.startsWith('https://')) {
+      if (!isHttpsUrl(url)) {
         throw new Error(
           `The grant "${project}" has a link that is not https: "${label}"`,
         );

@@ -48,6 +48,7 @@ export default function FundingPage() {
           item.formattedDuration,
           item.acknowledgement?.text ?? '',
           ...item.recipients,
+          ...(item.links ?? []).map(({ label }) => label),
         ].some((text) => text.toLowerCase().includes(q));
 
       return matchesSearch && matchesAny(selected, [filterId(item.category)]);

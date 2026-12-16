@@ -136,6 +136,10 @@ describe('Funding page', () => {
     ['2021', (g: Grant) => g.formattedDuration.includes('2021')],
     ['101131096', (g: Grant) => g.grantNumber === '101131096'],
     ['horizon europe', (g: Grant) => g.category === HORIZON_EUROPE],
+    [
+      'cordis',
+      (g: Grant) => !!g.links?.some(({ label }) => label === 'CORDIS'),
+    ],
   ])('finds grants by the texts on their card: %s', async (query, matches) => {
     render(<FundingPage />);
     await userEvent.setup().type(screen.getByRole('textbox'), query);
