@@ -126,7 +126,7 @@ export default function ContributorsPage() {
             <div className="relative z-10 max-w-xl">
               {/* Badge */}
               <Badge
-                className="mb-6 rounded-full border border-border bg-card/85 px-4 py-1.5 text-xs font-medium shadow-sm"
+                className="mb-6 rounded-full border border-border bg-card/85 px-4 py-1.5 text-xs font-medium shadow-xs"
                 variant="secondary"
               >
                 <Sparkles className="mr-1.5 h-3.5 w-3.5" />
@@ -149,7 +149,7 @@ export default function ContributorsPage() {
               </p>
 
               {/* Stats */}
-              <div className="mt-10 grid max-w-lg grid-cols-3 overflow-hidden rounded-2xl border border-border bg-card/60 shadow-sm">
+              <div className="mt-10 grid max-w-lg grid-cols-3 overflow-hidden rounded-2xl border border-border bg-card/60 shadow-xs">
                 <div className="px-4 py-5">
                   <Stat label="Contributors" value={people.length} />
                 </div>
@@ -219,7 +219,7 @@ export default function ContributorsPage() {
                 />
               </div>
 
-              <div className="pointer-events-none absolute bottom-0 left-0 h-24 w-full bg-gradient-to-t from-background to-transparent" />
+              <div className="pointer-events-none absolute bottom-0 left-0 h-24 w-full bg-linear-to-t/srgb from-background to-transparent" />
             </div>
           </div>
         </div>
@@ -272,7 +272,7 @@ export default function ContributorsPage() {
                 aria-label="Grid view"
                 className={`flex h-8 w-8 items-center justify-center rounded-lg transition-all ${
                   viewMode === 'grid'
-                    ? 'bg-background text-foreground shadow-sm'
+                    ? 'bg-background text-foreground shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
                 onClick={() => setViewMode('grid')}
@@ -283,7 +283,7 @@ export default function ContributorsPage() {
                 aria-label="List view"
                 className={`flex h-8 w-8 items-center justify-center rounded-lg transition-all ${
                   viewMode === 'list'
-                    ? 'bg-background text-foreground shadow-sm'
+                    ? 'bg-background text-foreground shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
                 onClick={() => setViewMode('list')}
@@ -299,7 +299,7 @@ export default function ContributorsPage() {
           columns={viewMode === 'grid' ? CARD_COLUMNS.contributors : undefined}
           empty={
             <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">
-              <div className="mb-4 rounded-2xl border bg-card p-4 shadow-sm">
+              <div className="mb-4 rounded-2xl border bg-card p-4 shadow-xs">
                 <Users className="h-7 w-7 text-muted-foreground" />
               </div>
               <h3 className="text-lg font-semibold">No contributors found</h3>

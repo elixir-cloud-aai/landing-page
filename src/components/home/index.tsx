@@ -95,14 +95,14 @@ const Home: FC = () => {
         numSquares={30}
         repeatDelay={1}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-transparent to-white/90 dark:from-brand-royal-deep/65 dark:to-brand-royal-deep/95" />
+      <div className="absolute inset-0 bg-linear-to-b/srgb from-white/55 via-transparent to-white/90 dark:from-brand-royal-deep/65 dark:via-none dark:to-brand-royal-deep/95" />
 
       <main className="relative mx-auto flex min-h-screen flex-col px-4 py-6 sm:px-6 md:px-10 md:py-10 lg:px-16">
         <section className="flex flex-1">
           <div className="grid w-full min-w-0 grid-cols-1 gap-12 p-5 sm:p-8 md:p-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:p-16 bg-card/85 border border-border rounded-[11px] dark:border-white/10 dark:bg-brand-royal-deep/70 dark:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.75)]">
             <ZoomIn>
               <div className="flex flex-col justify-center">
-                <div className="inline-flex w-fit items-center rounded-full border border-brand-teal/30 bg-brand-teal/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.3em] text-foreground shadow-sm dark:border-brand-teal/40 dark:bg-brand-teal/10">
+                <div className="inline-flex w-fit items-center rounded-full border border-brand-teal/30 bg-brand-teal/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.3em] text-foreground shadow-xs dark:border-brand-teal/40 dark:bg-brand-teal/10">
                   ELIXIR On-Cloud
                 </div>
 
@@ -113,7 +113,7 @@ const Home: FC = () => {
                   </p>
                   {/* The mission, then "Federating" with the morphing words
                       in display size */}
-                  <h1 className="max-w-4xl break-words text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.04em] text-heading sm:text-5xl md:text-6xl">
+                  <h1 className="max-w-4xl break-words text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.04em] text-heading sm:text-5xl sm:leading-none md:text-6xl">
                     Blueprints for standards-based compute federation in the
                     life sciences
                     <span
@@ -123,7 +123,7 @@ const Home: FC = () => {
                     </span>
                     <span className="block">{renderTextLoop()}</span>
                   </h1>
-                  <p className="max-w-2xl text-pretty text-base leading-8 text-muted-foreground md:text-lg">
+                  <p className="max-w-2xl text-pretty text-base leading-8 text-muted-foreground md:text-lg md:leading-7">
                     Analyses travel to the data, wherever it lives – and its
                     owners stay in control.
                   </p>
@@ -147,7 +147,7 @@ const Home: FC = () => {
 
             <ZoomIn>
               <div className="flex items-center justify-center">
-                <div className="relative my-16 h-[700px] w-full max-w-lg overflow-hidden rounded-xl bg-white p-10 shadow-sm ring-1 shadow-black/10 ring-brand-royal/10 sm:my-24 sm:h-[300px] md:my-32 md:h-[400px] dark:bg-card">
+                <div className="relative my-16 h-[700px] w-full max-w-lg overflow-hidden rounded-xl bg-white p-10 shadow-xs ring-1 shadow-black/10 ring-brand-royal/10 sm:my-24 sm:h-[300px] md:my-32 md:h-[400px] dark:bg-card">
                   <h2 className="mb-4 text-2xl font-semibold text-heading">
                     All over the world
                   </h2>
@@ -177,7 +177,7 @@ const Home: FC = () => {
         <ZoomIn>
           <section className="pb-8 pt-12 md:pt-16">
             <div className="grid gap-8 rounded-2xl bg-card/85 border border-border p-6 dark:border-white/10 dark:bg-brand-royal-deep/70 dark:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.75)] md:p-10 lg:grid-cols-[1.1fr_0.9fr] dark:border-white/10 dark:bg-brand-royal-deep/60">
-              <div className="space-y-5">
+              <div className="*:not-first:mt-5">
                 {/* No title: it would repeat the page */}
                 <h2 className="text-sm font-medium uppercase tracking-[0.32em] text-link">
                   Project focus

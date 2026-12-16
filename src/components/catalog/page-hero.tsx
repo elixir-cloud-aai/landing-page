@@ -42,7 +42,7 @@ export function PageHero({
       />
       <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-16 lg:px-8 lg:pb-20 lg:pt-20">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-xs">
             <span className="text-primary">{icon}</span>
             {eyebrow}
           </span>
@@ -61,7 +61,7 @@ export function PageHero({
 
         <dl
           className={
-            'mx-auto mt-12 grid overflow-hidden rounded-2xl border bg-card shadow-sm ' +
+            'mx-auto mt-12 grid overflow-hidden rounded-2xl border bg-card shadow-xs ' +
             (STATS_GRID[stats.length] ?? STATS_GRID_WRAPPED)
           }
         >
@@ -88,7 +88,7 @@ export function PageHero({
                   // Stretched over the stat, so the label is clickable too
                   <Link
                     aria-label={`${stat.value} ${stat.label}`}
-                    className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+                    className="outline-hidden after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
                     href={stat.href}
                   >
                     {stat.value}
@@ -108,7 +108,7 @@ export function PageHero({
 export function FeedbackCallout({ subject }: { subject: string }) {
   return (
     <section className="mx-auto max-w-7xl px-6 pb-20 lg:px-8">
-      <div className="flex flex-col items-start gap-4 rounded-2xl border bg-card p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div className="flex flex-col items-start gap-4 rounded-2xl border bg-card p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
           <h2 className="text-lg font-semibold">
             Missing a {subject}, or spotted an error?

@@ -44,7 +44,7 @@ const LayoutInner: FC<{ children: React.ReactNode }> = ({ children }) => {
           theme={theme}
           toggleDarkMode={themeValue.toggleDarkMode}
         />
-        <main className="flex-grow">{children}</main>
+        <main className="grow">{children}</main>
         <Footer />
         <CookieConsent />
         <Suspense fallback={null}>
