@@ -213,7 +213,6 @@ html #cc-main {
   }
   /* Nor does it remove the native look of search fields (Safari) */
   [type='search'] {
-    -webkit-appearance: textfield;
     appearance: textfield;
   }
   html {

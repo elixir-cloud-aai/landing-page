@@ -283,9 +283,11 @@ describe('Brand colours', () => {
       ([name]) => !name.startsWith('brand-'),
     );
     // Exactly the tokens that globals.css defines
-    const root = /:root\s*{([^}]*)}/.exec(read('src/styles/globals.css'))![1];
+    const rootBlock = /:root\s*{([^}]*)}/.exec(
+      read('src/styles/globals.css'),
+    )![1];
     expect(tokens.map(([name]) => name).sort()).toEqual(
-      Object.keys(tokensOf(root)).sort(),
+      Object.keys(tokensOf(rootBlock)).sort(),
     );
     tokens.forEach(([name, value]) =>
       expect(value).toBe(`rgb(var(--${name}))`),
