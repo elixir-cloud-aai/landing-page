@@ -211,6 +211,11 @@ html #cc-main {
   [role='button']:not(:disabled) {
     cursor: pointer;
   }
+  /* Nor does it remove the native look of search fields (Safari) */
+  [type='search'] {
+    -webkit-appearance: textfield;
+    appearance: textfield;
+  }
   html {
     color-scheme: light;
   }
