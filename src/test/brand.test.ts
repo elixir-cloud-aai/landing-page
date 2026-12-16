@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { BRAND, tint, TINT_LEVELS } from '@/lib/brand';
 import { CARD_TEXT_PX, CARD_TITLE_PX } from '@/lib/card-text';
 import baseSeo from '@/seo/base-seo';
-import defaultTheme from 'tailwindcss/defaultTheme';
 
 // Checks that the site follows the ELIXIR brand (ELIXIR Brand Guidelines
 // 2025, which apply to ELIXIR Commissioned Services): the brand colours only,
@@ -14,23 +13,28 @@ const root = resolve(__dirname, '../..');
 const src = join(root, 'src');
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
 
-// The variables of Tailwind's theme: the `@theme` blocks of globals.css
-const theme = new Map(
-  [
-    ...read('src/styles/globals.css')
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .matchAll(/@theme(?: inline)?\s*{([^}]*)}/g),
-  ].flatMap(([, block]) =>
-    [...block.matchAll(/--([\w*-]+):\s*([^;]+);/g)].map(
-      ([, name, value]): [string, string] => [name, value.replace(/\s+/g, ' ')],
+// The variables in a stylesheet's `@theme` blocks (without nested blocks)
+const themeIn = (path: string) =>
+  new Map(
+    [
+      ...read(path)
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .matchAll(/@theme(?: [\w ]+)?\s*{([^}]*)}/g),
+    ].flatMap(([, block]) =>
+      [...block.matchAll(/--([\w*-]+):\s*([^;]+);/g)].map(
+        ([, name, value]): [string, string] => [
+          name,
+          value.replace(/\s+/g, ' '),
+        ],
+      ),
     ),
-  ),
-);
+  );
+const theme = themeIn('src/styles/globals.css');
 
-// The theme's variables in one namespace, e.g. `text` for `--text-*`
-const themeOf = (namespace: string): Record<string, string> =>
+// A theme's variables in one namespace, e.g. `text` for `--text-*`
+const themeOf = (namespace: string, from = theme): Record<string, string> =>
   Object.fromEntries(
-    [...theme]
+    [...from]
       .filter(([name]) => name.startsWith(`${namespace}-`))
       .map(([name, value]) => [name.slice(namespace.length + 1), value]),
   );
@@ -275,8 +279,14 @@ describe('Brand colours', () => {
         ]),
       ),
     ).toEqual(BRAND);
-    const tokens = Object.entries(colors).slice(brand.length);
-    expect(tokens.length).toBeGreaterThan(20);
+    const tokens = Object.entries(colors).filter(
+      ([name]) => !name.startsWith('brand-'),
+    );
+    // Exactly the tokens that globals.css defines
+    const root = /:root\s*{([^}]*)}/.exec(read('src/styles/globals.css'))![1];
+    expect(tokens.map(([name]) => name).sort()).toEqual(
+      Object.keys(tokensOf(root)).sort(),
+    );
     tokens.forEach(([name, value]) =>
       expect(value).toBe(`rgb(var(--${name}))`),
     );
@@ -603,7 +613,7 @@ describe('Brand font', () => {
 
   it('maps every font weight the site uses to a loaded one', () => {
     const weights = {
-      ...defaultTheme.fontWeight,
+      ...themeOf('font-weight', themeIn('node_modules/tailwindcss/theme.css')),
       ...themeOf('font-weight'),
     } as Record<string, string>;
     const loaded = new Set(faces.map(({ weight }) => weight));
