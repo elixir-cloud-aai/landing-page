@@ -57,23 +57,43 @@ describe('buttons of a contributor card', () => {
     expect(screen.queryByRole('link', { name: /ORCID/ })).toBeNull();
   });
 
-  // One for each colour mode; decorative, as the link has a name
-  it("show ORCID's own icon files", () => {
+  // Black in light mode, white in dark mode; decorative, as the links have
+  // names
+  it.each([
+    [
+      'Jane Doe on LinkedIn',
+      '/linkedin/InBug-Black.png',
+      '/linkedin/InBug-White.png',
+    ],
+    [
+      'Jane Doe on GitHub',
+      '/github/GitHub_Invertocat_Black.svg',
+      '/github/GitHub_Invertocat_White.svg',
+    ],
+    [
+      ORCID_NAME,
+      '/orcid/ORCID-iD_icon_unauth_BW_vector.svg',
+      '/orcid/ORCID-iD_icon_unauth_reversed_vector.svg',
+    ],
+  ])("%s: shows the brand's own files", (name, black, white) => {
     render(<ContributorCard person={jane} />);
-    const icons = screen
-      .getByRole('link', { name: ORCID_NAME })
-      .querySelectorAll('img');
-    expect(
-      Array.from(icons).map((icon) => [
-        icon.getAttribute('src'),
-        icon.getAttribute('alt'),
-      ]),
-    ).toEqual([
-      ['/orcid/ORCID-iD_icon_unauth_BW_vector.svg', ''],
-      ['/orcid/ORCID-iD_icon_unauth_reversed_vector.svg', ''],
+    const icons = Array.from(
+      screen.getByRole('link', { name }).querySelectorAll('img'),
+    );
+    expect(icons.map((icon) => icon.getAttribute('src'))).toEqual([
+      black,
+      white,
     ]);
+    icons.forEach((icon) => expect(icon).toHaveAttribute('alt', ''));
     expect(icons[0]).toHaveClass('dark:hidden');
     expect(icons[1]).toHaveClass('hidden', 'dark:block');
+  });
+
+  it('show the envelope in the same black and white', () => {
+    render(<ContributorCard person={jane} />);
+    expect(
+      screen.getByRole('link', { name: 'Email Jane Doe' }).querySelector('svg'),
+    ).toHaveClass('text-black', 'dark:text-white');
   });
 
   it.each(BUTTONS)('%s: shows "%s" on hover', async (name, text) => {
@@ -105,5 +125,89 @@ describe('buttons of a contributor card', () => {
       .getByRole('article')
       .querySelector<HTMLElement>('[data-section="buttons"]')!;
     expect(within(bar).queryByRole('link')).toBeNull();
+  });
+});
+
+describe('tags of a contributor card', () => {
+  const busy: Contributor = {
+    name: 'Jane Doe',
+    active: true,
+    roles: [
+      'ELIXIR Hub',
+      'ELIXIR Compute Platform: Coordinator',
+      'ELIXIR Tools Platform: Coordinator',
+      'ELIXIR EOSC Coordinator',
+    ],
+  };
+  const shown = () => screen.getAllByTestId('tag').map((t) => t.textContent);
+  const toggle = () =>
+    screen.getByRole('button', { name: /roles of Jane Doe$/ });
+
+  it('need no "More..." where they fit', () => {
+    render(
+      <ContributorCard person={{ ...busy, roles: busy.roles!.slice(0, 2) }} />,
+    );
+    expect(shown()).toEqual(['Active', 'ELIXIR Compute Platform: Coordinator']);
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('show the rest with "More...", a button apart from the tags', async () => {
+    const user = userEvent.setup();
+    render(<ContributorCard person={busy} />);
+    const all = ['Active', ...busy.roles!.slice(1)];
+    expect(shown().length).toBeLessThan(all.length);
+    expect(shown()).toEqual(all.slice(0, shown().length));
+
+    const button = toggle();
+    expect(button).toHaveTextContent(/^More\.\.\./);
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(button.closest('[data-testid="tag"]')).toBeNull();
+    const list = document.getElementById(
+      button.getAttribute('aria-controls')!,
+    )!;
+    expect(within(list).getAllByTestId('tag')).toHaveLength(shown().length);
+    expect(list).not.toContainElement(button);
+
+    await user.click(button);
+    expect(shown()).toEqual(all);
+    expect(toggle()).toHaveTextContent(/^Less/);
+    expect(toggle()).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  // Fits the two lines of a card in three columns, not the narrower ones
+  it('hide a tag only where the cards are too narrow for it', async () => {
+    const user = userEvent.setup();
+    render(
+      <ContributorCard
+        person={{
+          ...busy,
+          name: 'Alex Kanitz',
+          roles: [
+            'ELIXIR Compute Platform: WP4 Lead',
+            'GA4GH Driver Project Champion',
+          ],
+        }}
+      />,
+    );
+    const last = screen.getByText('GA4GH Driver Project Champion');
+    const button = screen.getByRole('button', { name: /^More/ });
+    expect(last).toHaveClass('hidden', 'xl:inline-flex');
+    expect(button).toHaveClass('xl:hidden');
+    await user.click(button);
+    expect(last).not.toHaveClass('hidden');
+  });
+
+  it('open and close by keyboard, keeping the focus', async () => {
+    const user = userEvent.setup();
+    render(<ContributorCard person={busy} />);
+    const before = shown();
+    await user.tab();
+    expect(toggle()).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(shown()).toHaveLength(4);
+    expect(toggle()).toHaveFocus();
+    await user.keyboard(' ');
+    expect(shown()).toEqual(before);
+    expect(toggle()).toHaveFocus();
   });
 });

@@ -395,7 +395,9 @@ function ContributorListItem({
   return (
     <div
       className={cn(
-        'group relative flex flex-col justify-between gap-4 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-md sm:flex-row sm:items-center',
+        // Fixed width of the first column, so that the tags of all rows start
+        // at the same place
+        'group relative flex flex-col gap-4 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-md md:grid md:grid-cols-[15rem_minmax(0,1fr)_auto] md:items-center',
         highlighted && 'border-primary ring-2 ring-primary/60',
       )}
       role="article"
@@ -412,11 +414,11 @@ function ContributorListItem({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 sm:justify-center">
+      <div className="flex flex-wrap items-center gap-1.5" data-section="tags">
         <ContributorTags person={person} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-t pt-3 sm:border-0 sm:pt-0">
+      <div className="flex flex-wrap items-center gap-2 border-t pt-3 md:border-0 md:pt-0">
         <ContributorButtons person={person} />
       </div>
     </div>

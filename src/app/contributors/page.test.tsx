@@ -2,10 +2,12 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import contributorData from '@/data/contributor.json';
+import { visibleTagCount } from '@/lib/card-text';
 import {
   affiliation,
   type Contributor,
   contributors,
+  isActive,
   isELIXIR,
   isExternal,
   isGSoC,
@@ -45,6 +47,13 @@ const find = (test: (person: Contributor) => boolean, firstPage = true) => {
   }
   return person;
 };
+
+// The tags on a card before "More..." (with three columns; jsdom has no widths)
+const shownTags = (person: Contributor) =>
+  tags(person).slice(0, visibleTagCount(tags(person), 'wide'));
+
+const tagTexts = (tile: Pick<typeof screen, 'getAllByTestId'>) =>
+  tile.getAllByTestId('tag').map((tag) => tag.textContent);
 
 describe('Contributors page', () => {
   it('shows the stats, with the ELIXIR Nodes represented', () => {
@@ -115,8 +124,7 @@ describe('Contributors page', () => {
     render(<ContributorsPage />);
     const person = find((p) => roles(p).length > 0 && !!affiliation(p).flag);
     const tile = within(tileOf(person.name));
-    const listed = tile.getAllByTestId('tag').map((tag) => tag.textContent);
-    expect(listed).toEqual(tags(person));
+    expect(tagTexts(tile)).toEqual(shownTags(person));
     expect(tile.queryByText('Roles')).toBeNull();
   });
 
@@ -136,8 +144,23 @@ describe('Contributors page', () => {
   // Who is active is uniqueg's to record (`active` in contributor.json)
   it('tags only contributors marked active with "Active"', () => {
     render(<ContributorsPage />);
-    const inactive = find((p) => !p.active);
-    expect(within(tileOf(inactive.name)).queryByText('Active')).toBeNull();
+    contributors.slice(0, 20).forEach((person) => {
+      const tag = within(tileOf(person.name)).queryByText('Active');
+      expect(tag !== null, person.name).toBe(isActive(person));
+    });
+  });
+
+  it('lists the active contributors with the "Active" filter', async () => {
+    window.history.replaceState(null, '', '/contributors?filter=active');
+    render(<ContributorsPage />);
+    const active = contributors.filter(isActive);
+    expect(active.length).toBeGreaterThan(0);
+    expect(screen.getByText(/matching your search/)).toHaveTextContent(
+      `of ${active.length} people`,
+    );
+    tiles().forEach((tile) =>
+      expect(within(tile).getAllByTestId('tag')[0]).toHaveTextContent('Active'),
+    );
   });
 
   // All four, where the data has them; also with the list view
@@ -219,9 +242,26 @@ describe('Contributors page', () => {
     expect(item.getByTestId('affiliation').textContent).toBe(
       affiliation(person).label,
     );
-    expect(item.getAllByTestId('tag').map((t) => t.textContent)).toEqual(
-      tags(person),
+    expect(tagTexts(item)).toEqual(shownTags(person));
+  });
+
+  it('aligns the tags of the list view, with "More..." for the rest', async () => {
+    const user = userEvent.setup();
+    render(<ContributorsPage />);
+    await user.click(screen.getByRole('button', { name: 'List view' }));
+    tiles().forEach((tile) => {
+      // The same columns in every row, and no centring
+      expect(tile).toHaveClass('md:grid-cols-[15rem_minmax(0,1fr)_auto]');
+      expect(
+        tile.querySelector('[data-section="tags"]')!.className,
+      ).not.toMatch(/justify/);
+    });
+    const person = find((p) => shownTags(p).length < tags(p).length);
+    const item = within(tileOf(person.name));
+    await user.click(
+      item.getByRole('button', { name: `More... roles of ${person.name}` }),
     );
+    expect(tagTexts(item)).toEqual(tags(person));
   });
 
   it('puts the cards on the card system', () => {

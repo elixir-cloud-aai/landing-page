@@ -42,6 +42,13 @@ export const ROW_SPAN: Record<CardLayout, string> = {
   person: 'row-span-3',
 };
 
+// Cards of people have few sections, and many have no tags or no buttons, so
+// rows of cards would differ in height. Where the grid has several columns,
+// these rows have room for two lines of tags (CARD_TAGS) and for the buttons
+// on every card: all cards are of one height, also while more are loading.
+const EQUAL_HEIGHT =
+  'md:[&>[data-section=buttons]]:min-h-[77px] md:[&>[data-section=tags]]:min-h-[100px]';
+
 /** The grid of a page section: one column on phones, then two or three */
 export function CardGrid({
   columns,
@@ -87,6 +94,7 @@ export function Card({
         // the sections bring their spacing
         'grid min-w-0 scroll-mt-28 grid-rows-subgrid gap-y-0 rounded-2xl border bg-card text-card-foreground shadow-sm transition-[border-color,box-shadow] duration-200 [overflow-wrap:anywhere] hover:shadow-lg target:ring-2 target:ring-primary/30',
         ROW_SPAN[layout],
+        layout === 'person' && EQUAL_HEIGHT,
         dashed
           ? 'border-dashed hover:border-warning/50'
           : 'hover:border-primary/40',
@@ -334,8 +342,10 @@ export function CardTags({
 export function Tag({
   children,
   tone = 'neutral',
+  className,
 }: {
   children: ReactNode;
+  className?: string;
   tone?: 'neutral' | 'teal' | 'olive' | 'outline' | 'success';
 }) {
   return (
@@ -349,6 +359,7 @@ export function Tag({
         tone === 'outline' &&
           'text-muted-foreground ring-1 ring-inset ring-border',
         tone === 'success' && 'bg-success/15 font-semibold text-foreground',
+        className,
       )}
       data-testid="tag"
     >

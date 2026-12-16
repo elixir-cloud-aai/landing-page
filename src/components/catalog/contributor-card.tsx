@@ -1,9 +1,11 @@
+'use client';
+
 // A person of the Contributors page on the card system: photo, name and
-// affiliation, one tag list (roles, "Lead", "Active") and the buttons
-import type { ReactNode } from 'react';
+// affiliation, one tag list ("Active", "Lead", roles) and the buttons
+import { type ReactNode, useId, useState } from 'react';
 import Image from 'next/image';
-import { Mail } from 'lucide-react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa6';
+import { ChevronDown, Mail } from 'lucide-react';
+import { visibleTagCount } from '@/lib/card-text';
 import {
   ACTIVE,
   affiliation,
@@ -11,11 +13,12 @@ import {
   emailAddress,
   tags,
 } from '@/lib/contributors';
+import { cn } from '@/lib/utils';
 import { Tooltip } from '@/components/ui/tooltip';
 import { ButtonBar, Card, CardTags, ResourceHeader, Tag } from './card';
 import { logoButton } from './shared';
 
-/** The ELIXIR Node (with its flag), else "OSS" or "External contributor" */
+/** The ELIXIR Node (with its flag), else e.g. "OSS contributor" */
 export function Affiliation({ person }: { person: Contributor }) {
   const { label, flag } = affiliation(person);
   return (
@@ -36,15 +39,51 @@ export function Affiliation({ person }: { person: Contributor }) {
   );
 }
 
-/** "Active" and "Lead" where they apply, then the roles */
+/**
+ * "Active" and "Lead" where they apply, then the roles. Where they don't fit
+ * the lines of a card, "More..." shows the rest: a button, set apart from the
+ * tags. Cards in three columns (`xl`) are wider and may show more at first.
+ */
 export function ContributorTags({ person }: { person: Contributor }) {
+  const [expanded, setExpanded] = useState(false);
+  const listId = useId();
+  const all = tags(person);
+  const narrow = visibleTagCount(all, 'narrow');
+  const wide = visibleTagCount(all, 'wide');
   return (
     <>
-      {tags(person).map((tag) => (
-        <Tag key={tag} tone={tag === ACTIVE ? 'success' : 'neutral'}>
-          {tag}
-        </Tag>
-      ))}
+      <span className="contents" id={listId}>
+        {(expanded ? all : all.slice(0, wide)).map((tag, index) => (
+          <Tag
+            className={cn(
+              !expanded && index >= narrow && 'hidden xl:inline-flex',
+            )}
+            key={tag}
+            tone={tag === ACTIVE ? 'success' : 'neutral'}
+          >
+            {tag}
+          </Tag>
+        ))}
+      </span>
+      {narrow < all.length && (
+        <button
+          aria-controls={listId}
+          aria-expanded={expanded}
+          className={cn(
+            'ml-1.5 inline-flex h-6 items-center gap-0.5 text-xs font-medium text-primary underline underline-offset-2 hover:no-underline',
+            wide === all.length && 'xl:hidden',
+          )}
+          onClick={() => setExpanded(!expanded)}
+          type="button"
+        >
+          {expanded ? 'Less' : 'More...'}{' '}
+          <span className="sr-only">roles of {person.name}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className={cn('h-3 w-3', expanded && 'rotate-180')}
+          />
+        </button>
+      )}
     </>
   );
 }
@@ -79,26 +118,51 @@ function LogoButton({
   );
 }
 
-// ORCID's icon for iDs that weren't authenticated with ORCID's sign-in, as
-// ours come from a file. Black on light and white on dark backgrounds, the
-// variants for contrast: the green has less than 3:1 on paper. 24 px is the
-// size ORCID recommends. See "Contributors" in the README.
-function OrcidIcon() {
+// The brands' own files, unmodified: black in light mode, white in dark mode,
+// as none of the icons may be recoloured to the site's colours. ORCID's are
+// those for iDs that weren't authenticated with ORCID's sign-in, as ours come
+// from a file. See "Contributors" in the README.
+const LOGOMARKS = {
+  linkedin: {
+    black: '/linkedin/InBug-Black.png',
+    white: '/linkedin/InBug-White.png',
+    width: 840,
+    height: 779,
+  },
+  github: {
+    black: '/github/GitHub_Invertocat_Black.svg',
+    white: '/github/GitHub_Invertocat_White.svg',
+    width: 98,
+    height: 96,
+  },
+  orcid: {
+    black: '/orcid/ORCID-iD_icon_unauth_BW_vector.svg',
+    white: '/orcid/ORCID-iD_icon_unauth_reversed_vector.svg',
+    width: 32,
+    height: 32,
+  },
+} as const;
+
+// 24 px high, the size ORCID recommends; decorative, as the link has a name
+function Logomark({ brand }: { brand: keyof typeof LOGOMARKS }) {
+  const { black, white, width, height } = LOGOMARKS[brand];
   return (
     <>
       <Image
         alt=""
-        className="dark:hidden"
-        height={24}
-        src="/orcid/ORCID-iD_icon_unauth_BW_vector.svg"
-        width={24}
+        className="h-6 w-auto dark:hidden"
+        height={height}
+        src={black}
+        unoptimized
+        width={width}
       />
       <Image
         alt=""
-        className="hidden dark:block"
-        height={24}
-        src="/orcid/ORCID-iD_icon_unauth_reversed_vector.svg"
-        width={24}
+        className="hidden h-6 w-auto dark:block"
+        height={height}
+        src={white}
+        unoptimized
+        width={width}
       />
     </>
   );
@@ -115,7 +179,8 @@ export function ContributorButtons({ person }: { person: Contributor }) {
           label={`Email ${name}`}
           text="Email"
         >
-          <Mail className="h-6 w-6" />
+          {/* Black and white, as the logomarks next to it */}
+          <Mail className="h-6 w-6 text-black dark:text-white" />
         </LogoButton>
       )}
       {linkedin && (
@@ -124,12 +189,12 @@ export function ContributorButtons({ person }: { person: Contributor }) {
           label={`${name} on LinkedIn`}
           text="LinkedIn"
         >
-          <FaLinkedin className="h-6 w-6" />
+          <Logomark brand="linkedin" />
         </LogoButton>
       )}
       {github && (
         <LogoButton href={github} label={`${name} on GitHub`} text="GitHub">
-          <FaGithub className="h-6 w-6" />
+          <Logomark brand="github" />
         </LogoButton>
       )}
       {orcid && (
@@ -138,7 +203,7 @@ export function ContributorButtons({ person }: { person: Contributor }) {
           label={`ORCID iD of ${name} (unauthenticated)`}
           text="ORCID iD (unauthenticated)"
         >
-          <OrcidIcon />
+          <Logomark brand="orcid" />
         </LogoButton>
       )}
     </>

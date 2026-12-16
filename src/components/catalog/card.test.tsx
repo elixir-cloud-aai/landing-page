@@ -96,6 +96,31 @@ describe('Card', () => {
   });
 });
 
+// jsdom has no layout: the classes that give every collapsed card the same
+// height, where the grid has several columns
+describe('cards of people', () => {
+  const reserved = [
+    'md:[&>[data-section=buttons]]:min-h-[77px]',
+    'md:[&>[data-section=tags]]:min-h-[100px]',
+  ];
+
+  it('have the same room for tags and buttons, whoever it is', () => {
+    render(<ContributorCard person={{ name: 'Jane Doe' }} />);
+    expect(screen.getByRole('article')).toHaveClass(...reserved);
+  });
+
+  it('are the only ones with it', () => {
+    render(
+      <Card id="x" layout="funding">
+        <div />
+      </Card>,
+    );
+    reserved.forEach((name) =>
+      expect(screen.getByRole('article')).not.toHaveClass(name),
+    );
+  });
+});
+
 describe('ResourceHeader', () => {
   it('shows a logo on a square white tile, with the default alt text', () => {
     render(<ResourceHeader logo="/x.png" name="FOCA" subtitle="Framework" />);

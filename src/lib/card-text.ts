@@ -125,6 +125,62 @@ export function cardTextWidths(columns: CardColumns) {
   };
 }
 
+// The tags of a contributor's card, in px: the width of the tag list in the
+// narrowest card with two columns (a window of 768 px) and with three, and the
+// size of `Tag` (text-[11px], px-2, border) and of the gap. Two lines show the
+// tags of all but a few people; the rest is behind "More...". Keep in step
+// with the row heights of the person layout in card.tsx.
+export const CARD_TAGS = {
+  lines: 2,
+  narrow: ((768 - 2 * 24 - 24) / 2 - 2 - 2 * 24) * SAFETY,
+  wide: cardTextWidths(3).description,
+  px: 11,
+  padding: 18,
+  gap: 6,
+  // The button "More...": its text of 12 px, icon and margins
+  more: 72,
+} as const;
+
+// The number of lines that items of these widths take, side by side
+function itemLines(items: readonly number[], width: number, gap: number) {
+  let lines = 0;
+  let current = Infinity;
+  items.forEach((item) => {
+    if (current + gap + item <= width) {
+      current += gap + item;
+    } else {
+      lines += 1;
+      current = item;
+    }
+  });
+  return lines;
+}
+
+/**
+ * How many of a person's tags their card shows at first, with two columns or
+ * fewer (`narrow`) or with three (`wide`): all, if they fit the lines of the
+ * card, else as many as leave room for "More...", at least one.
+ */
+export function visibleTagCount(
+  tags: readonly string[],
+  columns: 'narrow' | 'wide',
+): number {
+  const { lines, px, padding, gap, more } = CARD_TAGS;
+  const width = CARD_TAGS[columns];
+  const items = tags.map((tag) => textWidth(tag, px) + padding);
+  if (itemLines(items, width, gap) <= lines) {
+    return tags.length;
+  }
+  let count = tags.length - 1;
+  while (
+    count > 1 &&
+    itemLines([...items.slice(0, count), more], width, gap) > lines
+  ) {
+    count -= 1;
+  }
+  return count;
+}
+
 export interface CardTexts {
   tagline: string;
   description: string;
