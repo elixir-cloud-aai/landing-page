@@ -1,7 +1,8 @@
 # Checks every pull request and push to dev and main: the pull request title,
 # the lint, the build and the Docker image. The gate `passed` ("CI passed") is
-# the only check that the rules for dev need to require. Pushes to main stay
-# covered because the Deploy workflow publishes after CI for them. Runs also when a pull
+# the only check that the rules for dev need to require. A release needs a
+# passed run for the push of its commit to dev (`release.yml`); pushes to main,
+# which the live site is built from, are checked again. Runs also when a pull
 # request is edited, so that the title check follows the title; all jobs run
 # then, as a run that skipped the build would report "CI passed" for the
 # commit. CI also runs the tests (with coverage, reported to Codecov), audits
@@ -82,6 +83,22 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      # The Release workflow refuses malformed notes only once the tag is
+      # pushed, too late to fix them. Same checker, at the commit that
+      # `release.yml` pins
+      - name: Check release notes
+        run: |
+          pin="$(grep -m 1 -oE 'actions/publish-release@[0-9a-f]{40}' .github/workflows/release.yml)"
+          curl -fsSL -o "${RUNNER_TEMP}/publish.py" \
+              "https://raw.githubusercontent.com/elixir-cloud-aai/.github/${pin#*@}/actions/publish-release/publish.py"
+          shopt -s nullglob
+          status=0
+          for notes in docs/releases/*; do
+              echo "${notes}"
+              python3 -I "${RUNNER_TEMP}/publish.py" check "${notes}" || status=1
+          done
+          exit "${status}"
 
   test:
     name: Test

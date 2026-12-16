@@ -13,7 +13,7 @@
 [![Website][badge-website]][website]
 [![Coverage][badge-coverage]][badge-url-coverage]
 [![Build_status][badge-build-status]][badge-url-build-status]
-[![Deploy][badge-deploy]][badge-url-deploy]
+[![Release][badge-release]][badge-url-release]
 
 The source of the website of [ELIXIR On-Cloud][website]: a Toolkit of
 standards-based products and architecture patterns for federated analytics in
@@ -475,7 +475,8 @@ services, products and Nodes, and that every referenced image exists.
 - `PR title`: the title follows Conventional Commits and has at most 50
   characters (see [Contributing](#contributing)).
 - `Lint`: lints all JavaScript and TypeScript sources with ESLint
-  (`npm run lint`); errors and warnings fail it.
+  (`npm run lint`); errors and warnings fail it. Also checks the format of the
+  [release notes](#releases) in `docs/releases/`.
 - `Test`: runs the tests with coverage and reports it to
   [Codecov][badge-url-coverage]. [`codecov.yml`](codecov.yml) states the target
   of this repo (70%, working up from about 38%); the status only reports for
@@ -490,7 +491,7 @@ services, products and Nodes, and that every referenced image exists.
   `devDependencies` (a test checks this). The job checks npm's
   advisory database as it is when the job runs, so a newly published advisory
   fails every new run, without a change to the code, and also holds back
-  image publishing for commits without a green run. Fix it by updating the package
+  releases of commits without a green run. Fix it by updating the package
   (`npm update <package>` within its version range, otherwise
   `npm install <package>@<fixed version>`, or the dependency that pulls it in).
   There is no list of accepted advisories: if no fix exists yet, a maintainer
@@ -519,18 +520,11 @@ not full continuous deployment, but it is enough for the site for now.
 1. Open a pull request against `dev`, the default branch, and merge it once
    CI passed (see [Checks](#checks)). `dev` is not deployed; Vercel builds a
    preview of it (below).
-2. When `dev` should go live, a maintainer fast-forwards `main` to a commit
-   of `dev` that passed CI. Only the maintainers that the rules for `main`
-   allow to update it can do this; `main` only ever moves forward (no merge
-   commits, no force pushes):
-
-   ```bash
-   git fetch origin
-   git push origin <commit of dev that passed CI>:main
-   ```
-
-   To deploy the head of `dev`, use `origin/dev` as the commit, once its CI
-   run passed.
+2. When `dev` should go live, a maintainer [releases](#releases) it: this
+   fast-forwards `main` to a commit of `dev` that passed CI and tags the
+   commit. Only the maintainers that the rules for `main` allow to update it
+   can do this; `main` only ever moves forward (no merge commits, no force
+   pushes), and no workflow can change it.
 
 3. The host's scheduled job picks up the new commit of `main` on its next
    run, builds the image and restarts the site.
@@ -543,29 +537,108 @@ may serve the old file once more within the following week (give a file a
 new name to replace it at once). If a changed page doesn't show after a few
 hours, ask the maintainers, who contact the host operator.
 
-To roll back, merge a revert of the change to `dev` like any other change and
-fast-forward `main` to it: `main` can't be reset to an older commit. This
-also deploys every commit of `dev` before the revert; if some of them
-shouldn't go live yet, revert them in the same pull request as well, and
-reapply them later.
+To undo a bad deployment, merge a revert of the change to `dev` like any
+other change and release that: `main` can't be reset to an older commit, and
+re-running an old release changes nothing on the site. This also deploys every
+commit of `dev` before the revert; if some of them shouldn't go live yet,
+revert them in the same pull request as well, and reapply them later. In an
+emergency, `main` may be fast-forwarded without a release
+(`git push origin <commit of dev that passed CI>:main`); the next release then
+includes the change.
+
+### Releases
+
+Releases have calendar versions, `YYYY.M.MICRO` (tag `vYYYY.M.MICRO`): the
+year, the month without a leading zero, and a number that starts at 0 each
+month. The first release of December 2026 is `v2026.12.0`, the second
+`v2026.12.1`, and the first of January 2027 `v2027.1.0`. The version says when
+a release was made, nothing about the size of the change. Numbers are never
+skipped or used twice, also if a release failed.
+
+1. **Prepare:** open a pull request against `dev` that sets the version and
+   adds the release notes, and merge it once CI passed:
+
+   - `npm version --no-git-tag-version 2026.12.0` updates `package.json` and
+     `package-lock.json`.
+   - `docs/releases/2026.12.0.md` holds the curated notes. One sentence that
+     says what is new is enough, as GitHub's list of the merged pull requests
+     is added below it. Sections are optional; their format is that of the
+     [`publish-release` action][publish-release].
+
+2. **Release:** wait until [CI][badge-url-build-status] passed for the merged
+   commit on `dev`, then run this in a clone without local changes (Bash, Zsh
+   or Fish; needs [`gh`](https://cli.github.com/), Node.js and a signing key
+   that GitHub knows), with the version in place of `2026.12.0`. It stops at
+   the first error, before anything is pushed:
+
+   ```bash
+   git fetch origin &&
+   git switch --detach origin/dev &&
+   node scripts/check-release-version.mjs v2026.12.0 &&
+   test -s docs/releases/2026.12.0.md &&
+   test "$(gh run list --repo elixir-cloud-aai/landing-page --workflow ci.yml --branch dev --event push --status success --commit "$(git rev-parse HEAD)" --json databaseId --jq length)" -gt 0 &&
+   git tag -s v2026.12.0 -m v2026.12.0 &&
+   git push --atomic origin HEAD:refs/heads/main refs/tags/v2026.12.0
+   ```
+
+   `--atomic` updates `main` and the tag together or, if GitHub refuses one of
+   them, neither (delete the local tag then: `git tag -d v2026.12.0`). From
+   here on, the host deploys the commit on its own.
+
+3. **Approve** the job `Release image` of the
+   [Release workflow](.github/workflows/release.yml) in the `release`
+   environment. The workflow checks the tag and the commit, builds, scans and
+   signs the image, and creates the GitHub release. If two releases wait, finish
+   the older one first, so that the image tag `latest` ends at the newer one.
+
+If a run fails, the live site is updated all the same: the host doesn't wait
+for the workflow. Nobody needs to undo anything; what to do depends on the
+job:
+
+- The cause is gone or was outside the repository (for example an outage, or
+  a missing setting): re-run the failed jobs. "Re-run all jobs" works only
+  until the image is tagged.
+- The cause is in the tagged commit (for example a vulnerability in the image,
+  or a wrong version): fix it in a pull request and release the next version.
+  Release tags can't be moved or deleted.
+
+To check the image of a release:
+
+```bash
+gh attestation verify oci://ghcr.io/elixir-cloud-aai/landing-page:2026.12.0 --repo elixir-cloud-aai/landing-page
+```
+
+#### Repository settings
+
+The Release workflow relies on these settings:
+
+- an environment `release` with a required reviewer, for tags `v*` only
+  (`Prepare release` fails without a reviewer);
+- rules for tags: only version tags `v*.*.*`, created by administrators only,
+  never moved or deleted;
+- immutable releases.
+
+#### Dry runs
+
+To test a change to the workflow, release in a fork: the workflow takes the
+registry from the repository's owner, so it pushes to
+`ghcr.io/<your account>/landing-page` and creates the release in the fork (an
+account name with upper-case letters doesn't work, as image names have none).
+In the fork, enable Actions, create the environment `release` with yourself as
+reviewer, push the commit to test to the fork's `dev`, with version and
+notes set as for a release, wait for CI, and run the commands above with the
+fork as `origin` and `--repo`. Afterwards, delete the fork's release, tag and
+package.
 
 ### Images and other ways to run the site
 
-Once CI has passed for a push to `main`, the [Deploy
-workflow](.github/workflows/deploy.yml) also publishes the image to the GitHub
-Container Registry (`ghcr.io/elixir-cloud-aai/landing-page`, tagged `latest`
-and `sha-<commit>`). The live site doesn't use these images; they are there
-for anyone who wants to run the site from an image. A commit whose CI failed
-is not published.
-
-- Skipped commits: if a newer commit of `main` exists when CI for an older
-  one completes, the older one is skipped, so that `latest` never moves
-  back; the newer one is published once its CI passed.
-- Manual runs (Actions, "Deploy", "Run workflow", on `main`): leave `sha`
-  empty to publish the latest commit of `main`, or give the full SHA of a
-  commit of `main`. They too require a successful CI run for a push of that
-  commit to `main` and otherwise fail, saying so (re-run the workflow once CI
-  has passed).
+Every [release](#releases) also publishes the image to the GitHub Container
+Registry, `ghcr.io/elixir-cloud-aai/landing-page`, tagged with the version
+(for example `2026.12.0`) and, for the newest version, `latest`. The live site
+doesn't use these images; they are there for anyone who wants to run the site
+from an image. The [Scan workflow](.github/workflows/scan.yml) scans the image
+of the latest release every week. Images from before the first release are
+tagged `sha-<commit>`.
 
 [`docker-compose.yaml`](docker-compose.yaml) is an example for running the
 site from that image, together with
@@ -581,7 +654,7 @@ docker compose up -d
 The site listens on port 80 (change it in `docker-compose.yaml`). TLS is
 expected to be terminated by a reverse proxy in front of it. To build locally
 instead of pulling, run `docker compose up -d --build`; to run an older
-version, pin the `site` image to its `sha-<commit>` tag and run
+version, pin the `site` image to its version tag and run
 `docker compose up -d`.
 
 Vercel builds preview deployments for pull requests and `dev`, which has a
@@ -651,12 +724,12 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 
 [badge-build-status]: https://github.com/elixir-cloud-aai/landing-page/actions/workflows/ci.yml/badge.svg?branch=dev
 [badge-coverage]: https://codecov.io/gh/elixir-cloud-aai/landing-page/branch/dev/graph/badge.svg?branch=dev
-[badge-deploy]: https://github.com/elixir-cloud-aai/landing-page/actions/workflows/deploy.yml/badge.svg?branch=main
 [badge-license]: https://img.shields.io/badge/license-Apache%202.0-blue.svg
+[badge-release]: https://img.shields.io/github/v/release/elixir-cloud-aai/landing-page
 [badge-url-build-status]: https://github.com/elixir-cloud-aai/landing-page/actions/workflows/ci.yml?query=branch%3Adev
 [badge-url-coverage]: https://codecov.io/gh/elixir-cloud-aai/landing-page?branch=dev
-[badge-url-deploy]: https://github.com/elixir-cloud-aai/landing-page/actions/workflows/deploy.yml?query=branch%3Amain
 [badge-url-license]: https://www.apache.org/licenses/LICENSE-2.0
+[badge-url-release]: https://github.com/elixir-cloud-aai/landing-page/releases
 [badge-website]: https://img.shields.io/website?url=https%3A%2F%2Felixir-on.cloud%2F
 [brand-kit]: https://github.com/elixir-cloud-aai/brand/releases/tag/v1.1.0
 [contributors]: https://elixir-on.cloud/contributors
@@ -668,5 +741,6 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [orcid-brand]: https://info.orcid.org/brand-guidelines/
 [orcid-display]: https://info.orcid.org/documentation/integration-guide/orcid-id-display-guidelines/
 [orcid-library]: https://orcid.filecamp.com/s/o/LdPTOOrMoSrjElD5/OJjCdaqbG7Jdu0ga
+[publish-release]: https://github.com/elixir-cloud-aai/.github/blob/main/actions/publish-release/README.md
 [tailwind-browsers]: https://tailwindcss.com/docs/upgrade-guide#browser-requirements
 [website]: https://elixir-on.cloud/
