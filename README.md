@@ -70,9 +70,10 @@ card links `email`, `linkedin`, `github` and `orcid` as buttons, where set
 
 The button of an ORCID iD shows ORCID's icon for [unauthenticated
 iDs][orcid-display], as our iDs come from a file and not from a sign-in with
-ORCID. One deviation from these guidelines: they want "(unauthenticated)"
-after the link, while the card has it only in the tooltip and the accessible
-name, for lack of space. The two files in `public/orcid/` are from the [ORCID
+ORCID. The card departs from these guidelines in two points, for lack of
+space: the icon stands alone in a button, without the iD or a text, and
+"(unauthenticated)", which should follow the link, is only in the tooltip and
+the accessible name. The two files in `public/orcid/` are from the [ORCID
 Brand Library][orcid-library], unmodified (a test compares their checksums):
 black for light mode and white for dark mode, as the green icon has too little
 contrast on light backgrounds. Never change or recolour them. ORCID's [brand
