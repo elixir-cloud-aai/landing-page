@@ -69,15 +69,17 @@ card links `email`, `linkedin`, `github` and `orcid` as buttons, where set
 `https://orcid.org/<iD>`; the tests check its format and check digit.
 
 The button of an ORCID iD shows ORCID's icon for [unauthenticated
-iDs][orcid-display] and says so in its text, as our iDs come from a file and
-not from a sign-in with ORCID. The two files in `public/orcid/` are from the
-[ORCID Brand Library][orcid-library], unmodified (a test compares their
-checksums): black for light mode and white for dark mode, as the green icon
-has too little contrast on light backgrounds. Never change or recolour them.
-They are used under ORCID's [brand guidelines][orcid-brand] and the library's
-terms (only to promote ORCID) and aren't covered by this repository's licence:
-ORCID™, the ORCID logo, and iD logo are trademarks of ORCID, Inc. and used
-herein with permission.
+iDs][orcid-display], as our iDs come from a file and not from a sign-in with
+ORCID. One deviation from these guidelines: they want "(unauthenticated)"
+after the link, while the card has it only in the tooltip and the accessible
+name, for lack of space. The two files in `public/orcid/` are from the [ORCID
+Brand Library][orcid-library], unmodified (a test compares their checksums):
+black for light mode and white for dark mode, as the green icon has too little
+contrast on light backgrounds. Never change or recolour them. ORCID's [brand
+guidelines][orcid-brand] apply, and the terms shown on download in the library
+("for the sole intended use of advertising or promoting ORCID products only");
+the icons aren't covered by this repository's licence. ORCID™, the ORCID logo,
+and iD logo are trademarks of ORCID, Inc. and used herein with permission.
 
 In `nodes.json`, `code` is the Node's country code (its flag in
 `public/flags/` and its anchor on the Testbed page, for example `#cz`). A Node
@@ -184,17 +186,18 @@ skipping it.
 Every card ends with the buttons: links on the left, then "Contact", and the
 main action on the right. They have an icon and a text, except on
 contributors' cards, where four with text don't fit on one line: there they
-are logomarks of 44 px, with the text on hover and keyboard focus. Every card
-but a contributor's has a contact section before them: people under a role
-label (Maintainer, Editor, Service owner, Node liaison, Provider liaison,
-Recipient), or "External" where the data names nobody (products outside our
-GitHub organisation, standards of others). "Contact" writes to the person of
-the contact section; without an `email` in the data, there is no such button,
-and recipients of grants never have one. Tags (with a search box and filters)
-are only for listings that can grow long: Toolkit products, AAAI standards and
-contributors; grants have filters but no tags, which would repeat the details.
-The operator of a core service is the Node it names in `nodes` (exactly one),
-shown as on the Node cards.
+are logomarks of 44 px, with the text on hover and keyboard focus (touch
+screens show the logomarks alone). Every card but a contributor's has a
+contact section before them: people under a role label (Maintainer, Editor,
+Service owner, Node liaison, Provider liaison, Recipient), or "External" where
+the data names nobody (products outside our GitHub organisation, standards of
+others). "Contact" writes to the person of the contact section; without an
+`email` in the data, there is no such button, and recipients of grants never
+have one. Tags (with a search box and filters) are only for listings that can
+grow long: Toolkit products, AAAI standards and contributors; grants have
+filters but no tags, which would repeat the details. The operator of a core
+service is the Node it names in `nodes` (exactly one), shown as on the Node
+cards.
 
 The texts of Resource cards must fit their sections at common laptop widths
 (1366 and 1440 px, the same card widths as any window from about 1300 px; on

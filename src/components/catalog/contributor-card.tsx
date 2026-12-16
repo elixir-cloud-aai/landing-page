@@ -13,6 +13,7 @@ import {
 } from '@/lib/contributors';
 import { Tooltip } from '@/components/ui/tooltip';
 import { ButtonBar, Card, CardTags, ResourceHeader, Tag } from './card';
+import { logoButton } from './shared';
 
 /** The ELIXIR Node (with its flag), else "OSS" or "External contributor" */
 export function Affiliation({ person }: { person: Contributor }) {
@@ -68,7 +69,7 @@ function LogoButton({
     <Tooltip text={text}>
       <a
         aria-label={label}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-lg border bg-background transition-colors hover:bg-muted"
+        className={logoButton}
         href={href}
         {...(opensTab && { rel: 'noopener noreferrer', target: '_blank' })}
       >

@@ -99,7 +99,7 @@ describe('buttons of a contributor card', () => {
     await waitFor(() => expect(screen.queryByText(BUTTONS[3][1])).toBeNull());
   });
 
-  it('leave an empty bar for people without links', () => {
+  it('are missing for people without links', () => {
     render(<ContributorCard person={{ name: 'Jane Doe' }} />);
     const bar = screen
       .getByRole('article')
