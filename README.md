@@ -588,7 +588,8 @@ skipped or used twice, also if a release failed.
 3. **Approve** the job `Release image` of the
    [Release workflow](.github/workflows/release.yml) in the `release`
    environment. The workflow checks the tag and the commit, builds, scans and
-   signs the image, and creates the GitHub release.
+   signs the image, and creates the GitHub release. If two releases wait, finish
+   the older one first, so that the image tag `latest` ends at the newer one.
 
 If a run fails, the live site is updated all the same: the host doesn't wait
 for the workflow. Nobody needs to undo anything; what to do depends on the
