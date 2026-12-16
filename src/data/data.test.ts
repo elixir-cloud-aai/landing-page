@@ -215,6 +215,44 @@ describe('funding.json', () => {
     });
   });
 
+  // Title and dates of the two studies as in their project plans
+  it('lists the container grants once each', () => {
+    const containers = funding.filter((grant) =>
+      /container/i.test(`${grant.title} ${grant.project}`),
+    );
+    expect(
+      containers.map(({ title, project, startDate, endDate }) => [
+        title,
+        project,
+        startDate,
+        endDate,
+      ]),
+    ).toEqual([
+      [
+        'Container Orchestration',
+        'Making container services integratable, sustainable and widely used',
+        '2021-06-01',
+        '2023-05-31',
+      ],
+      [
+        'Container Orchestration',
+        'Deploying Reproducible Containers and Workflows Across Cloud Environments',
+        '2019-06-01',
+        '2021-05-31',
+      ],
+    ]);
+  });
+
+  // The code of ELIXIR's website, also in the acknowledgement
+  it('names the Compute Platform grant by one code', () => {
+    const grant = funding.find(
+      (g) => g.project === 'ELIXIR Compute Platform (2024-26)',
+    )!;
+    const code = '2024-TECHNOLOGY-Compute';
+    expect([grant.title, grant.grantNumber]).toEqual([code, code]);
+    expect(grant.acknowledgement!.text).toContain(code);
+  });
+
   it.each(funding.map((grant) => [grant.project, grant] as const))(
     '%s has a logo for its card',
     (_, grant) => {
@@ -291,15 +329,37 @@ describe('contributor.json', () => {
     expect(isOrcidUrl(url)).toBe(valid);
   });
 
-  it("serves ORCID's icons, unmodified", () => {
-    // SHA-256 of the files in the ORCID Brand Library
-    const files = {
-      'ORCID-iD_icon_unauth_BW_vector.svg':
-        'dfd6c0853aeaa93ab1a74ba9cfe5a6a06ebad9db1b8907c19c2c6ba5a4ea24c2',
-      'ORCID-iD_icon_unauth_reversed_vector.svg':
-        'a57548603389ee889ebd39682564173f7c16c6f47db4dfaca1cf1dabaa152b30',
-    };
-    const folder = join(process.cwd(), 'public/orcid');
+  // SHA-256 of the files in the brands' own downloads (see the README)
+  it.each([
+    [
+      'github',
+      {
+        'GitHub_Invertocat_Black.svg':
+          '693d7abe6f899646cc2e96856723b45e95f71885a54910b2749f6decdf7e1ee1',
+        'GitHub_Invertocat_White.svg':
+          'ccd84c89b1056345608fc3489357f8acc7397e49a3cdc2d418b6c8016911d47b',
+      },
+    ],
+    [
+      'linkedin',
+      {
+        'InBug-Black.png':
+          'b80ab65537aad1b5013da98fe82d1c36c1bb4ca896fe7829a880cc5f307693ca',
+        'InBug-White.png':
+          'ed22a5ab46c171e3449708ff34923de7298da00ac204c7f85444db05bf888791',
+      },
+    ],
+    [
+      'orcid',
+      {
+        'ORCID-iD_icon_unauth_BW_vector.svg':
+          'dfd6c0853aeaa93ab1a74ba9cfe5a6a06ebad9db1b8907c19c2c6ba5a4ea24c2',
+        'ORCID-iD_icon_unauth_reversed_vector.svg':
+          'a57548603389ee889ebd39682564173f7c16c6f47db4dfaca1cf1dabaa152b30',
+      },
+    ],
+  ])('serves the logomarks of %s, unmodified', (brand, files) => {
+    const folder = join(process.cwd(), 'public', brand);
     expect(readdirSync(folder).sort()).toEqual(Object.keys(files));
     Object.entries(files).forEach(([name, hash]) => {
       expect(sha256(join(folder, name)), name).toBe(hash);
@@ -311,6 +371,14 @@ describe('contributor.json', () => {
       .map((c) => c.image)
       .filter((image): image is string => !!image && !publicFile(image));
     expect(missing).toEqual([]);
+  });
+
+  // Left over when copying from a page that cuts long lists ("More...")
+  it('has no cut-off or untrimmed roles', () => {
+    const slips = contributors
+      .flatMap((c) => c.roles ?? [])
+      .filter((role) => role !== role.trim() || /\.\.\.|…|more$/i.test(role));
+    expect(slips).toEqual([]);
   });
 
   // A Node spelt with other capitals would show as a role, not a subtitle

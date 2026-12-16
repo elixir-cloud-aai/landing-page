@@ -28,10 +28,10 @@
   },
   {
     "id": "1",
-    "title": "24-TECH-COMPUTE",
-    "project": "ELIXIR Compute Platform 2024-26 Work Plan",
+    "title": "2024-TECHNOLOGY-Compute",
+    "project": "ELIXIR Compute Platform (2024-26)",
     "funder": "ELIXIR Commissioned Service: Technology",
-    "grantNumber": "2024-TECH-COMPUTE",
+    "grantNumber": "2024-TECHNOLOGY-Compute",
     "description": "Makes sure that European cloud, compute, storage and access services meet the needs of life science research, with a focus on federated and multi-cloud settings.",
     "acknowledgement": {
       "text": "This work was supported by ELIXIR, the research infrastructure for life science data, as part of the ELIXIR Compute Platform, Project Plan 2024-TECHNOLOGY-Compute, doi.org/10.5281/zenodo.12819244."
@@ -168,17 +168,6 @@
     "category": "Google Summer of Code"
   },
   {
-    "id": "8",
-    "title": "Container Orchestration",
-    "project": "Container Orchestration (2022-23)",
-    "funder": "ELIXIR Platform Task",
-    "recipients": ["ELIXIR Compute Platform"],
-    "startDate": "2022-01-01",
-    "endDate": "2023-12-31",
-    "formattedDuration": "1 January 2022 - 31 December 2023",
-    "category": "ELIXIR"
-  },
-  {
     "id": "9",
     "project": "Common compliance testing framework for every OpenAPI specification",
     "funder": "Google Summer of Code",
@@ -231,18 +220,14 @@
   },
   {
     "id": "12",
-    "title": "ELIXIR Containers2",
-    "project": "Making container services integratable, sustainable and widely adopted",
+    "title": "Container Orchestration",
+    "project": "Making container services integratable, sustainable and widely used",
     "funder": "ELIXIR Strategic Implementation Study",
     "description": "Builds on the first containers study to help the wider ELIXIR community adopt and deploy its protocols and services at scale, and to plan how they are sustained.",
     "links": [
       {
-        "label": "ELIXIR-UK",
-        "url": "https://elixiruknode.org/project/making-container-services-integratable/"
-      },
-      {
-        "label": "ELIXIR Belgium",
-        "url": "https://elixir-belgium.org/projects/making-container-services-integratable-sustainable-and-widely-used"
+        "label": "ELIXIR",
+        "url": "https://elixir-europe.org/internal-projects/commissioned-services/making-container-services-integratable"
       }
     ],
     "recipients": ["ELIXIR Compute Platform", "ELIXIR Tools Platform"],
@@ -355,34 +340,17 @@
   },
   {
     "id": "19",
-    "title": "ELIXIR Containers",
+    "title": "Container Orchestration",
     "project": "Deploying Reproducible Containers and Workflows Across Cloud Environments",
     "funder": "ELIXIR Strategic Implementation Study",
     "description": "Brought together expertise of the Compute and Tools Platforms to establish ELIXIR-wide standards, protocols and processes for orchestrating containerised applications.",
     "links": [
       {
-        "label": "ELIXIR Belgium",
-        "url": "https://elixir-belgium.org/projects/deploying-reproducible-containers-and-workflows-across-cloud-environments"
+        "label": "ELIXIR",
+        "url": "https://elixir-europe.org/internal-projects/commissioned-services/containers-workflow-cloud"
       }
     ],
     "recipients": ["ELIXIR Compute Platform", "ELIXIR Tools Platform"],
-    "startDate": "2019-06-01",
-    "endDate": "2021-05-31",
-    "formattedDuration": "1 June 2019 - 31 May 2021",
-    "category": "ELIXIR"
-  },
-  {
-    "id": "20",
-    "title": "Container Orchestration",
-    "project": "Container Orchestration",
-    "funder": "ELIXIR Platform Task",
-    "links": [
-      {
-        "label": "ELIXIR-UK",
-        "url": "https://elixiruknode.org/project/container-orchestration/"
-      }
-    ],
-    "recipients": ["ELIXIR Compute Platform"],
     "startDate": "2019-06-01",
     "endDate": "2021-05-31",
     "formattedDuration": "1 June 2019 - 31 May 2021",
