@@ -291,6 +291,21 @@ describe('contributor.json', () => {
     expect(isOrcidUrl(url)).toBe(valid);
   });
 
+  it("serves ORCID's icons, unmodified", () => {
+    // SHA-256 of the files in the ORCID Brand Library
+    const files = {
+      'ORCID-iD_icon_unauth_BW_vector.svg':
+        'dfd6c0853aeaa93ab1a74ba9cfe5a6a06ebad9db1b8907c19c2c6ba5a4ea24c2',
+      'ORCID-iD_icon_unauth_reversed_vector.svg':
+        'a57548603389ee889ebd39682564173f7c16c6f47db4dfaca1cf1dabaa152b30',
+    };
+    const folder = join(process.cwd(), 'public/orcid');
+    expect(readdirSync(folder).sort()).toEqual(Object.keys(files));
+    Object.entries(files).forEach(([name, hash]) => {
+      expect(sha256(join(folder, name)), name).toBe(hash);
+    });
+  });
+
   it('only references images that exist', () => {
     const missing = contributors
       .map((c) => c.image)

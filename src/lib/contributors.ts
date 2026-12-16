@@ -12,6 +12,8 @@ export type Contributor = {
   email?: string | null;
   github?: string | null;
   linkedin?: string | null;
+  // The full URL, https://orcid.org/<iD>
+  orcid?: string | null;
   website?: string | null;
 };
 

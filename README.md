@@ -64,8 +64,20 @@ All other entries, for example `GSoC '21 Contributor`, are roles; those with
 `GSoC` set the GSoC filter. `active: true` marks who contributes now (tag and
 filter "Active"); without it, nobody shows as active. The card's one tag list
 is "Active", "Lead", then the roles. Contributors are listed by name. Each
-card links `email`, `linkedin` and `github` as buttons, where set (`website`
-and `orcid` stay in the data, unshown).
+card links `email`, `linkedin`, `github` and `orcid` as buttons, where set
+(`website` stays in the data, unshown). `orcid` is the full URL,
+`https://orcid.org/<iD>`; the tests check its format and check digit.
+
+The button of an ORCID iD shows ORCID's icon for [unauthenticated
+iDs][orcid-display] and says so in its text, as our iDs come from a file and
+not from a sign-in with ORCID. The two files in `public/orcid/` are from the
+[ORCID Brand Library][orcid-library], unmodified (a test compares their
+checksums): black for light mode and white for dark mode, as the green icon
+has too little contrast on light backgrounds. Never change or recolour them.
+They are used under ORCID's [brand guidelines][orcid-brand] and the library's
+terms (only to promote ORCID) and aren't covered by this repository's licence:
+ORCID™, the ORCID logo, and iD logo are trademarks of ORCID, Inc. and used
+herein with permission.
 
 In `nodes.json`, `code` is the Node's country code (its flag in
 `public/flags/` and its anchor on the Testbed page, for example `#cz`). A Node
@@ -167,19 +179,22 @@ skipping it.
 | Resource     | header (logo, title, subtitle), description, three value propositions, tags or operator, contact, buttons                                                 | Toolkit products, AAAI standards, core services (operator) |
 | Organisation | logo, heading (name, flag with location, status), contact, buttons                                                                                        | Nodes, AAAI providers                                      |
 | Funding      | header (square logo, short title, period), three details (project, grant type, grant number), description, acknowledgement, contact (recipients), buttons | Funding grants                                             |
-| Person       | header (photo, name, affiliation with flag), tags, buttons (Email, LinkedIn, GitHub)                                                                      | Contributors                                               |
+| Person       | header (photo, name, affiliation with flag), tags, buttons (Email, LinkedIn, GitHub, ORCID)                                                               | Contributors                                               |
 
 Every card ends with the buttons: links on the left, then "Contact", and the
-main action on the right. Every card but a contributor's has a contact section
-before them: people under a role label (Maintainer, Editor, Service owner,
-Node liaison, Provider liaison, Recipient), or "External" where the data names
-nobody (products outside our GitHub organisation, standards of others).
-"Contact" writes to the person of the contact section; without an `email` in
-the data, there is no such button, and recipients of grants never have one.
-Tags (with a search box and filters) are only for listings that can grow long:
-Toolkit products, AAAI standards and contributors; grants have filters but no
-tags, which would repeat the details. The operator of a core service is the
-Node it names in `nodes` (exactly one), shown as on the Node cards.
+main action on the right. They have an icon and a text, except on
+contributors' cards, where four with text don't fit on one line: there they
+are logomarks of 44 px, with the text on hover and keyboard focus. Every card
+but a contributor's has a contact section before them: people under a role
+label (Maintainer, Editor, Service owner, Node liaison, Provider liaison,
+Recipient), or "External" where the data names nobody (products outside our
+GitHub organisation, standards of others). "Contact" writes to the person of
+the contact section; without an `email` in the data, there is no such button,
+and recipients of grants never have one. Tags (with a search box and filters)
+are only for listings that can grow long: Toolkit products, AAAI standards and
+contributors; grants have filters but no tags, which would repeat the details.
+The operator of a core service is the Node it names in `nodes` (exactly one),
+shown as on the Node cards.
 
 The texts of Resource cards must fit their sections at common laptop widths
 (1366 and 1440 px, the same card widths as any window from about 1300 px; on
@@ -555,4 +570,7 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [contributors]: https://elixir-on.cloud/contributors
 [elixir-brand]: https://elixir-europe.org/sites/default/files/documents/elixir-brand-guidelines-2025.pdf
 [ga4gh-driver-project]: https://www.ga4gh.org/driver_project/elixir-cloud-and-aai/
+[orcid-brand]: https://info.orcid.org/brand-guidelines/
+[orcid-display]: https://info.orcid.org/documentation/integration-guide/orcid-id-display-guidelines/
+[orcid-library]: https://orcid.filecamp.com/s/o/LdPTOOrMoSrjElD5/OJjCdaqbG7Jdu0ga
 [website]: https://elixir-on.cloud/

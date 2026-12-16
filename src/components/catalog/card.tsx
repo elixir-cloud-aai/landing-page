@@ -571,7 +571,7 @@ export function ButtonBar({
   );
 }
 
-// Opens in a new tab, as all links of the bar but "Contact" and "Email"
+// Opens in a new tab, as all links of the bar but "Contact"
 export function OutLink({
   href,
   label,
@@ -648,19 +648,5 @@ export function ActionButton({
       {children}
       <ExternalLink className="h-3 w-3 opacity-70" />
     </OutLink>
-  );
-}
-
-/** A person's address, as a plain button of the bar */
-export function EmailButton({ name, email }: { name: string; email: string }) {
-  return (
-    <a
-      aria-label={`Email ${name}`}
-      className={linkButton}
-      href={`mailto:${email}`}
-    >
-      <Mail className="h-4 w-4" />
-      Email
-    </a>
   );
 }

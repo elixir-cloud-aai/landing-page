@@ -140,30 +140,35 @@ describe('Contributors page', () => {
     expect(within(tileOf(inactive.name)).queryByText('Active')).toBeNull();
   });
 
-  it('links email, LinkedIn and GitHub as labelled buttons', () => {
-    render(<ContributorsPage />);
-    const person = find((p) => !!p.github && !!p.linkedin && !!p.email);
-    const tile = within(tileOf(person.name));
-    expect(
-      tile.getByRole('link', { name: `${person.name} on GitHub` }),
-    ).toHaveAttribute('href', person.github);
-    expect(
-      tile.getByRole('link', { name: `${person.name} on LinkedIn` }),
-    ).toHaveAttribute('href', person.linkedin);
-    expect(
-      tile
-        .getByRole('link', { name: `Email ${person.name}` })
-        .getAttribute('href'),
-    ).toMatch(/^mailto:/);
-    const buttons = tileOf(person.name).querySelector(
-      '[data-section="buttons"]',
-    )!;
-    expect(
-      within(buttons as HTMLElement)
-        .getAllByRole('link')
-        .map((link) => link.textContent),
-    ).toEqual(['Email', 'LinkedIn', 'GitHub']);
-  });
+  // All four, where the data has them; also with the list view
+  it.each(['Grid view', 'List view'])(
+    'links email, LinkedIn, GitHub and ORCID in the %s',
+    async (view) => {
+      const person = find(
+        (p) => !!p.email && !!p.linkedin && !!p.github && !!p.orcid,
+        false,
+      );
+      const user = userEvent.setup();
+      render(<ContributorsPage />);
+      await user.click(screen.getByRole('button', { name: view }));
+      // Beyond the first page: searched for
+      await user.click(screen.getByPlaceholderText('Search contributors...'));
+      await user.paste(person.name);
+      const links = within(tileOf(person.name)).getAllByRole('link');
+      expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
+        `Email ${person.name}`,
+        `${person.name} on LinkedIn`,
+        `${person.name} on GitHub`,
+        `ORCID iD of ${person.name} (unauthenticated)`,
+      ]);
+      expect(links.map((link) => link.getAttribute('href'))).toEqual([
+        expect.stringMatching(/^mailto:/),
+        person.linkedin,
+        person.github,
+        person.orcid,
+      ]);
+    },
+  );
 
   const searchFor = async (text: string) => {
     render(<ContributorsPage />);
