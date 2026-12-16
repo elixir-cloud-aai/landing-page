@@ -219,6 +219,34 @@
     "category": "Google Summer of Code"
   },
   {
+    "id": "8",
+    "title": "Compute Platform 2022-23",
+    "project": "ELIXIR Compute Platform: Container Orchestration",
+    "funder": "ELIXIR Platform Task",
+    "recipients": ["ELIXIR Compute Platform"],
+    "startDate": "2022-01-01",
+    "endDate": "2023-12-31",
+    "formattedDuration": "1 January 2022 - 31 December 2023",
+    "category": "ELIXIR"
+  },
+  {
+    "id": "20",
+    "title": "Compute Platform 2019-21",
+    "project": "ELIXIR Compute Platform: Container Orchestration",
+    "funder": "ELIXIR Platform Task",
+    "links": [
+      {
+        "label": "ELIXIR-UK",
+        "url": "https://elixiruknode.org/project/container-orchestration/"
+      }
+    ],
+    "recipients": ["ELIXIR Compute Platform"],
+    "startDate": "2019-06-01",
+    "endDate": "2021-05-31",
+    "formattedDuration": "1 June 2019 - 31 May 2021",
+    "category": "ELIXIR"
+  },
+  {
     "id": "12",
     "title": "Container Services",
     "project": "Making container services integratable, sustainable and widely used",

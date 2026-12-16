@@ -243,6 +243,17 @@ describe('funding.json', () => {
     ]);
   });
 
+  it('lists the two earlier grants of the Compute Platform', () => {
+    expect(
+      funding
+        .filter((grant) => grant.funder === 'ELIXIR Platform Task')
+        .map(({ title, startDate, endDate }) => [title, startDate, endDate]),
+    ).toEqual([
+      ['Compute Platform 2022-23', '2022-01-01', '2023-12-31'],
+      ['Compute Platform 2019-21', '2019-06-01', '2021-05-31'],
+    ]);
+  });
+
   // The code of ELIXIR's website, also in the acknowledgement
   it('names the Compute Platform grant by one code', () => {
     const grant = funding.find(
