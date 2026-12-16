@@ -1,16 +1,20 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowDown, ExternalLink, ShieldCheck } from 'lucide-react';
 import aaaiData from '@/data/aaai.json';
 import standardsData from '@/data/standards.json';
-import { StandardCard } from '@/components/catalog/standard-card';
-import { NODE_CARDS, NodeCard } from '@/components/catalog/node-card';
+import { LoadOnScroll } from '@/components/catalog/load-on-scroll';
+import { StandardCatalog } from '@/components/catalog/standard-card';
+import { NodeCard } from '@/components/catalog/node-card';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
-import { SameHeight } from '@/components/catalog/same-height';
 import type { ElixirNode, Standard } from '@/components/catalog/types';
+import { CARD_COLUMNS } from '@/lib/card-text';
 import { DOCS_POLICIES_URL } from '@/lib/site';
 
+// AAAI read widely: authentication, authorisation, accounting and audit, and
+// what they build on
 const DESCRIPTION =
-  'Open standards for authentication and authorisation, and the identity providers that the services of the federation trust.';
+  'Open standards and trusted providers for identity, access, accounting and audit across the federation, from sign-in and permissions to security, privacy, provenance and attestations.';
 
 export const metadata: Metadata = {
   title: 'Trust',
@@ -28,13 +32,13 @@ export default function TrustPage() {
       <PageHero
         actions={
           <>
-            <a
+            <Link
               className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
               href="#standards"
             >
               Browse standards
               <ArrowDown className="h-4 w-4" />
-            </a>
+            </Link>
             <a
               className="inline-flex h-11 items-center gap-2 rounded-full border bg-card px-6 text-sm font-semibold transition-colors hover:bg-muted"
               href={DOCS_POLICIES_URL}
@@ -47,7 +51,7 @@ export default function TrustPage() {
           </>
         }
         description={DESCRIPTION}
-        eyebrow="Authentication and authorisation"
+        eyebrow="AAAI integration"
         icon={<ShieldCheck className="h-3.5 w-3.5" />}
         stats={[
           { value: standards.length, label: 'AAAI standards' },
@@ -72,13 +76,7 @@ export default function TrustPage() {
         >
           AAAI standards
         </h2>
-        {/* Two columns, as the core services of the Testbed page: three
-            would wrap the buttons of cards with Code and Docs */}
-        <div className="grid auto-rows-fr gap-6 md:grid-cols-2">
-          {standards.map((standard) => (
-            <StandardCard key={standard.id} standard={standard} />
-          ))}
-        </div>
+        <StandardCatalog standards={standards} />
         {/* Required by the OpenID Foundation's trademark usage policy */}
         <p className="mt-6 text-xs text-muted-foreground">
           OpenID® and OpenID® Connect™ are trademarks (registered in various
@@ -97,7 +95,7 @@ export default function TrustPage() {
         >
           AAAI providers
         </h2>
-        <div className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <LoadOnScroll columns={CARD_COLUMNS.nodes} noun="providers">
           {providers.map((provider) => (
             <NodeCard
               key={provider.code}
@@ -105,10 +103,8 @@ export default function TrustPage() {
               node={provider}
             />
           ))}
-        </div>
+        </LoadOnScroll>
       </section>
-
-      <SameHeight group={NODE_CARDS} />
 
       <FeedbackCallout subject="standard or provider" />
     </div>

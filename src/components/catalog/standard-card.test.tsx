@@ -1,6 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { StandardCard } from './standard-card';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it } from 'vitest';
+import standardsData from '@/data/standards.json';
+import {
+  StandardCard,
+  StandardCatalog,
+  standardFilterOptions,
+} from './standard-card';
 import type { Standard } from './types';
 
 const base: Standard = {
@@ -8,14 +14,23 @@ const base: Standard = {
   name: 'Example Standard',
   tagline: 'One line about it',
   blurb: 'What it is and how we use it.',
-  features: ['First point', 'Second point'],
+  features: ['First point', 'Second point', 'Third point'],
+  tags: ['Authorisation', 'IETF'],
   specUrl: 'https://example.org/spec',
   repoUrl: null,
   docsUrl: null,
   logo: null,
+  contact: null,
 };
 
+const standards = standardsData.standards as Standard[];
+
 const card = () => within(screen.getByRole('article'));
+
+// Filters live in the URL; start every test unfiltered
+afterEach(() => {
+  window.history.replaceState(null, '', '/');
+});
 
 describe('StandardCard', () => {
   it('shows only "Open standard" without code or docs', () => {
@@ -31,7 +46,7 @@ describe('StandardCard', () => {
     expect(screen.getByRole('article')).toHaveAttribute('id', 'example');
   });
 
-  it('adds Code and Docs where they exist', () => {
+  it('adds Docs and Code where they exist', () => {
     render(
       <StandardCard
         standard={{
@@ -64,14 +79,106 @@ describe('StandardCard', () => {
     expect(card().queryByText('ES')).toBeNull();
   });
 
-  it('has no owner, Node, status or software parts', () => {
+  it('shows its tags and points, and no status or software parts', () => {
     render(<StandardCard standard={base} />);
-    expect(card().queryByText('Service owner')).toBeNull();
-    expect(card().queryByText('About the software')).toBeNull();
-    expect(card().queryByText('Live')).toBeNull();
-    expect(card().queryByText(/coming soon/)).toBeNull();
+    base.tags.forEach((tag) => expect(card().getByText(tag)).toBeVisible());
     base.features.forEach((feature) =>
       expect(card().getByText(feature)).toBeInTheDocument(),
     );
+    expect(card().queryByText('Service owner')).toBeNull();
+    expect(card().queryByText('About the software')).toBeNull();
+    expect(card().queryByText('Live')).toBeNull();
+  });
+
+  it('names the editor, or "External"', () => {
+    const { unmount } = render(<StandardCard standard={base} />);
+    expect(card().getByText('Editor')).toBeInTheDocument();
+    expect(card().getByText('External')).toBeInTheDocument();
+    unmount();
+    render(
+      <StandardCard
+        standard={{
+          ...base,
+          contact: {
+            name: 'Ada Lovelace',
+            email: 'ada@example.org',
+            image: null,
+          },
+        }}
+      />,
+    );
+    expect(
+      card().getByRole('link', { name: 'Contact Ada Lovelace' }),
+    ).toHaveAttribute('href', 'mailto:ada@example.org');
+    expect(card().getByText('Ada Lovelace')).toBeInTheDocument();
+    expect(card().queryByText('External')).toBeNull();
+  });
+});
+
+describe('standardFilterOptions', () => {
+  it('lists the purposes first, then the others by count and name', () => {
+    const options = standardFilterOptions([
+      { ...base, id: 'a', tags: ['IETF', 'Tokens'] },
+      { ...base, id: 'b', tags: ['AARC', 'Authentication'] },
+      { ...base, id: 'c', tags: ['IETF', 'Authentication'] },
+    ]);
+    expect(options.map((o) => [o.label, o.count])).toEqual([
+      ['Authentication', 2],
+      ['Tokens', 1],
+      ['IETF', 2],
+      ['AARC', 1],
+    ]);
+    expect(options[0].value).toBe('authentication');
+  });
+});
+
+describe('StandardCatalog', () => {
+  const titles = () =>
+    screen
+      .queryAllByRole('article')
+      .map((a) => within(a).getByRole('heading', { level: 3 }).textContent);
+
+  it('lists all standards in the order of the data file', () => {
+    render(<StandardCatalog standards={standards} />);
+    expect(titles()).toEqual(standards.map((s) => s.name));
+  });
+
+  it('searches names, texts and tags', async () => {
+    const user = userEvent.setup();
+    render(<StandardCatalog standards={standards} />);
+    // Pasted, as typing so much is slow
+    const search = async (query: string) => {
+      await user.clear(screen.getByRole('searchbox'));
+      await user.paste(query);
+    };
+    await search('openid foundation');
+    expect(titles()).toEqual(
+      standards
+        .filter((s) => s.tags.includes('OpenID Foundation'))
+        .map((s) => s.name),
+    );
+    // A phrase of one standard's name, tagline and blurb each, in no tag
+    for (const [query, name] of [
+      ['jwt access', 'JWT access tokens'],
+      ['bearer access tokens for every', 'OAuth 2.0'],
+      ['eduperson_entitlement claim', 'AARC-G002'],
+    ]) {
+      await search(query);
+      expect(titles(), query).toEqual([name]);
+    }
+    await search('no such standard');
+    expect(titles()).toEqual([]);
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+    expect(titles()).toHaveLength(standards.length);
+  });
+
+  it('filters by tag and keeps the filter in the URL', async () => {
+    const user = userEvent.setup();
+    render(<StandardCatalog standards={standards} />);
+    await user.click(screen.getByRole('button', { name: /^Tokens/ }));
+    expect(titles()).toEqual(
+      standards.filter((s) => s.tags.includes('Tokens')).map((s) => s.name),
+    );
+    expect(window.location.search).toBe('?filter=tokens');
   });
 });

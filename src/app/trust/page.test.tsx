@@ -36,6 +36,16 @@ describe('Trust page', () => {
     expect(container.querySelector('dl')).not.toHaveClass('sm:grid-cols-4');
   });
 
+  it('names AAAI integration and reads AAAI widely', () => {
+    render(<TrustPage />);
+    expect(screen.getByText('AAAI integration')).toBeVisible();
+    expect(screen.queryByText('Authentication and authorisation')).toBeNull();
+    // Trust covers more than authentication and authorisation
+    expect(metadata.description).toBe(
+      'Open standards and trusted providers for identity, access, accounting and audit across the federation, from sign-in and permissions to security, privacy, provenance and attestations.',
+    );
+  });
+
   it('has the standards first, then the providers', () => {
     render(<TrustPage />);
     expect(
@@ -136,7 +146,30 @@ describe('Trust page: AAAI standards', () => {
       expect(card.queryByText('Service owner')).toBeNull();
       expect(card.queryByText('About the software')).toBeNull();
       expect(card.queryByText(/Open service/)).toBeNull();
+      standard.tags.forEach((tag) =>
+        expect(card.getByText(tag)).toBeInTheDocument(),
+      );
+      // The editor of our own standard, "External" for the others
+      expect(card.getByText('Editor')).toBeInTheDocument();
+      expect(
+        card.getByText(standard.contact ? standard.contact.name : 'External'),
+      ).toBeInTheDocument();
     });
+  });
+
+  it('offers a search and the tags as filters', () => {
+    render(<TrustPage />);
+    expect(region('AAAI standards').getByRole('searchbox')).toBeVisible();
+    const filters = within(
+      region('AAAI standards').getByRole('group', { name: 'Filter' }),
+    )
+      .getAllByRole('button')
+      .map((button) => button.textContent);
+    expect(filters.slice(0, 3)).toEqual([
+      'Authentication1',
+      'Authorisation4',
+      'Tokens1',
+    ]);
   });
 
   it('shows the initials where a standard has no logo', () => {
@@ -186,9 +219,7 @@ describe('Trust page: AAAI providers', () => {
     expect(
       card.getByRole('link', { name: 'lifescience-ri.eu' }),
     ).toHaveAttribute('href', 'https://lifescience-ri.eu/');
-    expect(card.getByRole('link', { name: 'Contact' })).toHaveAttribute(
-      'href',
-      'mailto:cloud-service@elixir-europe.org',
-    );
+    // No email of the liaison's, no button
+    expect(card.queryByRole('link', { name: /^Contact/ })).toBeNull();
   });
 });

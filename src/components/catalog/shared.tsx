@@ -1,11 +1,14 @@
-import Image from 'next/image';
 import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { Owner } from './types';
 
 // The buttons in the bottom bar of the cards
-export const linkButton =
-  'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted';
+const outlinedButton =
+  'inline-flex items-center rounded-lg border bg-background transition-colors hover:bg-muted';
+
+export const linkButton = `${outlinedButton} h-9 gap-1.5 px-3 text-sm font-medium`;
+
+// With a logomark only, a touch target of 44 px
+export const logoButton = `${outlinedButton} h-11 w-11 justify-center`;
 
 export const primaryButton =
   'inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90';
@@ -25,9 +28,11 @@ function hash(value: string) {
   return Math.abs(h);
 }
 
-function initials(name: string) {
+/** Up to two initials of a name, e.g. "CR" for "Cloud Registry" */
+export function initials(name: string) {
   return name
-    .replace(/[^A-Za-z0-9 ]/g, ' ')
+    .normalize('NFC')
+    .replace(/[^\p{L}\p{N} ]/gu, ' ')
     .split(' ')
     .filter(Boolean)
     .map((part) => part[0])
@@ -54,55 +59,6 @@ export function Monogram({
     >
       {initials(name)}
     </div>
-  );
-}
-
-// `role` is shown when there is no email; pass null where the surrounding
-// heading already names the role.
-export function OwnerChip({
-  owner,
-  role = 'Maintainer',
-}: {
-  owner: Owner;
-  role?: string | null;
-}) {
-  return (
-    <div className="flex min-w-0 items-center gap-2.5">
-      {owner.image ? (
-        <Image
-          alt=""
-          className="h-8 w-8 shrink-0 rounded-full object-cover"
-          height={32}
-          src={owner.image}
-          width={32}
-        />
-      ) : (
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground">
-          {initials(owner.name)}
-        </div>
-      )}
-      <div className="min-w-0 text-xs leading-tight">
-        <p className="truncate font-medium text-foreground">{owner.name}</p>
-        {owner.email ? (
-          <a
-            className="truncate text-muted-foreground hover:text-primary"
-            href={`mailto:${owner.email}`}
-          >
-            {owner.email}
-          </a>
-        ) : (
-          role && <p className="text-muted-foreground">{role}</p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-export function StandardChip({ label }: { label: string }) {
-  return (
-    <span className="inline-flex items-center rounded-md border bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground">
-      {label}
-    </span>
   );
 }
 
@@ -141,7 +97,7 @@ export function FilterChips({
           <button
             aria-pressed={active}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+              'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium transition-colors',
               active
                 ? 'border-primary bg-primary text-primary-foreground'
                 : 'bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
@@ -153,7 +109,7 @@ export function FilterChips({
             {option.label}
             <span
               className={cn(
-                'rounded-full px-1.5 text-[10px]',
+                'rounded-full px-1.5 text-[11px]',
                 active ? 'bg-white/20' : 'bg-muted',
               )}
             >
