@@ -239,6 +239,33 @@ file) against the layout in [`src/lib/card-text.ts`](src/lib/card-text.ts).
 When the font, its size or the card layout changes, update the constants there
 (and the widths, for a new font file).
 
+Every page lists its cards through `LoadOnScroll`
+([`src/components/catalog/load-on-scroll.tsx`](src/components/catalog/load-on-scroll.tsx)),
+never through `CardGrid` directly (a test checks this):
+
+- Cards come in batches of 24 (`BATCH`), which one, two and three columns
+  divide: while more entries follow, the last row is full at every width. A
+  grid with another number of columns needs a batch size it divides (a test
+  checks `CARD_COLUMNS`).
+- The next batch loads when the end of the list comes near; there is no "Load
+  more" button. Screen readers hear how many entries are shown, and the focus
+  stays where it is.
+- The text for "nothing found" goes into the `empty` prop, so that the list
+  stays mounted.
+- Search and filters work on all entries; a change (`resetKey`) starts again
+  from the first batch.
+- Going back to a page, or reloading it, restores the loaded cards, the
+  search, the Contributors page's grid or list view, and the place in the
+  list: they are kept in the history entry
+  ([`src/lib/use-history-state.ts`](src/lib/use-history-state.ts),
+  [`src/lib/use-list-place.ts`](src/lib/use-list-place.ts)). Filters
+  are in the URL. When something is saved: see the comments there. Link to
+  places on the same page with `Link` as well, not with `<a href="#…">`:
+  otherwise going back doesn't work (a test checks this).
+- The prerendered page holds all entries, so they stay reachable without
+  JavaScript or `IntersectionObserver`, and a link to a card
+  (`/contributors#contributor-…`) works for cards further down.
+
 A new card type picks a layout and composes its sections, and its page's
 columns go into `CARD_COLUMNS` (`src/lib/card-text.ts`); a new layout gets its
 number of sections in `CARD_ROWS` and the matching `row-span-<n>` class in

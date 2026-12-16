@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowDown, ExternalLink, ShieldCheck } from 'lucide-react';
 import aaaiData from '@/data/aaai.json';
 import standardsData from '@/data/standards.json';
-import { CardGrid } from '@/components/catalog/card';
+import { LoadOnScroll } from '@/components/catalog/load-on-scroll';
 import { StandardCatalog } from '@/components/catalog/standard-card';
 import { NodeCard } from '@/components/catalog/node-card';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
@@ -31,13 +32,13 @@ export default function TrustPage() {
       <PageHero
         actions={
           <>
-            <a
+            <Link
               className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
               href="#standards"
             >
               Browse standards
               <ArrowDown className="h-4 w-4" />
-            </a>
+            </Link>
             <a
               className="inline-flex h-11 items-center gap-2 rounded-full border bg-card px-6 text-sm font-semibold transition-colors hover:bg-muted"
               href={DOCS_POLICIES_URL}
@@ -94,7 +95,7 @@ export default function TrustPage() {
         >
           AAAI providers
         </h2>
-        <CardGrid columns={CARD_COLUMNS.nodes}>
+        <LoadOnScroll columns={CARD_COLUMNS.nodes} noun="providers">
           {providers.map((provider) => (
             <NodeCard
               key={provider.code}
@@ -102,7 +103,7 @@ export default function TrustPage() {
               node={provider}
             />
           ))}
-        </CardGrid>
+        </LoadOnScroll>
       </section>
 
       <FeedbackCallout subject="standard or provider" />

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowDown, ExternalLink, Network } from 'lucide-react';
 import nodesData from '@/data/nodes.json';
 import servicesData from '@/data/services.json';
 import { HashRedirect } from '@/components/catalog/hash-redirect';
 import { FeedbackCallout, PageHero } from '@/components/catalog/page-hero';
-import { CardGrid } from '@/components/catalog/card';
+import { LoadOnScroll } from '@/components/catalog/load-on-scroll';
 import { ServiceCard } from '@/components/catalog/service-catalog';
 import { NodeCard } from '@/components/catalog/node-card';
 import type { ElixirNode, Service } from '@/components/catalog/types';
@@ -38,13 +39,13 @@ export default function TestbedPage() {
       <PageHero
         actions={
           <>
-            <a
+            <Link
               className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
               href="#nodes"
             >
               Browse Nodes
               <ArrowDown className="h-4 w-4" />
-            </a>
+            </Link>
             <a
               className="inline-flex h-11 items-center gap-2 rounded-full border bg-card px-6 text-sm font-semibold transition-colors hover:bg-muted"
               href={DOCS_OPERATORS_URL}
@@ -84,7 +85,7 @@ export default function TestbedPage() {
         </h2>
         {/* Two columns at every width from md up, so the registry is always
             on the right */}
-        <CardGrid columns={CARD_COLUMNS.coreServices}>
+        <LoadOnScroll columns={CARD_COLUMNS.coreServices} noun="core services">
           {coreServices.map((service) => (
             <ServiceCard
               key={service.id}
@@ -92,7 +93,7 @@ export default function TestbedPage() {
               service={service}
             />
           ))}
-        </CardGrid>
+        </LoadOnScroll>
       </section>
 
       <section
@@ -106,11 +107,11 @@ export default function TestbedPage() {
         >
           Nodes
         </h2>
-        <CardGrid columns={CARD_COLUMNS.nodes}>
+        <LoadOnScroll columns={CARD_COLUMNS.nodes} noun="Nodes">
           {nodes.map((node) => (
             <NodeCard key={node.code} node={node} />
           ))}
-        </CardGrid>
+        </LoadOnScroll>
       </section>
 
       <FeedbackCallout subject="Node" />
