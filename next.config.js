@@ -65,12 +65,23 @@ const nextConfig = {
   async headers() {
     return cacheHeaders;
   },
+  // Browsers that ask for /favicon.ico get the logomark ICO of the brand kit
+  async rewrites() {
+    return [
+      {
+        source: '/favicon.ico',
+        destination: '/brand/logos/ico/logomark-day-clearspace.ico',
+      },
+    ];
+  },
   // Pages that moved; old links and bookmarks keep working (permanent, so
   // search engines move to the new address)
   async redirects() {
     return [
-      { source: '/services', destination: '/demo', permanent: true },
-      { source: '/nodes', destination: '/demo', permanent: true },
+      { source: '/demo', destination: '/testbed', permanent: true },
+      { source: '/products', destination: '/toolkit', permanent: true },
+      { source: '/services', destination: '/testbed', permanent: true },
+      { source: '/nodes', destination: '/testbed', permanent: true },
     ];
   },
 };

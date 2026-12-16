@@ -1,11 +1,17 @@
-import { act, render, screen, within } from '@testing-library/react';
+import {
+  act,
+  render,
+  renderHook,
+  screen,
+  within,
+} from '@testing-library/react';
 import { memo } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ProductCatalog } from '@/components/catalog/product-catalog';
 import type { Product } from '@/components/catalog/types';
 import productsData from '@/data/product.json';
 import { sortProducts } from './products';
-import { FilterUrlSync } from './use-url-filters';
+import { FilterUrlSync, useUrlFilters } from './use-url-filters';
 
 // Stands in for Next.js's router: tests set the search params it reports
 let searchParams = new URLSearchParams();
@@ -43,6 +49,19 @@ function navigateWithinPage(url: string, rerender: () => void) {
   });
 }
 
+describe('useUrlFilters', () => {
+  it('toggles on top of the current URL, not of the last render', () => {
+    const ids = ['a', 'b', 'c'];
+    const { result } = renderHook(() => useUrlFilters(ids));
+    // A navigation the listing hasn't rendered yet
+    window.history.pushState(null, '', '/toolkit?filter=b');
+    act(() => result.current.toggle('a'));
+    expect(result.current.selected).toEqual(['a', 'b']);
+    act(() => result.current.toggle('b'));
+    expect(result.current.selected).toEqual(['a']);
+  });
+});
+
 describe('FilterUrlSync', () => {
   it('updates a listing when Next.js changes the URL on the same page', () => {
     const page = () => (
@@ -54,14 +73,14 @@ describe('FilterUrlSync', () => {
     const { rerender } = render(page());
     expect(cardTitles()).toHaveLength(products.length);
 
-    navigateWithinPage('/products?filter=ga4gh-wes', () => rerender(page()));
+    navigateWithinPage('/toolkit?filter=ga4gh-wes', () => rerender(page()));
     expect(cardTitles()).toEqual(
       products
         .filter((product) => product.standards.includes('GA4GH WES'))
         .map((product) => product.name),
     );
 
-    navigateWithinPage('/products', () => rerender(page()));
+    navigateWithinPage('/toolkit', () => rerender(page()));
     expect(cardTitles()).toHaveLength(products.length);
   });
 
@@ -69,7 +88,7 @@ describe('FilterUrlSync', () => {
     const page = () => <Catalog products={products} />;
     const { rerender } = render(page());
 
-    navigateWithinPage('/products?filter=ga4gh-wes', () => rerender(page()));
+    navigateWithinPage('/toolkit?filter=ga4gh-wes', () => rerender(page()));
     expect(cardTitles()).toHaveLength(products.length);
   });
 });

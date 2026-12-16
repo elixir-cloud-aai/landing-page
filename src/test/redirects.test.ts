@@ -2,12 +2,22 @@ import { describe, expect, it } from 'vitest';
 import nextConfig from '../../next.config.js';
 
 describe('redirects', () => {
-  it('sends the old Services and Nodes pages to the Demo page', async () => {
+  it('sends the old Demo, Services and Nodes pages to the Testbed page', async () => {
     const redirects = await nextConfig.redirects?.();
     expect(redirects).toEqual(
       expect.arrayContaining([
-        { source: '/services', destination: '/demo', permanent: true },
-        { source: '/nodes', destination: '/demo', permanent: true },
+        { source: '/demo', destination: '/testbed', permanent: true },
+        { source: '/services', destination: '/testbed', permanent: true },
+        { source: '/nodes', destination: '/testbed', permanent: true },
+      ]),
+    );
+  });
+
+  it('sends the old Products page to the Toolkit page', async () => {
+    const redirects = await nextConfig.redirects?.();
+    expect(redirects).toEqual(
+      expect.arrayContaining([
+        { source: '/products', destination: '/toolkit', permanent: true },
       ]),
     );
   });

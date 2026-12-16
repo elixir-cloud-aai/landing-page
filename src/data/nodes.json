@@ -12,8 +12,7 @@
         "name": "Lukáš Hejtmánek",
         "email": null,
         "image": "/contributors/lukas_hejtmanek.jpg"
-      },
-      "contact": null
+      }
     },
     {
       "code": "DE",
@@ -27,8 +26,7 @@
         "name": "Valentin Schneider-Lunitz",
         "email": null,
         "image": null
-      },
-      "contact": null
+      }
     },
     {
       "code": "FI",
@@ -42,8 +40,7 @@
         "name": "Álvaro González Álvarez",
         "email": null,
         "image": "/contributors/alvaro_gonzalez.jpg"
-      },
-      "contact": null
+      }
     },
     {
       "code": "GR",
@@ -57,8 +54,7 @@
         "name": "Eleni Adamidi",
         "email": null,
         "image": null
-      },
-      "contact": null
+      }
     },
     {
       "code": "NL",
@@ -72,8 +68,23 @@
         "name": "Mirela Minkova",
         "email": null,
         "image": null
-      },
-      "contact": null
+      }
+    },
+    {
+      "code": "JAN-DIGITRUST",
+      "flag": "FR",
+      "name": "JAN DIGITRUST",
+      "location": "Nebius eu-west-1",
+      "country": "France",
+      "status": "live",
+      "institute": null,
+      "website": "https://www.jandigitrust.org/",
+      "logo": "/nodes/jan-digitrust.png",
+      "liaison": {
+        "name": "Pavel Nikonorov",
+        "email": "pavel@jandigitrust.org",
+        "image": "/contributors/pavel_nikonorov.jpg"
+      }
     }
   ]
 }

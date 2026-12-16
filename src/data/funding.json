@@ -1,8 +1,47 @@
 [
   {
+    "id": "25",
+    "title": "ELIXIR-STEERS",
+    "logo": {
+      "src": "/funding/elixir-steers.png",
+      "alt": "ELIXIR-STEERS logo"
+    },
+    "project": "Enable federated data visits and large-scale, cross-border analysis in the life sciences by users across the whole European Research Area",
+    "funder": "Horizon Europe Research Infrastructures",
+    "grantNumber": "101131096",
+    "description": "Aims to help life science researchers run large-scale, cross-border analyses of data from across Europe, with good software management and green, reproducible software and workflows.",
+    "acknowledgement": {
+      "euEmblem": true,
+      "text": "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the granting authority. Neither the European Union nor the granting authority can be held responsible for them."
+    },
+    "links": [
+      {
+        "label": "CORDIS",
+        "url": "https://cordis.europa.eu/project/id/101131096"
+      }
+    ],
+    "recipients": ["ELIXIR Compute Platform"],
+    "startDate": "2024-02-01",
+    "endDate": "2027-01-31",
+    "formattedDuration": "1 February 2024 - 31 January 2027",
+    "category": "Horizon Europe"
+  },
+  {
     "id": "1",
+    "title": "2024-TECHNOLOGY-Compute",
+    "project": "ELIXIR Compute Platform (2024-26)",
     "funder": "ELIXIR Commissioned Service: Technology",
-    "project": "24-TECH-Compute",
+    "grantNumber": "2024-TECHNOLOGY-Compute",
+    "description": "Makes sure that European cloud, compute, storage and access services meet the needs of life science research, with a focus on federated and multi-cloud settings.",
+    "acknowledgement": {
+      "text": "This work was supported by ELIXIR, the research infrastructure for life science data, as part of the ELIXIR Compute Platform, Project Plan 2024-TECHNOLOGY-Compute, doi.org/10.5281/zenodo.12819244."
+    },
+    "links": [
+      {
+        "label": "Work plan",
+        "url": "https://zenodo.org/records/12819244"
+      }
+    ],
     "recipients": ["ELIXIR Compute Platform"],
     "startDate": "2024-01-01",
     "endDate": "2026-12-31",
@@ -11,8 +50,15 @@
   },
   {
     "id": "23",
-    "funder": "Google Summer of Code",
     "project": "GA4GH ServiceInfo Sidecar",
+    "funder": "Google Summer of Code",
+    "description": "A lightweight microservice that serves the GA4GH service-info metadata next to existing services such as DRS, TES, WES and TRS.",
+    "links": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/ga4gh/ga4gh-service-info-sidecar"
+      }
+    ],
     "recipients": ["Gopi Kishan"],
     "startDate": "2026-05-25",
     "endDate": "2026-08-24",
@@ -21,8 +67,15 @@
   },
   {
     "id": "24",
-    "funder": "Google Summer of Code",
     "project": "Workflow Clinic",
+    "funder": "Google Summer of Code",
+    "description": "A tool meant to analyse Nextflow and Snakemake workflows in a common model and point out what keeps them from being portable, reproducible and ready for the cloud.",
+    "links": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/ga4gh/ga4gh_workflow_clinic_gsoc_2026"
+      }
+    ],
     "recipients": ["Revaa Rathore"],
     "startDate": "2026-05-25",
     "endDate": "2026-08-24",
@@ -31,8 +84,15 @@
   },
   {
     "id": "3",
-    "funder": "Google Summer of Code",
     "project": "Dashboard Web Components (React, Vue etc) for file upload and handling",
+    "funder": "Google Summer of Code",
+    "description": "Reusable web components for the GA4GH Data Repository Service (DRS) API, and an upgrade of DRS-Filer to a newer version of the API.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2024/projects/6rZ4i004"
+      }
+    ],
     "recipients": ["Pratiksha Sankhe"],
     "startDate": "2024-05-27",
     "endDate": "2024-08-26",
@@ -41,8 +101,15 @@
   },
   {
     "id": "4",
-    "funder": "Google Summer of Code",
     "project": "Python library for packaging and reusing Cloud Computing workload traces",
+    "funder": "Google Summer of Code",
+    "description": "A Python library and command-line tool to convert between RO-Crates and the payloads of the GA4GH WES and TES APIs, so that workflow runs are easier to package and reuse.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2024/projects/yCH8WdvY"
+      }
+    ],
     "recipients": ["Karanjot Singh"],
     "startDate": "2024-05-27",
     "endDate": "2024-08-26",
@@ -51,8 +118,15 @@
   },
   {
     "id": "5",
-    "funder": "Google Summer of Code",
     "project": "TESK - A GA4GH-TES based Kubernetes batch execution service",
+    "funder": "Google Summer of Code",
+    "description": "Set out to rewrite the Java code of TESK in Python, merge its repositories into one and implement version 1.1.0 of the GA4GH TES API.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2024/projects/aQ6bSsK2"
+      }
+    ],
     "recipients": ["Javed Habib"],
     "startDate": "2024-05-27",
     "endDate": "2024-08-26",
@@ -61,8 +135,15 @@
   },
   {
     "id": "6",
-    "funder": "Google Summer of Code",
     "project": "Crypt4GH Support for GA4GH Task Execution Service API Implementations",
+    "funder": "Google Summer of Code",
+    "description": "A proof of concept for middleware that decrypts Crypt4GH files, the GA4GH format for encrypted genomic data, before a TES service processes them.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2024/projects/GVQEHJyM"
+      }
+    ],
     "recipients": ["Athitheya Gobinathan"],
     "startDate": "2024-05-27",
     "endDate": "2024-08-26",
@@ -71,8 +152,15 @@
   },
   {
     "id": "7",
-    "funder": "Google Summer of Code",
     "project": "Extensible GA4GH Client Library/SDK and Command Line Interface implemented in Rust",
+    "funder": "Google Summer of Code",
+    "description": "Set out to build a client library in Rust and a command-line interface for GA4GH APIs, with code generated from the API specifications and bindings for other languages.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2024/projects/zOmLG5B3"
+      }
+    ],
     "recipients": ["Aarav Mehta"],
     "startDate": "2024-05-27",
     "endDate": "2024-08-26",
@@ -80,19 +168,16 @@
     "category": "Google Summer of Code"
   },
   {
-    "id": "8",
-    "funder": "ELIXIR Platform Task",
-    "project": "Container Orchestration (2022-23)",
-    "recipients": ["ELIXIR Compute Platform"],
-    "startDate": "2022-01-01",
-    "endDate": "2023-12-31",
-    "formattedDuration": "1 January 2022 - 31 December 2023",
-    "category": "ELIXIR"
-  },
-  {
     "id": "9",
-    "funder": "Google Summer of Code",
     "project": "Common compliance testing framework for every OpenAPI specification",
+    "funder": "Google Summer of Code",
+    "description": "An automated framework that tests whether services conform to their OpenAPI specifications, usable as a GitHub Action, with tests for the GA4GH TES and WES APIs.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2023/projects/07nwka8k"
+      }
+    ],
     "recipients": ["Lakshya Garg"],
     "startDate": "2023-05-29",
     "endDate": "2023-08-28",
@@ -101,8 +186,15 @@
   },
   {
     "id": "10",
-    "funder": "Google Summer of Code",
     "project": "Dashboard Web Components (React, Vue etc) for Workflow and Task Runs",
+    "funder": "Google Summer of Code",
+    "description": "Adaptable web components that give users an interface to the GA4GH WES and TES APIs, meant to become part of the Krini web portal.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2023/projects/UEuLvYby"
+      }
+    ],
     "recipients": ["Javed Habib"],
     "startDate": "2023-05-29",
     "endDate": "2023-08-28",
@@ -111,8 +203,15 @@
   },
   {
     "id": "11",
-    "funder": "Google Summer of Code",
     "project": "Web Components for discovering and using scientific software in the Cloud",
+    "funder": "Google Summer of Code",
+    "description": "Web components that help users discover tools and workflows through the GA4GH Tool Registry Service (TRS) API, built with Svelte and TypeScript.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2023/projects/u8vLOUkf"
+      }
+    ],
     "recipients": ["Assel Abzalova"],
     "startDate": "2023-05-29",
     "endDate": "2023-08-28",
@@ -120,9 +219,45 @@
     "category": "Google Summer of Code"
   },
   {
+    "id": "8",
+    "title": "Compute Platform 2022-23",
+    "project": "ELIXIR Compute Platform: Container Orchestration",
+    "funder": "ELIXIR Platform Task",
+    "recipients": ["ELIXIR Compute Platform"],
+    "startDate": "2022-01-01",
+    "endDate": "2023-12-31",
+    "formattedDuration": "1 January 2022 - 31 December 2023",
+    "category": "ELIXIR"
+  },
+  {
+    "id": "20",
+    "title": "Compute Platform 2019-21",
+    "project": "ELIXIR Compute Platform: Container Orchestration",
+    "funder": "ELIXIR Platform Task",
+    "links": [
+      {
+        "label": "ELIXIR-UK",
+        "url": "https://elixiruknode.org/project/container-orchestration/"
+      }
+    ],
+    "recipients": ["ELIXIR Compute Platform"],
+    "startDate": "2019-06-01",
+    "endDate": "2021-05-31",
+    "formattedDuration": "1 June 2019 - 31 May 2021",
+    "category": "ELIXIR"
+  },
+  {
     "id": "12",
+    "title": "Container Services",
+    "project": "Making container services integratable, sustainable and widely used",
     "funder": "ELIXIR Strategic Implementation Study",
-    "project": "Making container services integratable, sustainable and widely adopted",
+    "description": "Builds on the first containers study to help the wider ELIXIR community adopt and deploy its protocols and services at scale, and to plan how they are sustained.",
+    "links": [
+      {
+        "label": "ELIXIR",
+        "url": "https://elixir-europe.org/internal-projects/commissioned-services/making-container-services-integratable"
+      }
+    ],
     "recipients": ["ELIXIR Compute Platform", "ELIXIR Tools Platform"],
     "startDate": "2021-06-01",
     "endDate": "2023-05-31",
@@ -131,8 +266,15 @@
   },
   {
     "id": "13",
-    "funder": "Google Summer of Code",
     "project": "TES Callback endpoint and mechanism in TESK",
+    "funder": "Google Summer of Code",
+    "description": "A callback mechanism that tells clients when the status of a TES task changes, so that they no longer have to poll the server.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2022/projects/1w5c8prs"
+      }
+    ],
     "recipients": ["Suyash Gupta"],
     "startDate": "2022-06-13",
     "endDate": "2022-09-12",
@@ -141,8 +283,15 @@
   },
   {
     "id": "14",
-    "funder": "Google Summer of Code",
     "project": "Compliance testing framework for the Task Execution Service API",
+    "funder": "Google Summer of Code",
+    "description": "A testbed that checks whether TES services conform to the GA4GH specification, to make implementations around the world more interoperable.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2022/projects/FJcK05lP"
+      }
+    ],
     "recipients": ["Lakshya Garg"],
     "startDate": "2022-06-13",
     "endDate": "2022-09-12",
@@ -151,8 +300,15 @@
   },
   {
     "id": "15",
-    "funder": "Google Summer of Code",
     "project": "Federating workflow execution using GA4GH Cloud APIs",
+    "funder": "Google Summer of Code",
+    "description": "A gateway TES that relays each task of a workflow to the most suitable TES instance, so that one workflow can run across several Kubernetes clusters.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2022/projects/VWmyQb45"
+      }
+    ],
     "recipients": ["Ayush Kumar"],
     "startDate": "2022-06-13",
     "endDate": "2022-09-12",
@@ -161,8 +317,15 @@
   },
   {
     "id": "16",
-    "funder": "Google Summer of Code",
     "project": "Implement reusable GA4GH UI clients",
+    "funder": "Google Summer of Code",
+    "description": "Open-source web components as clients for the Cloud Registry, designed so that they can later be extended to the GA4GH TRS and DRS APIs.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2021/projects/5890187980177408"
+      }
+    ],
     "recipients": ["Anurag Gupta"],
     "startDate": "2021-06-07",
     "endDate": "2021-08-23",
@@ -171,8 +334,15 @@
   },
   {
     "id": "17",
-    "funder": "Google Summer of Code",
     "project": "Implement TES in Galaxy/Pulsar",
+    "funder": "Google Summer of Code",
+    "description": "Set out to support the GA4GH TES API in Galaxy and Pulsar, so that Galaxy can distribute its jobs across a network of TES services.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2021/projects/4779531717574656"
+      }
+    ],
     "recipients": ["Vipul Chhabra"],
     "startDate": "2021-06-07",
     "endDate": "2021-08-23",
@@ -181,8 +351,15 @@
   },
   {
     "id": "18",
-    "funder": "Google Summer of Code",
     "project": "Brokering Continuous Delivery through the ELIXIR Cloud service registry",
+    "funder": "Google Summer of Code",
+    "description": "A broker that manages the subscriptions of system administrators to update notifications for their deployments.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2021/projects/5045763050045440"
+      }
+    ],
     "recipients": ["Akash Saini"],
     "startDate": "2021-06-07",
     "endDate": "2021-08-23",
@@ -191,8 +368,16 @@
   },
   {
     "id": "19",
-    "funder": "ELIXIR Strategic Implementation Study",
+    "title": "Reproducible Containers",
     "project": "Deploying Reproducible Containers and Workflows Across Cloud Environments",
+    "funder": "ELIXIR Strategic Implementation Study",
+    "description": "Brought together expertise of the Compute and Tools Platforms to establish ELIXIR-wide standards, protocols and processes for orchestrating containerised applications.",
+    "links": [
+      {
+        "label": "ELIXIR",
+        "url": "https://elixir-europe.org/internal-projects/commissioned-services/containers-workflow-cloud"
+      }
+    ],
     "recipients": ["ELIXIR Compute Platform", "ELIXIR Tools Platform"],
     "startDate": "2019-06-01",
     "endDate": "2021-05-31",
@@ -200,19 +385,16 @@
     "category": "ELIXIR"
   },
   {
-    "id": "20",
-    "funder": "ELIXIR Platform Task",
-    "project": "Container Orchestration",
-    "recipients": ["ELIXIR Compute Platform"],
-    "startDate": "2019-06-01",
-    "endDate": "2021-05-31",
-    "formattedDuration": "1 June 2019 - 31 May 2021",
-    "category": "ELIXIR"
-  },
-  {
     "id": "21",
-    "funder": "Google Summer of Code",
     "project": "Dynamically adding data to DRS",
+    "funder": "Google Summer of Code",
+    "description": "A generic, reusable microservice for the GA4GH Data Repository Service (DRS) that lets clients add data, which the API itself did not provide for.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2020/projects/5846031054405632"
+      }
+    ],
     "recipients": ["Sarthak Gupta"],
     "startDate": "2020-05-18",
     "endDate": "2020-08-17",
@@ -221,8 +403,15 @@
   },
   {
     "id": "22",
-    "funder": "Google Summer of Code",
     "project": "Task distribution logic for GA4GH Cloud APIs",
+    "funder": "Google Summer of Code",
+    "description": "A proof of concept for a microservice that redistributes TES tasks by criteria such as data transfer time and computing cost.",
+    "links": [
+      {
+        "label": "GSoC archive",
+        "url": "https://summerofcode.withgoogle.com/archive/2019/projects/5037401347457024"
+      }
+    ],
     "recipients": ["Vani Singh"],
     "startDate": "2019-05-27",
     "endDate": "2019-08-26",

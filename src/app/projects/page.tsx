@@ -48,7 +48,7 @@ export default function ProjectsPage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
-          <div className="grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 dark:text-white">
+          <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 dark:text-white">
             <div className="flex flex-col items-start">
               <Badge
                 className="mb-7 rounded-full px-4 py-1.5"
@@ -60,9 +60,7 @@ export default function ProjectsPage() {
 
               <h1 className="max-w-2xl text-5xl font-bold tracking-[-0.045em] sm:text-6xl lg:text-7xl">
                 Explore the{' '}
-                <span className="bg-gradient-to-r from-red-500 via-green-500 to-yellow-300 bg-clip-text font-extrabold text-transparent">
-                  work.
-                </span>
+                <span className="headline-highlight font-extrabold">work.</span>
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
@@ -205,7 +203,10 @@ function FeaturedProject({
             /^https?:\/\/.+/i.test(project.images.cover)) ? (
             <Image
               alt={project.name}
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              className={cn(
+                coverFit(project.images.cover),
+                'transition-transform duration-700 group-hover:scale-[1.04]',
+              )}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               src={project.images.cover}
@@ -231,14 +232,14 @@ function FeaturedProject({
             </div>
           )}
 
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-royal-deep/60 via-brand-royal-deep/10 to-transparent" />
 
           <div className="absolute left-5 top-5 flex flex-wrap gap-2">
             <Badge className="rounded-full bg-background/90 text-foreground hover:bg-background">
               {project.category}
             </Badge>
             <Badge
-              className="rounded-full bg-black/50 text-white backdrop-blur"
+              className="rounded-full bg-brand-royal-deep/50 text-white backdrop-blur"
               variant="secondary"
             >
               {project.status}
@@ -309,7 +310,7 @@ function FeaturedProject({
               <div className="space-y-2">
                 {project.liaisons.map((liaison: any) => (
                   <div
-                    className="flex items-center justify-between text-sm"
+                    className="flex flex-wrap items-center justify-between gap-x-3 text-sm"
                     key={liaison.email}
                   >
                     <span className="font-medium">{liaison.fullName}</span>
@@ -350,11 +351,14 @@ function FeaturedProject({
 
           {/* Metrics */}
           {project.metrics?.length > 0 && (
-            <div className="mt-7 grid grid-cols-3 gap-3">
+            <div className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
               {project.metrics.map((metric: any) => (
-                <div className="rounded-xl bg-muted/50 p-3" key={metric.label}>
+                <div
+                  className="rounded-xl bg-muted/50 px-1.5 py-3 sm:px-3"
+                  key={metric.label}
+                >
                   <p className="text-lg font-bold">{metric.value}</p>
-                  <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+                  <p className="mt-0.5 text-[12px] leading-4 text-muted-foreground">
                     {metric.label}
                   </p>
                 </div>
@@ -411,6 +415,13 @@ function FeaturedProject({
 /* Project Card                                     */
 /* ================================================= */
 
+// Covers from the brand kit are logos: shown whole, on paper (the kit puts
+// the day lockup on light areas); photos fill the frame
+const coverFit = (src: string) =>
+  src.startsWith('/brand/')
+    ? 'object-contain bg-brand-paper p-6'
+    : 'object-cover';
+
 function ProjectCard({ project }: { project: any }) {
   return (
     <Card className="group overflow-hidden rounded-3xl border-border/60 bg-card/70 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/5">
@@ -418,13 +429,16 @@ function ProjectCard({ project }: { project: any }) {
         {(project.images?.thumbnail || project.images?.cover) && (
           <Image
             alt={project.name}
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className={cn(
+              coverFit(project.images.thumbnail || project.images.cover),
+              'transition-transform duration-500 group-hover:scale-105',
+            )}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             src={project.images.thumbnail || project.images.cover}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-royal-deep/50 via-transparent to-transparent" />
         <div className="absolute left-4 top-4">
           <Badge className="rounded-full bg-background/90 text-foreground hover:bg-background">
             {project.category}
@@ -432,7 +446,7 @@ function ProjectCard({ project }: { project: any }) {
         </div>
         <div className="absolute bottom-4 right-4">
           <Badge
-            className="rounded-full bg-black/60 text-white backdrop-blur"
+            className="rounded-full bg-brand-royal-deep/60 text-white backdrop-blur"
             variant="secondary"
           >
             {project.status}
@@ -446,7 +460,7 @@ function ProjectCard({ project }: { project: any }) {
             <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
               {project.type}
             </p>
-            <h3 className="mt-2 text-xl font-semibold tracking-tight transition-colors group-hover:text-primary">
+            <h3 className="mt-2 text-xl font-semibold tracking-tight decoration-brand-teal decoration-2 underline-offset-4 transition-colors group-hover:text-link group-hover:underline">
               {project.name}
             </h3>
           </div>
@@ -539,9 +553,9 @@ function Meta({
     <div>
       <div className="mb-1.5 flex items-center gap-1.5 text-muted-foreground">
         {icon}
-        <span className="text-[11px] uppercase tracking-wider">{label}</span>
+        <span className="text-[12px] uppercase tracking-wider">{label}</span>
       </div>
-      <p className="line-clamp-1 text-sm font-medium">{value || 'N/A'}</p>
+      <p className="text-sm font-medium">{value || 'N/A'}</p>
     </div>
   );
 }

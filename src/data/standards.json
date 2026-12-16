@@ -1,0 +1,110 @@
+{
+  "standards": [
+    {
+      "id": "oidc",
+      "name": "OpenID® Connect™",
+      "tagline": "Sign-in and user identity on top of OAuth 2.0",
+      "blurb": "Users sign in at an OpenID Connect provider, such as Life Science Login. The services trust a configured list of providers and find each provider's keys and endpoints in its discovery document.",
+      "features": [
+        "Trusted providers configured per deployment, by issuer",
+        "Keys and endpoints from the provider's discovery document",
+        "Users identified by issuer and subject, also as task owners"
+      ],
+      "tags": ["Authentication", "OpenID Foundation"],
+      "specUrl": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "repoUrl": null,
+      "docsUrl": "https://openid.net/developers/how-connect-works/",
+      "logo": null,
+      "contact": null
+    },
+    {
+      "id": "oauth2",
+      "name": "OAuth 2.0",
+      "tagline": "Bearer access tokens for every API call",
+      "blurb": "The APIs of the services accept OAuth 2.0 bearer tokens and answer requests to protected endpoints without a valid token with 401. Gateways such as proTES call the services behind them with tokens of their own, from the client credentials grant.",
+      "features": [
+        "Bearer tokens in the Authorization header (RFC 6750)",
+        "401 with a Bearer challenge on protected endpoints",
+        "Client credentials grant for calls between services"
+      ],
+      "tags": ["Authorisation", "IETF"],
+      "specUrl": "https://www.rfc-editor.org/rfc/rfc6749",
+      "repoUrl": null,
+      "docsUrl": null,
+      "logo": null,
+      "contact": null
+    },
+    {
+      "id": "jwt-access-tokens",
+      "name": "JWT access tokens",
+      "tagline": "Signed access tokens that services check themselves",
+      "blurb": "proTES and other services built with FOCA, as well as TESK, validate JSON Web Token access tokens as RFC 9068 describes them: they check signature, issuer, audience and lifetime themselves, and by default accept access tokens only, never ID tokens.",
+      "features": [
+        "Signature checked against the issuer's published keys",
+        "Audience limited to the clients of a deployment",
+        "Only tokens of type at+jwt, so ID tokens are refused"
+      ],
+      "tags": ["Tokens", "IETF"],
+      "specUrl": "https://www.rfc-editor.org/rfc/rfc9068",
+      "repoUrl": null,
+      "docsUrl": null,
+      "logo": null,
+      "contact": null
+    },
+    {
+      "id": "aarc-g002",
+      "name": "AARC-G002",
+      "tagline": "Group memberships as entitlement URNs",
+      "blurb": "Group memberships arrive in the eduperson_entitlement claim as URNs in the syntax of the AARC-G002 guideline, which name the group and the authority that asserts it. The tes-authz reference policy, which TESK asks, decides on these values who may create tasks.",
+      "features": [
+        "Values such as urn:geant:…:group:…#authority",
+        "Claim eduperson_entitlement, from the token or userinfo",
+        "Task creation allowed by group membership"
+      ],
+      "tags": ["Authorisation", "AARC"],
+      "specUrl": "https://aarc-community.org/guidelines/aarc-g002/",
+      "repoUrl": null,
+      "docsUrl": null,
+      "logo": null,
+      "contact": null
+    },
+    {
+      "id": "authzen",
+      "name": "AuthZEN",
+      "tagline": "Ask a decision service: may this subject do this?",
+      "blurb": "The Authorization API 1.0 of the OpenID Foundation's AuthZEN Working Group, a Final Specification since January 2026, lets an application ask an external decision service whether a subject may perform an action on a resource. tes-authzen builds on it.",
+      "features": [
+        "Access Evaluation: POST /access/v1/evaluation",
+        "Policy kept in one decision service, not in every service",
+        "Reference decision services with OPA and OpenFGA (tes-authz)"
+      ],
+      "tags": ["Authorisation", "OpenID Foundation"],
+      "specUrl": "https://openid.net/specs/authorization-api-1_0.html",
+      "repoUrl": null,
+      "docsUrl": null,
+      "logo": null,
+      "contact": null
+    },
+    {
+      "id": "tes-authzen",
+      "name": "tes-authzen",
+      "tagline": "Authorization contract for GA4GH TES implementations",
+      "blurb": "Our draft specification (tes-authzen/1) of how a GA4GH Task Execution Service asks a decision service over AuthZEN whether a caller may create, read, list or cancel tasks. TESK runs it with tes-authz as a sidecar.",
+      "features": [
+        "Owner stamped on every task; by default only owners see tasks",
+        "By default, the decision service decides task creation",
+        "Conformance harness for TES implementations"
+      ],
+      "tags": ["Authorisation", "ELIXIR On-Cloud"],
+      "specUrl": "https://tes-authz.readthedocs.io/en/latest/specification/",
+      "repoUrl": "https://github.com/elixir-cloud-aai/tes-authz",
+      "docsUrl": "https://tes-authz.readthedocs.io/en/latest/",
+      "logo": null,
+      "contact": {
+        "name": "Alex Kanitz",
+        "email": "alexander.kanitz@unibas.ch",
+        "image": "/contributors/alex_kanitz.jpg"
+      }
+    }
+  ]
+}

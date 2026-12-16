@@ -1,8 +1,8 @@
 <!-- markdownlint-disable MD033 MD041 -- logo first; <picture> for dark mode -->
 <a href="https://elixir-on.cloud/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo_elixir_on_cloud_night.png">
-    <img src="docs/images/logo_elixir_on_cloud.png" alt="ELIXIR On-Cloud">
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/logos/png/256/lockup-night-trimmed.png">
+    <img src="public/brand/logos/png/256/lockup-day-trimmed.png" alt="ELIXIR On-Cloud" width="360">
   </picture>
 </a>
 <!-- markdownlint-enable MD033 MD041 -->
@@ -15,12 +15,24 @@
 [![Build_status][badge-build-status]][badge-url-build-status]
 [![Deploy][badge-deploy]][badge-url-deploy]
 
-The source of the website of [ELIXIR On-Cloud][website]: standards-based
-products and architecture patterns for federated analytics in biomedical
-research, healthcare and beyond. ELIXIR On-Cloud is a [Driver
-Project][ga4gh-driver-projects] of the Global Alliance for Genomics and Health
-(GA4GH), governed by the ELIXIR Compute Platform; the website presents its
-products, services, nodes, projects, contributors and funders.
+The source of the website of [ELIXIR On-Cloud][website]: a Toolkit of
+standards-based products and architecture patterns for federated analytics in
+biomedical research, healthcare and beyond, the Trust they build on (open
+standards and trusted providers for identity, access, accounting and audit),
+and a Testbed, a live federation across ELIXIR Nodes and partners to try them
+on. ELIXIR On-Cloud is a [Driver Project][ga4gh-driver-project] of the Global
+Alliance for Genomics and Health (GA4GH), governed by the ELIXIR Compute
+Platform; the website presents its Toolkit, Trust and Testbed, projects,
+contributors and funders.
+
+The three pillars have one name each: **Toolkit** (the products, i.e.
+services, clients and tools, page `/toolkit`), **Trust** (the AAAI standards
+and providers, page `/trust`) and **Testbed** (the live federation, page
+`/testbed`); single items of the Toolkit are still "products". The old pages
+`/products`, `/demo`, `/services` and `/nodes` redirect to them. The old
+anchor `/testbed#aaai` goes to `/trust#aaai`; browsers don't send the hash
+to the server, so the Testbed page redirects in the browser
+(`HashRedirect` in `src/components/catalog/hash-redirect.tsx`).
 
 The website is built with [Next.js](https://nextjs.org/) and
 [React](https://react.dev/). Every page is rendered statically at build time;
@@ -30,57 +42,234 @@ there is no backend and no build-time secret.
 
 Content lives in JSON files under [`src/data/`](src/data/):
 
-| File               | Page                                                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `product.json`     | [Products](https://elixir-on.cloud/products)                                                                 |
-| `services.json`    | [Demo](https://elixir-on.cloud/demo): core services (those in `CORE_SERVICE_IDS` of `src/app/demo/page.tsx`) |
-| `aaai.json`        | [Demo](https://elixir-on.cloud/demo): AAAI providers, in the fields of a Node (logos in `public/aaai/`)      |
-| `nodes.json`       | [Demo](https://elixir-on.cloud/demo): Nodes (flags in `public/flags/`, logos in `public/nodes/`)             |
-| `project.json`     | [Projects](https://elixir-on.cloud/projects) (parked: online, not in the menu or the sitemap)                |
-| `contributor.json` | [Contributors][contributors]                                                                                 |
-| `funding.json`     | [Funding](https://elixir-on.cloud/funding)                                                                   |
+| File               | Page                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `product.json`     | [Toolkit](https://elixir-on.cloud/toolkit)                                                                      |
+| `services.json`    | [Testbed](https://elixir-on.cloud/testbed): core services (those in `CORE_SERVICE_IDS` of `src/lib/site.ts`)    |
+| `standards.json`   | [Trust](https://elixir-on.cloud/trust): AAAI standards (logos, where their terms allow, in `public/standards/`) |
+| `aaai.json`        | [Trust](https://elixir-on.cloud/trust): AAAI providers, in the fields of a Node (logos in `public/aaai/`)       |
+| `nodes.json`       | [Testbed](https://elixir-on.cloud/testbed): Nodes (flags in `public/flags/`, logos in `public/nodes/`)          |
+| `project.json`     | [Projects](https://elixir-on.cloud/projects) (parked: online, not in the menu or the sitemap)                   |
+| `contributor.json` | [Contributors][contributors]                                                                                    |
+| `funding.json`     | [Funding](https://elixir-on.cloud/funding)                                                                      |
 
 In `contributor.json`, `roles` holds a contributor's affiliation and their
-roles. The affiliation is an ELIXIR Node (e.g. `ELIXIR Finland`, also
-`ELIXIR Hub` and `EMBL-EBI`), `OSS Contributor` or `External Contributor`;
-it is shown under the name, a Node with its flag, and sets the ELIXIR, OSS
-and External filters. A new Node needs its flag in `public/flags/` and an
-entry in `NODE_FLAGS` in
+roles. The affiliation is an ELIXIR Node (for example `ELIXIR Finland`, also
+`ELIXIR Hub` and `EMBL-EBI`), `Academic contributor`, `Industry contributor`,
+`Freelancing contributor`, `OSS contributor` or `External contributor` (in any
+capitalisation); it is shown under the name, a Node with its flag, and sets
+the ELIXIR, OSS and External filters (External: all but the Nodes and OSS). A
+new Node needs its flag in `public/flags/` and an entry in `NODE_FLAGS` in
 [`src/lib/contributors.ts`](src/lib/contributors.ts), which also lists the
-leads (Lead filter and badge). Node names must match it exactly. All other
-entries, e.g. `GSoC '21 Contributor`, are listed as roles; those with
-`GSoC` set the GSoC filter and badge. Contributors are listed by name.
+leads (Lead filter and tag). Node names must match it exactly. All other
+entries, for example `GSoC '21 Contributor`, are roles; those with `GSoC` set
+the GSoC filter. `active: true` marks who contributes now (tag and filter
+"Active"); leave it out for everyone else. The card's one tag list is
+"Active", "Lead", then the roles; what doesn't fit two lines is behind the
+button "More...". Contributors are listed by name. Each card links `email`,
+`linkedin`, `github` and `orcid` as buttons, where set (`website` stays in the
+data, unshown). `orcid` is the full URL, `https://orcid.org/<iD>`; the tests
+check its format and check digit.
+
+The button of an ORCID iD shows ORCID's icon for [unauthenticated
+iDs][orcid-display], as our iDs come from a file and not from a sign-in with
+ORCID. The card departs from these guidelines in two points, for lack of
+space: the icon stands alone in a button, without the iD or a text, and
+"(unauthenticated)", which should follow the link, is only in the tooltip and
+the accessible name. ORCID's [brand guidelines][orcid-brand] apply, and the
+terms shown on download in the library ("for the sole intended use of
+advertising or promoting ORCID products only"). ORCID™, the ORCID logo, and iD
+logo are trademarks of ORCID, Inc. and used herein with permission.
+
+The logomarks on these buttons are the brands' own files, unmodified (a test
+compares their checksums): black for light mode, white for dark mode. Never
+change or recolour them, as each brand forbids it. They belong to their owners
+and aren't covered by this repository's licence. The envelope, an icon of
+Lucide, takes the same black and white, so that the four look like one set.
+
+- LinkedIn (`public/linkedin/`, the "[in] Logo" ZIP of its
+  [downloads][linkedin-downloads]): the logo may be [blue, black or
+  white][linkedin-logo], also in a row of social media icons.
+- GitHub (`public/github/`, the ZIP of its [logo page][github-logo]): the
+  Invertocat should be [white or black][github-logo] and may be a social
+  button that links to a profile.
+- ORCID (`public/orcid/`, the [ORCID Brand Library][orcid-library]): green in
+  most cases, [black or white where contrast requires it][orcid-display]; the
+  green has less than 3:1 on paper.
+
+In `nodes.json`, `code` is the Node's country code (its flag in
+`public/flags/` and its anchor on the Testbed page, for example `#cz`). A Node
+that isn't an ELIXIR Node, such as JAN DIGITRUST, has a code of its own and
+the country code of its flag in the optional `flag`; the optional `location`
+(for example a cloud region) replaces the name next to the flag. `liaison`
+(required) is the Node's contact person; their `email`, where set, makes the
+"Contact" button, and nothing stands in for it. The `nodes` of a service in
+`services.json` name a Node by its `code` in `nodes.json`; their `name` and
+`flag` must match that entry (the data tests check this). The `owners` of a
+service name its service owner, who may be someone else than the `liaison` of
+its Node: the card never falls back to the liaison.
 
 To change content, edit the relevant file and open a pull request.
 
-In `funding.json`, `category` is the funding programme, `ELIXIR` or
-`Google Summer of Code`: it titles the grant's card, sets its logo and is
-its filter. `funder` is the detailed grant type, e.g. `ELIXIR Strategic
-Implementation Study`, shown under the title unless it equals the
-programme; it starts with the programme's name. Dates are `YYYY-MM-DD`;
-grants are listed by end date (newest first), then start date (oldest
-first), then name. `formattedDuration` is
-the period as shown on the card; keep it in step with the dates. A new
-programme needs its logo in `public/` and an entry in `PROGRAMMES` in
-[`src/lib/funding.ts`](src/lib/funding.ts).
+In `standards.json`, list only standards that the services use today, not
+planned ones. `specUrl` is the specification ("Open standard"); `repoUrl` and
+`docsUrl` add the Docs and Code buttons where a code repository or official
+documentation exists. `tags` say what a standard does (`Authentication`,
+`Authorisation` or `Tokens`, listed first among the filters) and who
+publishes it. `contact` names the editor of our own standards; it is
+`null` for the standards of others, whose cards say "External". Set `logo`
+only for an official logo whose terms allow its use here, unchanged; the card
+shows the initials otherwise. No standard
+has such a logo yet: the folder `public/standards/` is created with the
+first one, and the data test's check that the logo file exists applies from
+then on.
+
+In `funding.json`, `category` is the funding programme, `ELIXIR`, `Google
+Summer of Code` or `Horizon Europe`: the filter, the card's logo and, without
+a `title`, its heading. `title` is a short title of one line (for example
+`2024-TECHNOLOGY-Compute`), `project` the official title, `funder` the grant
+type (for example `ELIXIR Strategic Implementation Study`, starting with the
+programme) and `grantNumber` the funder's number or code; the last three are
+the card's details, and a missing number shows as a dash. Optional are
+`description` (at most four lines), `links` (official pages, each with `label`
+and `url`, https only) and `logo` (the project's own, for example
+ELIXIR-STEERS). `recipients` are people or organisations; people on the
+Contributors page get their photo from there. Dates are `YYYY-MM-DD`,
+`formattedDuration` is the same period in words (the tests compare them);
+grants are listed by end date (newest first), then start date (oldest first),
+then `project`.
+
+`acknowledgement` is what the funder asks to be said, in its own words
+(`text`): take it from the funder's current rules or the grant agreement and
+leave it out where there is no rule. `euEmblem` adds the EU emblem with
+"Funded by the European Union" (`public/funding/eu-funded-en.png`), which
+Horizon Europe grants need together with the disclaimer. The emblem never
+serves as the card's logo.
+
+Logos are in `public/funding/`, and the programmes' are listed in
+[`src/lib/funding.ts`](src/lib/funding.ts). Use the official files unmodified:
+never crop, stretch or recolour them. The card fits them into a square white
+tile. They belong to their owners and aren't covered by this repository's
+licence. A new programme needs its logo and an entry in `PROGRAMMES` there.
 
 GSoC grants and `GSoC 'YY Contributor` roles must match: every recipient
-of a GSoC grant has the badge for the grant's start year, and every badge
+of a GSoC grant has the role for the grant's start year, and every role
 has its grant. The tests check this, so add or remove both together.
 
-The listings (Products, Funding, Contributors) share one filter behaviour
-([`src/lib/filters.ts`](src/lib/filters.ts)): several filters can be selected,
-and an item is listed if it matches any of them. The selection is kept in the
-URL, so a link can open a listing with filters set, e.g.
-`/products?filter=ga4gh-tes,ga4gh-wes`. A filter's id is its label in lower
-case, with dashes for spaces and other characters.
+The listings (Toolkit, Trust's AAAI standards, Funding, Contributors) share
+one filter behaviour ([`src/lib/filters.ts`](src/lib/filters.ts)): several
+filters can be selected, and an item is listed if it matches any of them. The
+selection is kept in the URL, so a link can open a listing with filters set,
+for example `/toolkit?filter=ga4gh-tes,ga4gh-wes` or
+`/trust?filter=authorisation`. A filter's id is its label in lower case, with
+dashes for spaces and other characters.
 
-In `product.json`, `partner` marks the products of others (they list no
-`owner`: their maintainers aren't ours to name), and `cloudNative` the ones
-that run natively on Kubernetes. Besides the GA4GH standards, the Products
-page filters by both, and by "ELIXIR On-Cloud products" (all that aren't
-partner products). Each stat in its header opens the listing with its
-filters set.
+In `product.json`, `partner` marks the products whose repository lives outside
+the [elixir-cloud-aai](https://github.com/elixir-cloud-aai) GitHub
+organisation. Where the repository lives decides, not who maintains it: these
+products list no `owner`, and their cards say "External"; all products in the
+organisation name their maintainer as `owner` (the data tests check this).
+`cloudNative` marks the products that run natively on Kubernetes. Besides the
+GA4GH standards, the Toolkit page filters by both, and by "ELIXIR On-Cloud
+products" (all that aren't partner products). Each stat in its header opens
+the listing with its filters set.
+
+The home page's texts are those of the promotion materials (the wording
+sheet of the [brand kit][brand-kit]): the positioning line, the mission as
+the headline, "Federating" with the animated words Trust, Discovery,
+Orchestration and Governance, the vision as the subtitle, and the four
+commitments with their qualifiers. Change them there first, then here
+(`src/components/home/index.tsx`). The site claims nothing about FAIR.
+
+### Cards
+
+The cards of the Toolkit, Testbed, Trust, Funding and Contributors pages
+share one system,
+[`src/components/catalog/card.tsx`](src/components/catalog/card.tsx): each card
+is a stack of sections, and every card of a layout has the same sections in the
+same order. A card spans as many rows of its grid (`CardGrid`, two or three
+columns) as it has sections and passes them on with CSS subgrid, so that the
+descriptions, value propositions, tags, contacts and buttons of the cards in a
+row start at the same height. A card leaves a section empty rather than
+skipping it.
+
+| Layout       | Sections, top to bottom                                                                                                                                   | Used by                                                    |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Resource     | header (logo, title, subtitle), description, three value propositions, tags or operator, contact, buttons                                                 | Toolkit products, AAAI standards, core services (operator) |
+| Organisation | logo, heading (name, flag with location, status), contact, buttons                                                                                        | Nodes, AAAI providers                                      |
+| Funding      | header (square logo, short title, period), three details (project, grant type, grant number), description, acknowledgement, contact (recipients), buttons | Funding grants                                             |
+| Person       | header (photo, name, affiliation with flag), tags, buttons (Email, LinkedIn, GitHub, ORCID)                                                               | Contributors                                               |
+
+Every card ends with the buttons: links on the left, then "Contact", and the
+main action on the right. They have an icon and a text, except on
+contributors' cards, where four with text don't fit on one line: there they
+are black or white logomarks of 44 px, with the text on hover and keyboard
+focus (touch screens show the logomarks alone). Every card but a contributor's
+has a contact section before them: people under a role label (Maintainer,
+Editor, Service owner, Node liaison, Provider liaison, Recipient), or
+"External" where the data names nobody (products outside our GitHub
+organisation, standards of others). "Contact" writes to the person of the
+contact section; without an `email` in the data, there is no such button, and
+recipients of grants never have one. Tags (with a search box and filters) are
+only for listings that can grow long: Toolkit products, AAAI standards and
+contributors; grants have filters but no tags, which would repeat the details.
+The operator of a core service is the Node it names in `nodes` (exactly one),
+shown as on the Node cards.
+
+Where the grid has several columns, all cards of people have the same height,
+whatever their tags and buttons, so that nothing moves while more of them
+load: the rows have room for one line of name and affiliation, two lines of
+tags and the buttons (`EQUAL_HEIGHT` in `card.tsx`). The tags that don't fit
+are behind the button "More..." (`visibleTagCount` in
+[`src/lib/card-text.ts`](src/lib/card-text.ts)); opening it makes the cards of
+that row taller. The list view shows and hides the same tags. On phones, with
+one column, each card is as high as its content.
+
+The texts of Resource cards must fit their sections at common laptop widths
+(1366 and 1440 px, the same card widths as any window from about 1300 px; on
+tablets, cards are narrower and texts may take more lines):
+the subtitle (`tagline`) one line, the description (`blurb`) at most four
+lines, exactly three value propositions (`features`) of at most two lines
+each. As a rough guide, that is about 36 characters for a tagline on the
+Toolkit (three columns) and 60 on two-column cards. The data tests
+(`src/data/card-limits.test.ts`) check the real widths: they add up the glyph
+widths of Lato ([`src/lib/lato-widths.json`](src/lib/lato-widths.json), written
+by [`scripts/lato-widths.py`](scripts/lato-widths.py) from the site's font
+file) against the layout in [`src/lib/card-text.ts`](src/lib/card-text.ts).
+When the font, its size or the card layout changes, update the constants there
+(and the widths, for a new font file).
+
+Every page lists its cards through `LoadOnScroll`
+([`src/components/catalog/load-on-scroll.tsx`](src/components/catalog/load-on-scroll.tsx)),
+never through `CardGrid` directly (a test checks this):
+
+- Cards come in batches of 24 (`BATCH`), which one, two and three columns
+  divide: while more entries follow, the last row is full at every width. A
+  grid with another number of columns needs a batch size it divides (a test
+  checks `CARD_COLUMNS`).
+- The next batch loads when the end of the list comes near; there is no "Load
+  more" button. Screen readers hear how many entries are shown, and the focus
+  stays where it is.
+- The text for "nothing found" goes into the `empty` prop, so that the list
+  stays mounted.
+- Search and filters work on all entries; a change (`resetKey`) starts again
+  from the first batch.
+- Going back to a page, or reloading it, restores the loaded cards, the
+  search, the Contributors page's grid or list view, and the place in the
+  list: they are kept in the history entry
+  ([`src/lib/use-history-state.ts`](src/lib/use-history-state.ts),
+  [`src/lib/use-list-place.ts`](src/lib/use-list-place.ts)). Filters
+  are in the URL. When something is saved: see the comments there. Link to
+  places on the same page with `Link` as well, not with `<a href="#…">`:
+  otherwise going back doesn't work (a test checks this).
+- The prerendered page holds all entries, so they stay reachable without
+  JavaScript or `IntersectionObserver`, and a link to a card
+  (`/contributors#contributor-…`) works for cards further down.
+
+A new card type picks a layout and composes its sections, and its page's
+columns go into `CARD_COLUMNS` (`src/lib/card-text.ts`); a new layout gets its
+number of sections in `CARD_ROWS` and the matching `row-span-<n>` class in
+`ROW_SPAN` (a test checks that they agree).
 
 Every page sets its own title and description for search engines and link
 previews: in the `metadata` export of its `page.tsx`, or of the route's
@@ -89,6 +278,127 @@ appear as `<title> | ELIXIR On-Cloud` (the template in
 [`src/seo/base-seo.ts`](src/seo/base-seo.ts)), except on the home page,
 which sets its full title. `src/app/metadata.test.ts` checks that every
 route has a title and description of its own; add new routes to its list.
+
+## Brand
+
+The site follows the [ELIXIR On-Cloud brand kit, release v1.1.0][brand-kit]
+(brand guide and logo files of
+[elixir-cloud-aai/brand](https://github.com/elixir-cloud-aai/brand)), which
+builds on the [ELIXIR Brand Guidelines (2025)][elixir-brand].
+`src/test/brand.test.ts` checks the colours, their contrast, the font and the
+logos.
+
+**Font:** Lato, the brand kit's font for the web and the ELIXIR font for
+websites (guidelines pp. 15-17): regular and bold, with italics, and black.
+The font files are in the repository ([`src/fonts/lato/`](src/fonts/lato/),
+from Fontsource, under the SIL Open Font License 1.1 in `OFL.txt`), so builds
+need no network and visitors' browsers don't contact Google. Tailwind's
+in-between weights map to the loaded ones: `font-medium` is regular,
+`font-semibold` bold and `font-extrabold` black (`fontWeight` in
+[`tailwind.config.ts`](tailwind.config.ts)).
+
+**Type scale:** Lato's lower-case letters are shorter than those of many
+system fonts at the same size (its x-height is only 0.51 em), so small text
+in Tailwind's sizes looks too small. The four small sizes are therefore about
+7 % larger (`fontSize` in [`tailwind.config.ts`](tailwind.config.ts)); headings
+from `text-xl` on keep Tailwind's sizes:
+
+| Class       | Used for                                          | Size / line height | Tailwind's default |
+| ----------- | ------------------------------------------------- | ------------------ | ------------------ |
+| `text-xs`   | captions, filter chips, footer notes              | 13 / 18 px         | 12 / 16 px         |
+| `text-sm`   | header and footer links, card texts, buttons      | 15 / 22 px         | 14 / 20 px         |
+| `text-base` | body text, mobile menu, cookie dialog (base size) | 17 / 26 px         | 16 / 24 px         |
+| `text-lg`   | lead paragraphs, card titles                      | 19 / 28 px         | 18 / 28 px         |
+
+Use these classes rather than sizes of your own. The few exceptions (12 px
+for tags, status badges and small labels, 11 px for the counts in filter
+chips, 0.85 rem for small buttons) are listed in `src/test/brand.test.ts`,
+which also pins the scale.
+
+**Code font:** Noto Sans Mono, the brand kit's font for code, commands and
+identifiers, regular and bold, Latin only, served from the repository like
+Lato ([`src/fonts/noto-sans-mono/`](src/fonts/noto-sans-mono/), from
+Fontsource, SIL Open Font License 1.1). It is Tailwind's `font-mono`, so
+inline code, `pre` blocks and the terminal use it.
+
+**Colours:** only the brand colours, defined in
+[`src/lib/brand.ts`](src/lib/brand.ts) for Tailwind. Tailwind's own palette
+is switched off (`theme.colors` in [`tailwind.config.ts`](tailwind.config.ts)):
+use the theme tokens (`bg-primary`, `text-muted-foreground`, ...) or the
+brand colours (`bg-brand-royal`, `text-brand-teal`, ...), with any opacity.
+The tokens in [`src/styles/globals.css`](src/styles/globals.css) are RGB
+channels of brand colours, of their 75, 50 and 25 % tints (guidelines
+p. 14), or white. The tests check that no other colour is used and that the
+token pairs used together reach the WCAG contrast for text (4.5:1).
+
+| Colour     | Hex       | Brand kit role                                 | On the site (light mode / dark mode)                                          |
+| ---------- | --------- | ---------------------------------------------- | ----------------------------------------------------------------------------- |
+| Royal blue | `#023452` | headings, dark areas, Trust category           | headings, text, primary buttons, links, focus ring / cards                    |
+| Royal deep | `#012538` | gradient end on dark areas                     | code blocks / page background                                                 |
+| Grey       | `#4D4848` | body text                                      | body text (`text-muted-foreground`) / –                                       |
+| Orange     | `#F47D20` | action, highlights, figures; never small text  | underline of headline highlights, warnings / highlight text, warnings         |
+| Teal       | `#2AABBF` | federation, Compute category, links and arrows | "live" and success marks / primary buttons, links, focus ring, highlight text |
+| Olive      | `#BEBF32` | sparingly (ELIXIR accent)                      | sparingly / one of the animated words on the home page                        |
+| Paper      | `#FAF9F6` | light content areas                            | page background / –                                                           |
+| Tint       | `#EEF2F4` | cards on paper                                 | cards and popovers / –                                                        |
+| Muted      | `#8A9BA6` | captions on paper                              | decorative lines and marks, terminal comments                                 |
+| Muted dark | `#9FB6C6` | captions on royal blue                         | captions in the footer                                                        |
+
+Where the site differs from the kit's roles, contrast on screens is the
+reason:
+
+- Orange, teal and olive have less than 3:1 on light backgrounds, so they are
+  text colours only on dark backgrounds. In light mode, links, primary
+  buttons and the focus ring are royal blue, the animated words on the home
+  page are royal blue, and highlighted headline words (`.headline-highlight`)
+  are royal blue with an orange underline.
+- Muted (`#8A9BA6`) has 2.8:1 on paper, too little for captions; captions on
+  paper are grey.
+- Muted areas, chips, placeholders and hover states are the 25 % tint of
+  royal blue in light mode, so that they show on paper and on tint cards
+  (at least 1.4:1, which the tests check). Borders and inputs are the 50 %
+  tint, so that outlined chips and the cookie banner's buttons keep their
+  outline. In dark mode muted areas are the 75 % tint of royal blue, with
+  muted text in the 25 % tint of teal (4.7:1).
+- The terminal on the home page, always royal deep, colours small code
+  tokens orange (strings, operators; 5.9:1) and Muted (comments; 5.5:1). The
+  kit keeps orange from small text and uses Muted dark (`#9FB6C6`) on dark
+  areas.
+- Dark mode, which the kit doesn't cover, uses royal deep pages with royal
+  blue cards ("dark for attention"). The footer and the top banner are royal
+  blue in both modes.
+
+The theme token `muted` (`bg-muted`, `text-muted-foreground`) is a role of
+the site, not the brand colour Muted (`brand-muted`, `#8A9BA6`).
+
+**Logos:** only files of the brand kit's release ZIP
+(`elixir-on-cloud-brand-kit.zip` of [v1.1.0][brand-kit]), unchanged and at
+their paths in the ZIP, in [`public/brand/`](public/brand/), with their
+licence (the logos are trademarks of ELIXIR, `LicenseRef-ELIXIR-Trademark.txt`):
+
+- the ELIXIR | On-Cloud lockup, day version on light backgrounds (header, this
+  README, project cover on `/projects`, on paper) and night version on dark
+  ones (header in dark mode, footer);
+- the lockup with its clear space in link previews;
+- the logomark as the favicon (ICO, 16 to 256 px, also served as
+  `/favicon.ico`) and, night version, as the home screen icon.
+
+Never recolour, stretch or convert the logo files; take other variants or
+sizes from the release ZIP.
+
+**Icons:** the commitments on the home page use icons of the brand kit
+([v1.1.0][brand-kit]: the commitment icons `open`, `standards` and `vendor`,
+and the tag icon `agent`; CC BY 4.0, © ELIXIR On-Cloud), with the same paths,
+drawn in `currentColor` so that they take the palette colour of the theme:
+royal blue in light mode, teal in dark mode, both colours the kit ships the
+icons in
+([`src/components/home/commitment-icons.tsx`](src/components/home/commitment-icons.tsx)).
+
+**Web exception, lockup size:** the kit's minimum width for the lockup is
+300 px. The site shows it smaller: about 159 px wide (44 px high) in the
+header on desktop, 130 px on phones and 145 px in the footer (decision of
+13 Dec). A 300 px lockup would need an 83 px high header and wouldn't fit
+next to the menu on phones.
 
 ## Development
 
@@ -270,14 +580,14 @@ The site sets its own `Cache-Control` headers, in the `headers` of
 [`next.config.js`](next.config.js), so they are the same in the Docker image
 and on Vercel:
 
-| Paths                                                    | `Cache-Control`                                        |
-| -------------------------------------------------------- | ------------------------------------------------------ |
-| `/_next/static/` (JavaScript, CSS, fonts; hashed names)  | `public, max-age=31536000, immutable` (set by Next.js) |
-| `/_next/image` (optimized images)                        | source's max-age, at least 4 hours (Next.js default)   |
-| Pages                                                    | `public, max-age=0, must-revalidate`                   |
-| Other files of `public/` (images, logos, flags, favicon) | `public, max-age=86400, stale-while-revalidate=604800` |
-| `robots.txt`, `sitemap.xml`, `sitemap-<n>.xml`           | `public, max-age=3600`                                 |
-| `sw.js` (removes the old PWA's worker, see above)        | `no-cache, no-store, must-revalidate`                  |
+| Paths                                                   | `Cache-Control`                                        |
+| ------------------------------------------------------- | ------------------------------------------------------ |
+| `/_next/static/` (JavaScript, CSS, fonts; hashed names) | `public, max-age=31536000, immutable` (set by Next.js) |
+| `/_next/image` (optimized images)                       | source's max-age, at least 4 hours (Next.js default)   |
+| Pages                                                   | `public, max-age=0, must-revalidate`                   |
+| Other files of `public/` (images, logos, flags)         | `public, max-age=86400, stale-while-revalidate=604800` |
+| `robots.txt`, `sitemap.xml`, `sitemap-<n>.xml`          | `public, max-age=3600`                                 |
+| `sw.js` (removes the old PWA's worker, see above)       | `no-cache, no-store, must-revalidate`                  |
 
 Caches revalidate pages on every request (a cheap `304 Not Modified` if a
 page hasn't changed), so a deploy shows at once, and no cache serves a page
@@ -290,6 +600,24 @@ headers on and needs no cache rules of its own.
 [`src/test/cache-policy.test.ts`](src/test/cache-policy.test.ts) checks
 which rule applies to which path, and that every file in `public/` gets the
 policy meant for it.
+
+## Licence
+
+This repository is licensed under [Apache 2.0](LICENSE), except:
+
+- the ELIXIR On-Cloud logos in [`public/brand/`](public/brand/): trademarks
+  of ELIXIR, from the brand kit, not under Apache 2.0
+  ([`LicenseRef-ELIXIR-Trademark.txt`](public/brand/LicenseRef-ELIXIR-Trademark.txt));
+  they may be used unchanged to refer to ELIXIR On-Cloud;
+- the brand kit's icons in
+  [`src/components/home/commitment-icons.tsx`](src/components/home/commitment-icons.tsx):
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), © ELIXIR
+  On-Cloud, from the [brand kit][brand-kit];
+- the fonts in [`src/fonts/`](src/fonts/): SIL Open Font License 1.1, with
+  the licence next to each font (`OFL.txt`);
+- third-party logos and images in [`public/`](public/) (for example
+  `funding/`, `nodes/`, `aaai/`, `flags/`) and the contributor photos in
+  `public/contributors/`: the rights stay with their owners.
 
 ## Contributing
 
@@ -312,6 +640,14 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [badge-url-deploy]: https://github.com/elixir-cloud-aai/landing-page/actions/workflows/deploy.yml?query=branch%3Amain
 [badge-url-license]: https://www.apache.org/licenses/LICENSE-2.0
 [badge-website]: https://img.shields.io/website?url=https%3A%2F%2Felixir-on.cloud%2F
+[brand-kit]: https://github.com/elixir-cloud-aai/brand/releases/tag/v1.1.0
 [contributors]: https://elixir-on.cloud/contributors
-[ga4gh-driver-projects]: https://www.ga4gh.org/our-community/driver-projects/
+[elixir-brand]: https://elixir-europe.org/sites/default/files/documents/elixir-brand-guidelines-2025.pdf
+[ga4gh-driver-project]: https://www.ga4gh.org/driver_project/elixir-cloud-and-aai/
+[github-logo]: https://brand.github.com/foundations/logo
+[linkedin-downloads]: https://brand.linkedin.com/downloads
+[linkedin-logo]: https://brand.linkedin.com/in-logo
+[orcid-brand]: https://info.orcid.org/brand-guidelines/
+[orcid-display]: https://info.orcid.org/documentation/integration-guide/orcid-id-display-guidelines/
+[orcid-library]: https://orcid.filecamp.com/s/o/LdPTOOrMoSrjElD5/OJjCdaqbG7Jdu0ga
 [website]: https://elixir-on.cloud/

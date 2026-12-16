@@ -26,34 +26,31 @@ interface NavbarProps {
 // Followed by "Docs" (external). The Projects page is parked: it stays
 // online but out of the navigation until there is more to show.
 const links = [
-  { name: 'Demo', path: '/demo' },
-  { name: 'Products', path: '/products' },
+  { name: 'Toolkit', path: '/toolkit' },
+  { name: 'Trust', path: '/trust' },
+  { name: 'Testbed', path: '/testbed' },
 ];
 
-// The colour lockup has dark grey text, so dark mode uses the white version.
-// The two files have different padding, hence separate sizes. The width and
-// height props give each file's aspect ratio at its largest size; the classes
-// set the shown height.
-const Logo: FC<{ lightClassName: string; darkClassName: string }> = ({
-  lightClassName,
-  darkClassName,
-}) => (
+// The ELIXIR | On-Cloud lockup of the brand kit: day on light, night on dark.
+// The width and height props give the files' aspect ratio; the class sets the
+// shown height.
+const Logo: FC<{ className: string }> = ({ className }) => (
   <>
     <Image
       alt="ELIXIR On-Cloud"
-      className={cn('block w-auto dark:hidden', lightClassName)}
+      className={cn('block w-auto dark:hidden', className)}
       height={44}
       // At the top of every page, so not lazy like the other images
       loading="eager"
-      src="/ELIXIR On-Cloud Logo Pack/On-Cloud_LockUp.png"
-      width={156}
+      src="/brand/logos/png/256/lockup-day-trimmed.png"
+      width={159}
     />
     <Image
       alt="ELIXIR On-Cloud"
-      className={cn('hidden w-auto dark:block', darkClassName)}
-      height={32}
-      src="/ELIXIR On-Cloud Logo Pack/On-Cloud_MONO.png"
-      width={188}
+      className={cn('hidden w-auto dark:block', className)}
+      height={44}
+      src="/brand/logos/png/256/lockup-night-trimmed.png"
+      width={159}
     />
   </>
 );
@@ -92,9 +89,9 @@ const NavBar: FC<NavbarProps> = ({
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full font-pop">
+    <header className="sticky top-0 z-50 w-full">
       {showBanner && (
-        <div className="relative bg-elixirblue px-10 py-2 text-center text-xs text-white md:text-sm">
+        <div className="relative bg-brand-royal px-10 py-2 text-center text-xs text-white md:text-sm">
           This website is currently under construction and may have missing,
           incomplete and/or outdated content.
           <button
@@ -118,7 +115,7 @@ const NavBar: FC<NavbarProps> = ({
       <Navbar>
         <NavBody>
           <Link className="z-20 flex items-center" href="/">
-            <Logo darkClassName="mx-2 h-8" lightClassName="h-11" />
+            <Logo className="h-11" />
           </Link>
 
           <nav
@@ -130,7 +127,7 @@ const NavBar: FC<NavbarProps> = ({
                 className={cn(
                   'rounded-full px-4 py-2 text-sm font-medium transition-colors',
                   isActive(link.path)
-                    ? 'bg-muted text-primary'
+                    ? 'bg-muted text-foreground dark:bg-white/10'
                     : 'text-muted-foreground hover:text-foreground',
                 )}
                 href={link.path}
@@ -156,7 +153,7 @@ const NavBar: FC<NavbarProps> = ({
         <MobileNav>
           <MobileNavHeader>
             <Link className="flex items-center" href="/">
-              <Logo darkClassName="mx-1 h-6" lightClassName="h-9" />
+              <Logo className="h-9" />
             </Link>
             <div className="flex items-center gap-1">
               {themeToggle}

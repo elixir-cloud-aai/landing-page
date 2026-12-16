@@ -42,7 +42,7 @@ const CRAWLER = 'public, max-age=3600';
 const WORKER = 'no-cache, no-store, must-revalidate';
 
 describe('cache policy in next.config.js', () => {
-  it.each(['/', '/products', '/contributors', '/privacy', '/nodes/'])(
+  it.each(['/', '/toolkit', '/trust', '/contributors', '/privacy', '/nodes/'])(
     'makes caches revalidate the page %s on every request',
     async (path) => {
       expect(await cacheControlFor(path)).toBe(PAGE);
@@ -50,11 +50,11 @@ describe('cache policy in next.config.js', () => {
   );
 
   it.each([
-    '/elixir.png',
-    '/favicon.ico',
+    '/funding/elixir.svg',
+    '/flags/eu.svg',
     '/flags/de.svg',
     '/contributors/alex_kanitz.jpg',
-    '/ELIXIR%20On-Cloud%20Logo%20Pack/On-Cloud_MONO.svg',
+    '/brand/logos/png/256/lockup-day-trimmed.png',
   ])('caches the file %s for a day', async (path) => {
     expect(await cacheControlFor(path)).toBe(ASSET);
   });

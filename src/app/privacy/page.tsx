@@ -74,7 +74,7 @@ export default function PrivacyPage() {
           Last updated: {LAST_UPDATED}
         </p>
 
-        <div className="mt-10 space-y-10 text-[15px] leading-7 text-muted-foreground">
+        <div className="mt-10 space-y-10 text-base leading-7 text-muted-foreground">
           <Section title="Summary">
             <ul className="list-disc space-y-1 pl-5">
               <li>You can use this website without an account or login.</li>
