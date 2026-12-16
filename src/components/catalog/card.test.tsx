@@ -5,18 +5,24 @@ import productsData from '@/data/product.json';
 import servicesData from '@/data/services.json';
 import standardsData from '@/data/standards.json';
 import aaaiData from '@/data/aaai.json';
+import { contributors } from '@/lib/contributors';
+import { grants } from '@/lib/funding';
 import { operatorOf } from '@/lib/nodes';
 import {
   ButtonBar,
   Card,
   CARD_ROWS,
+  CardDetails,
   CardGrid,
   ContactSection,
   EXTERNAL_NOTE,
   OrganisationHeading,
+  ResourceHeader,
   ROW_SPAN,
   ValuePoints,
 } from './card';
+import { ContributorCard } from './contributor-card';
+import { FundingCard } from './funding-card';
 import { NodeCard } from './node-card';
 import { ProductCatalog } from './product-catalog';
 import { ServiceCard } from './service-catalog';
@@ -32,10 +38,26 @@ const services = servicesData.services as Service[];
 const SECTIONS: Record<CardLayout, string[]> = {
   resource: ['header', 'description', 'points', 'tags', 'contact', 'buttons'],
   organisation: ['logo', 'organisation', 'contact', 'buttons'],
+  funding: [
+    'header',
+    'detail',
+    'detail',
+    'detail',
+    'description',
+    'acknowledgement',
+    'contact',
+    'buttons',
+  ],
+  person: ['header', 'tags', 'buttons'],
 };
 
 const sectionsOf = (card: HTMLElement) =>
-  Array.from(card.children).map((child) => child.getAttribute('data-section'));
+  Array.from(card.children)
+    // A list of details (`display: contents`) passes its own rows on
+    .flatMap((child) =>
+      child.classList.contains('contents') ? Array.from(child.children) : child,
+    )
+    .map((child) => child.getAttribute('data-section'));
 
 describe('Card', () => {
   it.each(Object.entries(CARD_ROWS))(
@@ -62,6 +84,110 @@ describe('Card', () => {
       </Card>,
     );
     expect(screen.getByRole('article')).toHaveClass('border-dashed');
+  });
+
+  it('is highlighted on request', () => {
+    render(
+      <Card highlighted id="x" layout="person">
+        <div />
+      </Card>,
+    );
+    expect(screen.getByRole('article')).toHaveClass('ring-2');
+  });
+});
+
+// jsdom has no layout: the classes that give every collapsed card the same
+// height, where the grid has several columns
+describe('cards of people', () => {
+  const reserved = [
+    'md:[&>[data-section=buttons]]:min-h-[77px]',
+    'md:[&>[data-section=tags]]:min-h-[100px]',
+  ];
+
+  it('have the same room for tags and buttons, whoever it is', () => {
+    render(<ContributorCard person={{ name: 'Jane Doe' }} />);
+    expect(screen.getByRole('article')).toHaveClass(...reserved);
+  });
+
+  it('are the only ones with it', () => {
+    render(
+      <Card id="x" layout="funding">
+        <div />
+      </Card>,
+    );
+    reserved.forEach((name) =>
+      expect(screen.getByRole('article')).not.toHaveClass(name),
+    );
+  });
+});
+
+describe('ResourceHeader', () => {
+  it('shows a logo on a square white tile, with the default alt text', () => {
+    render(<ResourceHeader logo="/x.png" name="FOCA" subtitle="Framework" />);
+    const logo = screen.getByRole('img');
+    expect(logo).toHaveAttribute('alt', 'FOCA logo');
+    expect(logo.closest('[data-logo]')).toHaveAttribute('data-logo', 'tile');
+  });
+
+  it('shows a logo with lettering on a larger square tile', () => {
+    render(
+      <ResourceHeader
+        logo="/x.png"
+        logoAlt="The X logo"
+        logoKind="large"
+        name="X"
+        subtitle="2024"
+      />,
+    );
+    const tile = screen.getByAltText('The X logo').closest('[data-logo]');
+    expect(tile).toHaveAttribute('data-logo', 'large');
+    expect(tile).toHaveClass('h-16', 'w-16');
+  });
+
+  it('shows a photo as a round, decorative image, else initials', () => {
+    const { rerender } = render(
+      <ResourceHeader
+        logo="/contributors/ada.jpg"
+        logoKind="photo"
+        name="Ada Lovelace"
+        subtitle="ELIXIR Hub"
+      />,
+    );
+    const photo = document.querySelector('img')!;
+    // Decorative: the name is the title
+    expect(photo).toHaveAttribute('alt', '');
+    expect(photo.closest('[data-logo]')).toHaveAttribute('data-logo', 'photo');
+    rerender(
+      <ResourceHeader
+        logo={null}
+        logoKind="photo"
+        name="Ada Lovelace"
+        subtitle="ELIXIR Hub"
+      />,
+    );
+    expect(screen.getByText('AL')).toBeInTheDocument();
+  });
+
+  it('takes a subtitle with markup, e.g. a flag', () => {
+    render(
+      <ResourceHeader
+        name="Ada Lovelace"
+        subtitle={<span data-testid="sub">ELIXIR Hub</span>}
+      />,
+    );
+    expect(screen.getByTestId('sub')).toHaveTextContent('ELIXIR Hub');
+  });
+});
+
+describe('CardDetails', () => {
+  it('shows each fact as a section, with a dash where there is none', () => {
+    const { container } = render(
+      <CardDetails details={[{ label: 'A', value: '1' }, { label: 'B' }]} />,
+    );
+    const rows = container.querySelectorAll('[data-section="detail"]');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent('A1');
+    expect(within(rows[1] as HTMLElement).getByText('Not listed')).toBeTruthy();
   });
 });
 
@@ -114,6 +240,21 @@ describe('ContactSection', () => {
     expect(screen.queryByRole('link')).toBeNull();
     expect(screen.getByText('Ada Lovelace')).toBeInTheDocument();
     expect(screen.getByText('AL')).toBeInTheDocument();
+  });
+
+  it('lists several people under one label', () => {
+    render(
+      <ContactSection
+        person={[
+          { name: 'ELIXIR Compute Platform', email: null, image: null },
+          { name: 'ELIXIR Tools Platform', email: null, image: null },
+        ]}
+        role="Recipients"
+      />,
+    );
+    expect(screen.getByText('Recipients')).toBeInTheDocument();
+    expect(screen.getByText('ELIXIR Compute Platform')).toBeInTheDocument();
+    expect(screen.getByText('ELIXIR Tools Platform')).toBeInTheDocument();
   });
 
   it('shows the "External" placeholder without a person', () => {
@@ -201,6 +342,15 @@ describe('OrganisationHeading', () => {
   });
 });
 
+describe('CardTags', () => {
+  it('keeps its distance from the buttons as the last section', () => {
+    const { container } = render(<ContributorCard person={contributors[0]} />);
+    expect(container.querySelector('[data-section="tags"]')).toHaveClass(
+      'pb-6',
+    );
+  });
+});
+
 describe('ValuePoints', () => {
   it('shows at most three', () => {
     render(<ValuePoints points={['a', 'b', 'c', 'd']} />);
@@ -250,6 +400,38 @@ describe('sections of the cards', () => {
       const { unmount } = render(<NodeCard node={node} />);
       expect(sectionsOf(screen.getByRole('article')), node.code).toEqual(
         SECTIONS.organisation,
+      );
+      unmount();
+    });
+  });
+
+  it('are the same for every grant', () => {
+    grants.forEach((grant) => {
+      const { unmount } = render(<FundingCard grant={grant} />);
+      expect(sectionsOf(screen.getByRole('article')), grant.id).toEqual(
+        SECTIONS.funding,
+      );
+      unmount();
+    });
+  });
+
+  it('name the project in the links of a grant', () => {
+    const grant = {
+      ...grants[0],
+      project: 'My project',
+      links: [{ label: 'Archive', url: 'https://example.org/' }],
+    };
+    render(<FundingCard grant={grant} />);
+    expect(
+      screen.getByRole('link', { name: 'Archive: My project' }),
+    ).toHaveAttribute('href', 'https://example.org/');
+  });
+
+  it('are the same for every contributor', () => {
+    contributors.forEach((person) => {
+      const { unmount } = render(<ContributorCard person={person} />);
+      expect(sectionsOf(screen.getByRole('article')), person.name).toEqual(
+        SECTIONS.person,
       );
       unmount();
     });

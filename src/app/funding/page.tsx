@@ -1,38 +1,20 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Image from 'next/image';
-import {
-  Award,
-  Calendar,
-  HeartHandshake,
-  Search,
-  Users,
-  X,
-} from 'lucide-react';
+import { Award, HeartHandshake, Search, X } from 'lucide-react';
 
+import { CardGrid } from '@/components/catalog/card';
+import { CARD_COLUMNS } from '@/lib/card-text';
+import { FundingCard } from '@/components/catalog/funding-card';
 import { FilterChips } from '@/components/catalog/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { AnimatedGridPattern } from '@/components/ui/animated-grid-pattern';
 import { checkFilterIds, filterId, matchesAny } from '@/lib/filters';
-import {
-  ELIXIR,
-  type Grant,
-  grants,
-  grantType,
-  GSOC,
-  PROGRAMMES,
-} from '@/lib/funding';
+import { ELIXIR, grants, GSOC, PROGRAMMES } from '@/lib/funding';
 import { useUrlFilters } from '@/lib/use-url-filters';
 import { cn } from '@/lib/utils';
-
-// Each programme (`category`) by name, for its logo
-const PROGRAMME_BY_NAME = Object.fromEntries(
-  PROGRAMMES.map((programme) => [programme.name, programme]),
-);
 
 // One filter per programme, in the order of PROGRAMMES
 const categoryOptions = checkFilterIds(
@@ -55,9 +37,19 @@ export default function FundingPage() {
     return grants.filter((item) => {
       const matchesSearch =
         !q ||
-        item.project.toLowerCase().includes(q) ||
-        item.funder.toLowerCase().includes(q) ||
-        item.recipients.some((r) => r.toLowerCase().includes(q));
+        // All texts of the card
+        [
+          item.project,
+          item.title ?? '',
+          item.description ?? '',
+          item.category,
+          item.funder,
+          item.grantNumber ?? '',
+          item.formattedDuration,
+          item.acknowledgement?.text ?? '',
+          ...item.recipients,
+          ...(item.links ?? []).map(({ label }) => label),
+        ].some((text) => text.toLowerCase().includes(q));
 
       return matchesSearch && matchesAny(selected, [filterId(item.category)]);
     });
@@ -162,11 +154,11 @@ export default function FundingPage() {
 
         {/* Funding Cards Grid */}
         {filteredGrants.length > 0 ? (
-          <div className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <CardGrid columns={CARD_COLUMNS.funding}>
             {filteredGrants.map((item) => (
-              <FundingCard item={item} key={item.id} />
+              <FundingCard grant={item} key={item.id} />
             ))}
-          </div>
+          </CardGrid>
         ) : (
           /* Empty State */
           <div className="flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-dashed bg-muted/20 px-6 text-center">
@@ -197,86 +189,6 @@ export default function FundingPage() {
 }
 
 /* Helper Components */
-
-function FundingCard({ item }: { item: Grant }) {
-  const programme = PROGRAMME_BY_NAME[item.category];
-  const logo = programme?.logo;
-  const type = grantType(item);
-
-  return (
-    <Card
-      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5"
-      role="article"
-    >
-      {/* Background Hover Effect */}
-      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/10 blur-2xl transition-opacity duration-300 opacity-0 group-hover:opacity-100" />
-
-      <div className="relative flex-1 space-y-4">
-        {/* Programme: logo, title and detailed grant type. The logo tile
-            stays white, as the logos are made for light backgrounds. */}
-        <div className="flex items-center gap-2.5">
-          <div
-            className={cn(
-              'flex shrink-0 items-center justify-center rounded-xl border bg-white p-1.5',
-              // Logos with lettering: taller, so the lettering stays legible
-              programme?.wide ? 'h-12 w-auto' : 'h-9 w-9',
-            )}
-          >
-            {logo && (
-              <Image
-                alt={programme?.alt ?? `${item.category} logo`}
-                className={cn(
-                  'h-full object-contain',
-                  programme?.wide ? 'w-auto' : 'w-full',
-                )}
-                height={programme?.wide ? 36 : 24}
-                src={logo}
-                width={programme?.wide ? 162 : 24}
-              />
-            )}
-          </div>
-          <div className="min-w-0">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {item.category}
-            </h4>
-            {type && (
-              <p
-                className="mt-0.5 text-xs text-muted-foreground"
-                data-testid="grant-type"
-              >
-                {type}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Project Title */}
-        <div>
-          <h3 className="text-base font-semibold text-card-foreground line-clamp-4 leading-snug">
-            {item.project}
-          </h3>
-        </div>
-      </div>
-
-      {/* Meta Footer Details */}
-      <div className="relative mt-5 space-y-2 border-t border-border/50 pt-3">
-        {/* Recipients */}
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Users className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70" />
-          <span className="truncate font-medium text-foreground">
-            {item.recipients.join(', ')}
-          </span>
-        </div>
-
-        {/* Duration */}
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Calendar className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70" />
-          <span>{item.formattedDuration}</span>
-        </div>
-      </div>
-    </Card>
-  );
-}
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (

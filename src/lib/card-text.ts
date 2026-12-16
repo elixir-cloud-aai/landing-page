@@ -28,9 +28,16 @@ export const CARD_LAYOUT = {
   padding: 24,
   // The logo or initials next to the title and subtitle (h-11, gap-4)
   logo: 44 + 16,
+  // The large logo next to the title and period of a grant (h-16, gap-4)
+  largeLogo: 64 + 16,
   // The check mark in front of each value proposition (h-4, gap-2.5)
   check: 16 + 10,
 } as const;
+
+// Font size of the card titles in px (`text-lg` in tailwind.config.ts) and
+// their tracking in em (`tracking-tight`)
+export const CARD_TITLE_PX = 19;
+const CARD_TITLE_TRACKING = -0.025;
 
 export const CARD_LIMITS = {
   // Lines at the widths above
@@ -50,6 +57,8 @@ export const CARD_COLUMNS = {
   coreServices: 2,
   standards: 2,
   nodes: 3,
+  funding: 3,
+  contributors: 3,
 } as const satisfies Record<string, CardColumns>;
 
 /** The width in px of a text in one line */
@@ -105,14 +114,84 @@ export function lineCount(
 
 /** The widths of the text areas of a card in a grid of this many columns */
 export function cardTextWidths(columns: CardColumns) {
-  const { content, gap, border, padding, logo, check } = CARD_LAYOUT;
+  const { content, gap, border, padding, logo, largeLogo, check } = CARD_LAYOUT;
   const card = (content - gap * (columns - 1)) / columns;
   const inner = (card - 2 * border - 2 * padding) * SAFETY;
   return {
     description: inner,
     tagline: inner - logo * SAFETY,
+    // Next to a large logo: title and subtitle
+    largeHeader: inner - largeLogo * SAFETY,
     point: inner - check * SAFETY,
   };
+}
+
+/**
+ * The width of a card title in px. Titles are bold, about as wide as Lato
+ * Regular without kerning: "2024-TECHNOLOGY-Compute", the longest of a grant,
+ * is 250 px wide in the browser and 254 px here.
+ */
+export function titleWidth(text: string): number {
+  return (
+    textWidth(text, CARD_TITLE_PX) +
+    text.length * CARD_TITLE_TRACKING * CARD_TITLE_PX
+  );
+}
+
+// The tags of a contributor's card, in px: the width of the tag list in the
+// narrowest card with two columns (a window of 768 px) and with three, and the
+// size of `Tag` (text-[12px], px-2, border) and of the gap. Two lines show the
+// tags of all but a few people; the rest is behind "More...". Keep in step
+// with the row heights of the person layout in card.tsx.
+export const CARD_TAGS = {
+  lines: 2,
+  narrow: ((768 - 2 * 24 - 24) / 2 - 2 - 2 * 24) * SAFETY,
+  wide: cardTextWidths(3).description,
+  px: 12,
+  padding: 18,
+  gap: 6,
+  // The button "More...": its text (`text-xs`), icon and margins
+  more: 76,
+} as const;
+
+// The number of lines that items of these widths take, side by side
+function itemLines(items: readonly number[], width: number, gap: number) {
+  let lines = 0;
+  let current = Infinity;
+  items.forEach((item) => {
+    if (current + gap + item <= width) {
+      current += gap + item;
+    } else {
+      lines += 1;
+      current = item;
+    }
+  });
+  return lines;
+}
+
+/**
+ * How many of a person's tags their card shows at first, with two columns or
+ * fewer (`narrow`) or with three (`wide`): all, if they fit the lines of the
+ * card, else as many as leave room for "More...", at least one.
+ */
+export function visibleTagCount(
+  tags: readonly string[],
+  columns: 'narrow' | 'wide',
+): number {
+  const { lines, px, padding, gap, more } = CARD_TAGS;
+  const width = CARD_TAGS[columns];
+  const items = tags.map((tag) => textWidth(tag, px) + padding);
+  if (itemLines(items, width, gap) <= lines) {
+    return tags.length;
+  }
+  let count = tags.length - 1;
+  while (
+    count > 1 &&
+    itemLines([...items.slice(0, count), more], width, gap) > lines
+  ) {
+    count -= 1;
+  }
+  return count;
 }
 
 export interface CardTexts {

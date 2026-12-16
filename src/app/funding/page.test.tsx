@@ -1,11 +1,23 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import funding from '@/data/funding.json';
-import { grantType, PROGRAMMES, sortGrants } from '@/lib/funding';
+import {
+  EU_EMBLEM,
+  type Grant,
+  grantLogo,
+  grants,
+  grantTitle,
+  HORIZON_EUROPE,
+  recipientLabel,
+} from '@/lib/funding';
 import FundingPage from './page';
 
 // The grant cards, in display order
 const cards = () => screen.getAllByRole('article');
+
+const section = (card: HTMLElement, name: string) =>
+  within(card.querySelector<HTMLElement>(`[data-section="${name}"]`)!);
 
 describe('Funding page', () => {
   it('shows the stats in order, capitalized like the rest of the site', () => {
@@ -43,54 +55,104 @@ describe('Funding page', () => {
     const titles = cards().map(
       (card) => within(card).getByRole('heading', { level: 3 }).textContent,
     );
-    expect(titles).toEqual(sortGrants(funding).map((grant) => grant.project));
+    expect(titles).toEqual(grants.map(grantTitle));
+    expect(titles).toHaveLength(funding.length);
   });
 
-  it('titles each card with its programme, logo and grant type', () => {
+  it('heads each card with a square logo, the short title and the period', () => {
     render(<FundingPage />);
-    const sorted = sortGrants(funding);
     cards().forEach((card, index) => {
-      const grant = sorted[index];
-      const header = within(card);
-      expect(
-        header.getByRole('heading', { level: 4 }).textContent,
-        grant.project,
-      ).toBe(grant.category);
-      const programme = PROGRAMMES.find((p) => p.name === grant.category)!;
-      expect(header.getByRole('img').getAttribute('alt')).toBe(
-        programme.alt ?? `${grant.category} logo`,
+      const grant = grants[index];
+      const header = section(card, 'header');
+      expect(header.getByRole('heading', { level: 3 }).textContent).toBe(
+        grantTitle(grant),
       );
-      const type = card.querySelector('[data-testid="grant-type"]');
-      expect(type?.textContent ?? null).toBe(grantType(grant));
-      // The programme is in the title; no badge repeats it
-      expect(header.queryByText(/^(Grant|GSoC)$/)).toBeNull();
+      expect(header.getByText(grant.formattedDuration)).toBeInTheDocument();
+      const logo = header.getByRole('img');
+      expect(logo).toHaveAttribute('alt', grantLogo(grant).alt);
+      expect(logo.closest('[data-logo]')).toHaveAttribute('data-logo', 'large');
     });
   });
 
-  // EU visual identity: the emblem with "Funded by the European Union",
-  // unmodified, in a tile wide enough for it
-  it('shows the EU emblem with its funding statement for ELIXIR-STEERS', () => {
+  it('shows the details and recipients of each grant', () => {
     render(<FundingPage />);
-    const card = cards().find(
-      (c) =>
-        within(c).getByRole('heading', { level: 3 }).textContent ===
-        'ELIXIR-STEERS',
-    )!;
-    const logo = within(card).getByRole('img');
-    expect(logo).toHaveAttribute('alt', 'Funded by the European Union');
-    expect(logo).toHaveAttribute('src', '/eu-funded-en.png');
-    // Wider and taller than the square tiles, for legible lettering
-    expect(logo.parentElement).toHaveClass('h-12', 'w-auto');
-    expect(logo.parentElement).not.toHaveClass('h-9');
-    expect(logo.parentElement).not.toHaveClass('w-9');
+    cards().forEach((card, index) => {
+      const grant = grants[index];
+      const details = Array.from(
+        card.querySelectorAll('[data-section="detail"]'),
+      ).map((row) => [
+        row.querySelector('dt')!.textContent,
+        row.querySelector('dd')!.textContent,
+      ]);
+      expect(details).toEqual([
+        ['Project', grant.project],
+        ['Grant type', grant.funder],
+        ['Grant number', grant.grantNumber ?? '–Not listed'],
+      ]);
+      const contact = section(card, 'contact');
+      expect(
+        contact.getByText(recipientLabel(grant.recipients.length)),
+      ).toBeTruthy();
+      grant.recipients.forEach((name) =>
+        expect(contact.getByText(name)).toBeTruthy(),
+      );
+    });
   });
 
-  // One height for all grant cards, in every row
-  it('gives the grant cards one height', () => {
+  it('acknowledges funders where the data says how, else leaves it empty', () => {
     render(<FundingPage />);
-    const grids = new Set(cards().map((card) => card.parentElement));
-    expect(grids.size).toBe(1);
-    expect([...grids][0]).toHaveClass('grid', 'auto-rows-fr');
-    cards().forEach((card) => expect(card).toHaveClass('h-full'));
+    cards().forEach((card, index) => {
+      const { acknowledgement } = grants[index];
+      const box = card.querySelector('[data-section="acknowledgement"]')!;
+      if (acknowledgement) {
+        expect(box).toHaveTextContent(acknowledgement.text);
+      } else {
+        expect(box).toBeEmptyDOMElement();
+      }
+    });
+  });
+
+  // Horizon Europe's grant agreement (article 17) asks for the emblem, the
+  // funding statement and the disclaimer
+  it('shows emblem, statement and disclaimer for Horizon Europe only', () => {
+    render(<FundingPage />);
+    cards().forEach((card, index) => {
+      const emblem = section(card, 'acknowledgement').queryByAltText(
+        'Funded by the European Union',
+      );
+      if (grants[index].category === HORIZON_EUROPE) {
+        expect(emblem).toHaveAttribute('src', EU_EMBLEM.src);
+        expect(card).toHaveTextContent(
+          'Views and opinions expressed are however those of the author(s) only',
+        );
+        expect(grants[index].grantNumber).toBeTruthy();
+      } else {
+        expect(emblem).toBeNull();
+      }
+    });
+  });
+
+  it.each([
+    ['2021', (g: Grant) => g.formattedDuration.includes('2021')],
+    ['101131096', (g: Grant) => g.grantNumber === '101131096'],
+    ['horizon europe', (g: Grant) => g.category === HORIZON_EUROPE],
+    [
+      'cordis',
+      (g: Grant) => !!g.links?.some(({ label }) => label === 'CORDIS'),
+    ],
+  ])('finds grants by the texts on their card: %s', async (query, matches) => {
+    render(<FundingPage />);
+    await userEvent.setup().type(screen.getByRole('textbox'), query);
+    expect(cards().map((card) => card.id)).toEqual(
+      grants.filter(matches).map((g) => `grant-${g.id}`),
+    );
+  });
+
+  it('puts the cards on the card system', () => {
+    render(<FundingPage />);
+    cards().forEach((card) => {
+      expect(card).toHaveAttribute('data-card-layout', 'funding');
+      expect(card.parentElement).toHaveAttribute('data-card-grid', '3');
+    });
   });
 });

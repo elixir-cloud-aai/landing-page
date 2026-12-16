@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BRAND, tint, TINT_LEVELS } from '@/lib/brand';
-import { CARD_TEXT_PX } from '@/lib/card-text';
+import { CARD_TEXT_PX, CARD_TITLE_PX } from '@/lib/card-text';
 import baseSeo from '@/seo/base-seo';
 import defaultTheme from 'tailwindcss/defaultTheme';
 import tailwindConfig from '../../tailwind.config';
@@ -47,6 +47,10 @@ const sources = (dir: string): string[] =>
 // for anything but shadows
 const TAILWIND_PALETTE =
   /\b(?:bg|text|from|via|to|border|ring|fill|stroke|shadow|outline|decoration|placeholder|caret|accent|divide)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d+|\belixir(?:blue|green|yellow|red)\b|\b(?:bg|text|from|via|to|border|ring|fill|stroke|outline|decoration)-black\b/g;
+
+// The one file that may use a black text colour: the envelope next to the
+// brands' logomarks, whose official files are black
+const BLACK_ICON = 'src/components/catalog/contributor-card.tsx';
 
 // Named CSS colours (all but white and black) where a colour value goes: CSS
 // properties, style objects, JSX props and three.js colours
@@ -306,7 +310,12 @@ describe('Brand colours', () => {
     files.forEach((file) => {
       const text = readFileSync(file, 'utf8');
       const name = relative(root, file);
-      expect(text.match(TAILWIND_PALETTE) ?? [], name).toEqual([]);
+      expect(
+        (text.match(TAILWIND_PALETTE) ?? []).filter(
+          (match) => !(match === 'text-black' && name === BLACK_ICON),
+        ),
+        name,
+      ).toEqual([]);
       // Colour literals: brand colours only, as hex or rgb()/rgba() (any
       // opacity); short hex codes with a letter (#fff; "#123" is an issue)
       (
@@ -605,8 +614,9 @@ describe('Type scale', () => {
     });
   });
 
-  it('measures the card texts at the size of text-sm', () => {
+  it('measures the card texts and titles at their sizes', () => {
     expect(CARD_TEXT_PX).toBe(toPx(sizes.sm[0]));
+    expect(CARD_TITLE_PX).toBe(toPx(sizes.lg[0]));
   });
 
   // Sizes written out in classes don't follow the scale: keep them few

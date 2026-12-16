@@ -1,9 +1,9 @@
-// The card system of the Toolkit, Testbed and Trust pages: every card is a
-// stack of sections, one per row of its grid. A card spans as many rows of
-// its `CardGrid` as it has sections and passes them on (CSS subgrid), so the
-// n-th section of every card in a row starts at the same height. Each layout
-// has a fixed number of sections; a card leaves one empty rather than
-// skipping it. See "Cards" in the README.
+// The card system of the Toolkit, Testbed, Trust, Funding and Contributors
+// pages: every card is a stack of sections, one per row of its grid. A card
+// spans as many rows of its `CardGrid` as it has sections and passes them on
+// (CSS subgrid), so the n-th section of every card in a row starts at the
+// same height. Each layout has a fixed number of sections; a card leaves one
+// empty rather than skipping it. See "Cards" in the README.
 import { ReactNode } from 'react';
 import Image from 'next/image';
 import { BookOpen, Check, ExternalLink, Globe, Mail } from 'lucide-react';
@@ -23,14 +23,33 @@ import type { NodeStatus, Owner } from './types';
 // - resource: header, description, value propositions, tags or operator,
 //   contact, buttons (Toolkit products, core services, AAAI standards)
 // - organisation: logo, heading, contact, buttons (Nodes, AAAI providers)
-export const CARD_ROWS = { resource: 6, organisation: 4 } as const;
+// - funding: header, three detail rows, description, acknowledgement,
+//   contact, buttons (grants)
+// - person: header, tags, buttons (contributors)
+export const CARD_ROWS = {
+  resource: 6,
+  organisation: 4,
+  funding: 8,
+  person: 3,
+} as const;
 export type CardLayout = keyof typeof CARD_ROWS;
 
 // Literal class names, so that Tailwind finds them
 export const ROW_SPAN: Record<CardLayout, string> = {
   resource: 'row-span-6',
   organisation: 'row-span-4',
+  funding: 'row-span-8',
+  person: 'row-span-3',
 };
+
+// Cards of people have few sections, and many have no tags or no buttons, so
+// rows of cards would differ in height. Where the grid has several columns,
+// these rows have room for two lines of tags (CARD_TAGS) and for the buttons
+// on every card: all cards are of one height, also while more are loading.
+// Buttons: 44 px, 2 x 16 px padding (`ButtonBar`), 1 px border. Tags: 20 px
+// above and 24 px below (`CardTags`), two lines of up to 25 px, 6 px between.
+const EQUAL_HEIGHT =
+  'md:[&>[data-section=buttons]]:min-h-[77px] md:[&>[data-section=tags]]:min-h-[100px]';
 
 /** The grid of a page section: one column on phones, then two or three */
 export function CardGrid({
@@ -58,10 +77,18 @@ interface CardProps {
   layout: CardLayout;
   // A dashed border, e.g. for what is still onboarding
   dashed?: boolean;
+  // A ring, e.g. for the contributor picked on the globe
+  highlighted?: boolean;
   children: ReactNode;
 }
 
-export function Card({ id, layout, dashed = false, children }: CardProps) {
+export function Card({
+  id,
+  layout,
+  dashed = false,
+  highlighted = false,
+  children,
+}: CardProps) {
   return (
     <article
       className={cn(
@@ -69,9 +96,11 @@ export function Card({ id, layout, dashed = false, children }: CardProps) {
         // the sections bring their spacing
         'grid min-w-0 scroll-mt-28 grid-rows-subgrid gap-y-0 rounded-2xl border bg-card text-card-foreground shadow-sm transition-[border-color,box-shadow] duration-200 [overflow-wrap:anywhere] hover:shadow-lg target:ring-2 target:ring-primary/30',
         ROW_SPAN[layout],
+        layout === 'person' && EQUAL_HEIGHT,
         dashed
           ? 'border-dashed hover:border-warning/50'
           : 'hover:border-primary/40',
+        highlighted && 'border-primary ring-2 ring-primary/60',
       )}
       data-card-layout={layout}
       id={id}
@@ -81,19 +110,85 @@ export function Card({ id, layout, dashed = false, children }: CardProps) {
   );
 }
 
+// - tile: a logo on a square tile
+// - large: the same, 64 instead of 44 px, for logos with lettering
+// - photo: a person's photo, round
+export type LogoKind = 'tile' | 'large' | 'photo';
+
+/** A person's photo, round and decorative (the name follows), else initials */
+export function PersonPhoto({
+  name,
+  photo,
+  small = false,
+}: {
+  name: string;
+  photo: string | null;
+  // 32 instead of 44 px, for the contact section
+  small?: boolean;
+}) {
+  return (
+    <div
+      className={cn(
+        'relative shrink-0 overflow-hidden rounded-full border bg-muted',
+        small ? 'h-8 w-8' : 'h-11 w-11',
+      )}
+      data-logo="photo"
+    >
+      {photo ? (
+        <Image
+          alt=""
+          className="object-cover"
+          fill
+          sizes={small ? '32px' : '44px'}
+          src={photo}
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className={cn(
+            'flex h-full w-full items-center justify-center font-semibold text-muted-foreground',
+            small ? 'text-[12px]' : 'text-sm',
+          )}
+        >
+          {initials(name)}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Logos are made for white backgrounds, so they sit on white in both themes
-function LogoTile({ name, logo }: { name: string; logo: string | null }) {
+function LogoTile({
+  name,
+  logo,
+  alt,
+  kind,
+}: {
+  name: string;
+  logo: string | null;
+  alt?: string;
+  kind: LogoKind;
+}) {
+  if (kind === 'photo') {
+    return <PersonPhoto name={name} photo={logo} />;
+  }
   if (!logo) {
     return <Monogram name={name} />;
   }
   return (
-    <div className="relative h-11 w-11 shrink-0 rounded-xl border bg-white p-1.5">
+    <div
+      className={cn(
+        'relative shrink-0 rounded-xl border bg-white p-1.5',
+        kind === 'large' ? 'h-16 w-16' : 'h-11 w-11',
+      )}
+      data-logo={kind}
+    >
       <div className="relative h-full w-full">
         <Image
-          alt={`${name} logo`}
+          alt={alt ?? `${name} logo`}
           className="object-contain"
           fill
-          sizes="44px"
+          sizes={kind === 'large' ? '64px' : '44px'}
           src={logo}
         />
       </div>
@@ -101,34 +196,102 @@ function LogoTile({ name, logo }: { name: string; logo: string | null }) {
   );
 }
 
-/** Resource layout: logo or initials, title (with a badge) and subtitle */
+/** Logo, photo or initials, title (with a badge) and subtitle */
 export function ResourceHeader({
   name,
   subtitle,
   logo = null,
+  logoAlt,
+  logoKind = 'tile',
   badge,
 }: {
   name: string;
-  // One line at common laptop widths (data tests)
-  subtitle: string;
+  // A tagline (one line at common laptop widths, see the data tests), the
+  // period of a grant, or an affiliation with its flag
+  subtitle: ReactNode;
   logo?: string | null;
+  // Replaces the default alt text "<name> logo"
+  logoAlt?: string;
+  logoKind?: LogoKind;
   badge?: ReactNode;
 }) {
   return (
-    <div className="flex items-start gap-4 px-6 pt-6" data-section="header">
-      <LogoTile logo={logo} name={name} />
+    <div
+      className={cn(
+        'flex gap-4 px-6 pt-6',
+        logoKind === 'large' ? 'items-center' : 'items-start',
+      )}
+      data-section="header"
+    >
+      <LogoTile alt={logoAlt} kind={logoKind} logo={logo} name={name} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <h3 className="text-lg font-semibold tracking-tight">{name}</h3>
           {badge}
         </div>
-        <p className="mt-0.5 text-sm font-medium text-primary">{subtitle}</p>
+        <div className="mt-0.5 text-sm font-medium text-primary">
+          {subtitle}
+        </div>
       </div>
     </div>
   );
 }
 
-export function CardDescription({ children }: { children: string }) {
+/**
+ * Labelled facts, e.g. of a grant: each is a section (row) of its own, so
+ * that they line up across cards. One without a value shows a dash.
+ */
+export function CardDetails({
+  details,
+}: {
+  details: readonly { label: string; value?: string }[];
+}) {
+  return (
+    <dl className="contents">
+      {details.map(({ label, value }, index) => (
+        <div
+          className={cn(
+            'grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 px-6 text-sm',
+            index === 0 ? 'pt-5' : 'pt-2',
+          )}
+          data-section="detail"
+          key={label}
+        >
+          <dt className="text-muted-foreground">{label}</dt>
+          <dd className="text-foreground">
+            {value ?? (
+              <>
+                <span aria-hidden="true">–</span>
+                <span className="sr-only">Not listed</span>
+              </>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** How the funder asks to be acknowledged; an empty row where nothing is set */
+export function CardAcknowledgement({ children }: { children?: ReactNode }) {
+  return (
+    <div data-section="acknowledgement">
+      {children && (
+        <div className="px-6 pt-5">
+          <div className="border-t pt-4">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Acknowledgement
+            </p>
+            {children}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// An empty row where a card has no description yet
+export function CardDescription({ children }: { children?: string }) {
   return (
     <p
       className="px-6 pt-4 text-sm leading-6 text-muted-foreground"
@@ -157,10 +320,20 @@ export function ValuePoints({ points }: { points: string[] }) {
 }
 
 /** Chips such as standards and licences; an empty row where a card has none */
-export function CardTags({ children }: { children?: ReactNode }) {
+export function CardTags({
+  children,
+  last = false,
+}: {
+  children?: ReactNode;
+  // The last section before the buttons keeps its distance from their rule
+  last?: boolean;
+}) {
   return (
     <div
-      className="flex flex-wrap content-start gap-1.5 px-6 pt-5"
+      className={cn(
+        'flex flex-wrap content-start gap-1.5 px-6 pt-5',
+        last && 'pb-6',
+      )}
       data-section="tags"
     >
       {children}
@@ -171,9 +344,11 @@ export function CardTags({ children }: { children?: ReactNode }) {
 export function Tag({
   children,
   tone = 'neutral',
+  className,
 }: {
   children: ReactNode;
-  tone?: 'neutral' | 'teal' | 'olive' | 'outline';
+  className?: string;
+  tone?: 'neutral' | 'teal' | 'olive' | 'outline' | 'success';
 }) {
   return (
     <span
@@ -185,7 +360,10 @@ export function Tag({
         tone === 'olive' && 'bg-brand-olive/20 font-semibold text-foreground',
         tone === 'outline' &&
           'text-muted-foreground ring-1 ring-inset ring-border',
+        tone === 'success' && 'bg-success/15 font-semibold text-foreground',
+        className,
       )}
+      data-testid="tag"
     >
       {children}
     </span>
@@ -307,46 +485,43 @@ export function OrganisationHeading({
 
 export const EXTERNAL_NOTE = 'Maintained outside ELIXIR On-Cloud';
 
+function ContactPerson({ person }: { person: Owner }) {
+  return (
+    <div className="flex min-w-0 items-center gap-2.5">
+      <PersonPhoto name={person.name} photo={person.image} small />
+      <p className="truncate text-sm font-medium text-foreground">
+        {person.name}
+      </p>
+    </div>
+  );
+}
+
 /**
- * One contact person under a role label, e.g. "Maintainer"; without one, the
- * "External" placeholder: for products outside our GitHub organisation and
- * the standards of others. The button bar links their email.
+ * Contact people under a role label, e.g. "Maintainer" or "Recipients";
+ * without one, the "External" placeholder: for products outside our GitHub
+ * organisation and the standards of others. The button bar links their email.
  */
 export function ContactSection({
   role,
   person,
 }: {
   role: string;
-  person: Owner | null;
+  // One person or organisation, or several (stacked)
+  person: Owner | readonly Owner[] | null;
 }) {
+  const people =
+    person === null ? [] : Array.isArray(person) ? person : [person];
   return (
     <div className="px-6 pb-6 pt-5" data-section="contact">
       <div className="border-t pt-4">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {role}
         </p>
-        {person ? (
-          <div className="flex min-w-0 items-center gap-2.5">
-            {person.image ? (
-              // Decorative: the name follows
-              <Image
-                alt=""
-                className="h-8 w-8 shrink-0 rounded-full object-cover"
-                height={32}
-                src={person.image}
-                width={32}
-              />
-            ) : (
-              <div
-                aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-[12px] font-semibold text-muted-foreground"
-              >
-                {initials(person.name)}
-              </div>
-            )}
-            <p className="truncate text-sm font-medium text-foreground">
-              {person.name}
-            </p>
+        {people.length > 0 ? (
+          <div className="space-y-2">
+            {people.map((one) => (
+              <ContactPerson key={one.name} person={one} />
+            ))}
           </div>
         ) : (
           <div className="flex min-w-0 items-center gap-2.5">
@@ -410,7 +585,7 @@ export function ButtonBar({
 }
 
 // Opens in a new tab, as all links of the bar but "Contact"
-function OutLink({
+export function OutLink({
   href,
   label,
   primary = false,
@@ -468,17 +643,20 @@ export function CodeButton({ name, url }: { name: string; url: string }) {
 /** A main action that leaves the site, e.g. "Open service" */
 export function ActionButton({
   href,
+  label,
   icon,
   children,
   primary = true,
 }: {
   href: string;
+  // As for OutLink
+  label?: string;
   icon?: ReactNode;
   children: ReactNode;
   primary?: boolean;
 }) {
   return (
-    <OutLink href={href} primary={primary}>
+    <OutLink href={href} label={label} primary={primary}>
       {icon}
       {children}
       <ExternalLink className="h-3 w-3 opacity-70" />

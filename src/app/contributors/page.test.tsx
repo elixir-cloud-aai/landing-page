@@ -2,10 +2,12 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import contributorData from '@/data/contributor.json';
+import { visibleTagCount } from '@/lib/card-text';
 import {
   affiliation,
   type Contributor,
   contributors,
+  isActive,
   isELIXIR,
   isExternal,
   isGSoC,
@@ -14,11 +16,19 @@ import {
   nodesRepresented,
   roles,
   sortContributors,
+  tags,
 } from '@/lib/contributors';
 import ContributorsPage from './page';
 
 // The globe needs WebGL, which jsdom lacks
 vi.mock('@/components/ui/globe-lazy', () => ({ default: () => null }));
+
+// The tags on a card before "More..." (with three columns; jsdom has no widths)
+const shownTags = (person: Contributor) =>
+  tags(person).slice(0, visibleTagCount(tags(person), 'wide'));
+
+const tagTexts = (tile: Pick<typeof screen, 'getAllByTestId'>) =>
+  tile.getAllByTestId('tag').map((tag) => tag.textContent);
 
 // Filters live in the URL; start every test unfiltered
 afterEach(() => {
@@ -60,12 +70,19 @@ describe('Contributors page', () => {
     expect(stats[2].value).toBe(String(nodesRepresented(contributors).length));
   });
 
-  it('offers the ELIXIR, OSS, External, GSoC and Lead filters', () => {
+  it('offers the ELIXIR, OSS, External, GSoC, Lead and Active filters', () => {
     render(<ContributorsPage />);
     const filters = within(screen.getByRole('group', { name: 'Filter' }))
       .getAllByRole('button')
       .map((button) => button.firstChild?.textContent);
-    expect(filters).toEqual(['ELIXIR', 'OSS', 'External', 'GSoC', 'Lead']);
+    expect(filters).toEqual([
+      'ELIXIR',
+      'OSS',
+      'External',
+      'GSoC',
+      'Lead',
+      'Active',
+    ]);
   });
 
   it('sorts contributors by name', () => {
@@ -103,61 +120,114 @@ describe('Contributors page', () => {
     expect(tile.queryByAltText(/^Flag of/)).toBeNull();
   });
 
-  it('lists only roles, not affiliations', () => {
+  it('lists roles as one tag list, without a title or affiliations', () => {
     render(<ContributorsPage />);
     const person = find((p) => roles(p).length > 0 && !!affiliation(p).flag);
     const tile = within(tileOf(person.name));
-    const listed = tile
-      .getAllByTestId('role')
-      .map((badge) => badge.textContent);
-    expect(listed).toEqual(roles(person));
-    expect(tile.getByText('Roles')).toBeInTheDocument();
+    expect(tagTexts(tile)).toEqual(shownTags(person));
+    expect(tile.queryByText('Roles')).toBeNull();
   });
 
-  it('marks leads and GSoC contributors with badges', () => {
+  it('tags leads with "Lead", and has no separate GSoC badge', () => {
     render(<ContributorsPage />);
     const lead = find(isLead);
-    expect(within(tileOf(lead.name)).getByText('Lead')).toBeInTheDocument();
+    expect(
+      within(tileOf(lead.name))
+        .getAllByTestId('tag')
+        .map((tag) => tag.textContent),
+    ).toContain('Lead');
     const gsoc = find(isGSoC);
-    expect(within(tileOf(gsoc.name)).getByText('GSoC')).toBeInTheDocument();
-    const neither = find((p) => !isLead(p) && !isGSoC(p));
-    const tile = within(tileOf(neither.name));
-    expect(tile.queryByText('Lead')).toBeNull();
-    expect(tile.queryByText('GSoC')).toBeNull();
+    // The GSoC roles say it, e.g. "GSoC '21 Contributor"
+    expect(within(tileOf(gsoc.name)).queryByText(/^GSoC$/)).toBeNull();
   });
 
-  it('links GitHub profiles by icon, without profile buttons', () => {
+  // Who is active is uniqueg's to record (`active` in contributor.json)
+  it('tags only contributors marked active with "Active"', () => {
     render(<ContributorsPage />);
-    const person = find((p) => !!p.github);
-    const tile = within(tileOf(person.name));
-    expect(
-      tile.getByRole('link', { name: 'GitHub profile' }).getAttribute('href'),
-    ).toBe(person.github);
-    expect(screen.queryByText(/View profile/i)).toBeNull();
-    expect(screen.queryByText(/^Contributor$/)).toBeNull();
+    contributors.slice(0, 20).forEach((person) => {
+      const tag = within(tileOf(person.name)).queryByText('Active');
+      expect(tag !== null, person.name).toBe(isActive(person));
+    });
   });
 
-  // Pavel Nikonorov isn't on the first page: search for him
-  it('links websites by icon', async () => {
-    const user = userEvent.setup();
+  it('lists the active contributors with the "Active" filter', async () => {
+    window.history.replaceState(null, '', '/contributors?filter=active');
     render(<ContributorsPage />);
-    await user.type(
-      screen.getByPlaceholderText('Search contributors...'),
-      'Pavel Nikonorov',
+    const active = contributors.filter(isActive);
+    expect(active.length).toBeGreaterThan(0);
+    expect(screen.getByText(/matching your search/)).toHaveTextContent(
+      `of ${active.length} people`,
     );
-    const website = () =>
-      within(tileOf('Pavel Nikonorov')).getByRole('link', { name: 'Website' });
-    expect(website()).toHaveAttribute('href', 'https://www.jandigitrust.org/');
-    await user.click(screen.getByRole('button', { name: 'List view' }));
-    expect(website()).toHaveAttribute('href', 'https://www.jandigitrust.org/');
+    tiles().forEach((tile) =>
+      expect(within(tile).getAllByTestId('tag')[0]).toHaveTextContent('Active'),
+    );
   });
 
-  it('shows no website icon without a website', () => {
+  // All four, where the data has them; also with the list view
+  it.each(['Grid view', 'List view'])(
+    'links email, LinkedIn, GitHub and ORCID in the %s',
+    async (view) => {
+      const person = find(
+        (p) => !!p.email && !!p.linkedin && !!p.github && !!p.orcid,
+        false,
+      );
+      const user = userEvent.setup();
+      render(<ContributorsPage />);
+      await user.click(screen.getByRole('button', { name: view }));
+      // Beyond the first page: searched for
+      await user.click(screen.getByPlaceholderText('Search contributors...'));
+      await user.paste(person.name);
+      const links = within(tileOf(person.name)).getAllByRole('link');
+      expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
+        `Email ${person.name}`,
+        `${person.name} on LinkedIn`,
+        `${person.name} on GitHub`,
+        `ORCID iD of ${person.name} (unauthenticated)`,
+      ]);
+      expect(links.map((link) => link.getAttribute('href'))).toEqual([
+        expect.stringMatching(/^mailto:/),
+        person.linkedin,
+        person.github,
+        person.orcid,
+      ]);
+    },
+  );
+
+  const searchFor = async (text: string) => {
     render(<ContributorsPage />);
-    const person = find((p) => !p.website);
-    expect(
-      within(tileOf(person.name)).queryByRole('link', { name: 'Website' }),
-    ).toBeNull();
+    await userEvent
+      .setup()
+      .type(screen.getByPlaceholderText('Search contributors...'), text);
+    return tiles().map(
+      (tile) => within(tile).getByRole('heading', { level: 3 }).textContent,
+    );
+  };
+
+  it('finds leads by their "Lead" tag', async () => {
+    // Not by a role that has the word
+    const lead = find(
+      (p) => isLead(p) && !p.roles?.some((role) => /lead/i.test(role)),
+      false,
+    );
+    const other = find((p) => !tags(p).some((tag) => /lead/i.test(tag)));
+    const names = await searchFor('lead');
+    expect(names).toContain(lead.name);
+    expect(names).not.toContain(other.name);
+  });
+
+  it('finds people by their affiliation', async () => {
+    const members = contributors.filter((p) =>
+      p.roles?.includes('ELIXIR Switzerland'),
+    );
+    expect(members.length).toBeGreaterThan(0);
+    expect(await searchFor('switzerland')).toEqual(members.map((p) => p.name));
+  });
+
+  it('shows no website link', () => {
+    render(<ContributorsPage />);
+    tiles().forEach((tile) =>
+      expect(within(tile).queryByRole('link', { name: /website/i })).toBeNull(),
+    );
   });
 
   it('shows the same details in the list view', async () => {
@@ -167,26 +237,45 @@ describe('Contributors page', () => {
     const person = find((p) => isLead(p) && roles(p).length > 0 && !!p.github);
     const item = within(tileOf(person.name));
     expect(
-      item.getByRole('link', { name: 'GitHub profile' }).getAttribute('href'),
-    ).toBe(person.github);
+      item.getByRole('link', { name: `${person.name} on GitHub` }),
+    ).toHaveAttribute('href', person.github);
     expect(item.getByTestId('affiliation').textContent).toBe(
       affiliation(person).label,
     );
-    expect(item.getAllByTestId('role').map((r) => r.textContent)).toEqual(
-      roles(person),
-    );
-    expect(item.getByText('Lead')).toBeInTheDocument();
-    expect(screen.queryByText(/^Profile$/)).toBeNull();
+    expect(tagTexts(item)).toEqual(shownTags(person));
   });
 
-  // One height for all contributor cards, in every row
-  it('gives the contributor cards one height', () => {
+  it('aligns the tags of the list view, with "More..." for the rest', async () => {
+    const user = userEvent.setup();
     render(<ContributorsPage />);
-    const grids = new Set(
-      tiles().map((tile) => tile.parentElement?.parentElement),
+    await user.click(screen.getByRole('button', { name: 'List view' }));
+    tiles().forEach((tile) => {
+      // The same columns in every row, and no centring
+      expect(tile).toHaveClass('xl:grid-cols-[15rem_minmax(0,1fr)_auto]');
+      const list = tile.querySelector('[data-section="tags"]')!;
+      expect(list.className).not.toMatch(/justify/);
+      // On tablets, a line of their own: beside the buttons, they would need
+      // more than two lines
+      expect(list).toHaveClass('md:order-last', 'md:col-span-2');
+    });
+    const person = find((p) => shownTags(p).length < tags(p).length);
+    const item = within(tileOf(person.name));
+    await user.click(
+      item.getByRole('button', { name: `More... roles of ${person.name}` }),
     );
-    expect(grids.size).toBe(1);
-    expect([...grids][0]).toHaveClass('grid', 'auto-rows-fr');
-    tiles().forEach((tile) => expect(tile).toHaveClass('h-full'));
+    expect(tagTexts(item)).toEqual(tags(person));
+  });
+
+  it('puts the cards on the card system', () => {
+    render(<ContributorsPage />);
+    tiles().forEach((tile) => {
+      expect(tile).toHaveAttribute('data-card-layout', 'person');
+      expect(tile.parentElement).toHaveAttribute('data-card-grid', '3');
+      expect(tile.id).toBe(
+        `contributor-${encodeURIComponent(
+          within(tile).getByRole('heading', { level: 3 }).textContent!,
+        )}`,
+      );
+    });
   });
 });

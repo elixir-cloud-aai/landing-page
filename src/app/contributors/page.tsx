@@ -3,28 +3,32 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ChevronDown,
-  Globe,
   LayoutGrid,
   List,
-  Mail,
   Search,
   Sparkles,
-  Star,
   Users,
   X,
 } from 'lucide-react';
+import { CardGrid, PersonPhoto } from '@/components/catalog/card';
+import { CARD_COLUMNS } from '@/lib/card-text';
+import {
+  Affiliation,
+  ContributorButtons,
+  ContributorCard,
+  contributorId,
+  ContributorTags,
+} from '@/components/catalog/contributor-card';
 import { FilterChips } from '@/components/catalog/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { checkFilterIds, matchesAny } from '@/lib/filters';
 import { useUrlFilters } from '@/lib/use-url-filters';
 
 import {
-  affiliation,
   type Contributor,
-  emailAddress,
+  isActive,
   isELIXIR,
   isExternal,
   isGSoC,
@@ -32,23 +36,12 @@ import {
   isOSS,
   nodesRepresented,
   contributors as people,
-  roles as rolesOf,
+  tags,
 } from '@/lib/contributors';
-import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { AnimatedGridPattern } from '@/components/ui/animated-grid-pattern';
 import { cn } from 'cn';
 import Globe3D from '@/components/ui/globe-lazy';
 import { contributorMarkers } from '@/lib/contributor-markers';
-import Image from 'next/image';
-
-function initials(name: string) {
-  return name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-}
 
 // The filters, in display order: affiliations, then roles
 const filters = [
@@ -61,6 +54,7 @@ const filters = [
   { value: 'external', label: 'External', test: isExternal },
   { value: 'gsoc', label: 'GSoC', test: isGSoC },
   { value: 'lead', label: 'Lead', test: isLead },
+  { value: 'active', label: 'Active', test: isActive },
 ];
 
 // The filters a contributor matches
@@ -93,7 +87,10 @@ export default function ContributorsPage() {
       const matchesSearch =
         !q ||
         person.name.toLowerCase().includes(q) ||
-        person.roles?.some((role) => role.toLowerCase().includes(q));
+        // `roles` includes the affiliations, which aren't tags
+        [...(person.roles ?? []), ...tags(person)].some((text) =>
+          text.toLowerCase().includes(q),
+        );
 
       return matchesSearch && matchesAny(selected, filterIds(person));
     });
@@ -221,9 +218,7 @@ export default function ContributorsPage() {
 
                     setHighlightedContributor(contributor.name);
 
-                    const elementId = `contributor-${encodeURIComponent(
-                      contributor.name,
-                    )}`;
+                    const elementId = contributorId(contributor.name);
 
                     setTimeout(() => {
                       const element = document.getElementById(elementId);
@@ -325,26 +320,19 @@ export default function ContributorsPage() {
           <div className="space-y-8">
             {/* Grid or List Layout */}
             {viewMode === 'grid' ? (
-              <div className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <CardGrid columns={CARD_COLUMNS.contributors}>
                 {visibleContributors.map((person) => (
-                  <div
-                    id={`contributor-${encodeURIComponent(person.name)}`}
+                  <ContributorCard
+                    highlighted={highlightedContributor === person.name}
                     key={person.name}
-                  >
-                    <ContributorCard
-                      highlighted={highlightedContributor === person.name}
-                      person={person}
-                    />
-                  </div>
+                    person={person}
+                  />
                 ))}
-              </div>
+              </CardGrid>
             ) : (
               <div className="flex flex-col gap-3">
                 {visibleContributors.map((person) => (
-                  <div
-                    id={`contributor-${encodeURIComponent(person.name)}`}
-                    key={person.name}
-                  >
+                  <div id={contributorId(person.name)} key={person.name}>
                     <ContributorListItem
                       highlighted={highlightedContributor === person.name}
                       person={person}
@@ -395,6 +383,8 @@ export default function ContributorsPage() {
     </main>
   );
 }
+// A row of the list view: the card's photo, name, affiliation, tags and
+// buttons side by side
 function ContributorListItem({
   person,
   highlighted = false,
@@ -402,64 +392,41 @@ function ContributorListItem({
   person: Contributor;
   highlighted?: boolean;
 }) {
-  const roles = rolesOf(person);
-
   return (
     <div
       className={cn(
-        'group relative flex flex-col justify-between gap-4 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-md sm:flex-row sm:items-center',
-        highlighted &&
-          'border-primary ring-2 ring-primary/60 bg-primary/[0.06]',
+        // Tags below the name on tablets, beside it from `xl`: there the first
+        // column has a fixed width, so that the tags of all rows line up
+        'group relative flex flex-col gap-4 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-md md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center xl:grid-cols-[15rem_minmax(0,1fr)_auto]',
+        highlighted && 'border-primary ring-2 ring-primary/60',
       )}
       role="article"
     >
-      {/* Left section: Avatar & Info */}
-      <div className="flex items-center gap-3.5 min-w-0">
-        <div className="relative shrink-0">
-          <div className="h-11 w-11 overflow-hidden rounded-lg border bg-muted shadow-sm">
-            {person.image ? (
-              <Image
-                alt={person.name}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                height={44}
-                src={person.image}
-                width={44}
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-primary/10 text-xs font-bold text-foreground">
-                {initials(person.name)}
-              </div>
-            )}
-          </div>
-          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-card bg-success" />
-        </div>
-
+      <div className="flex min-w-0 items-center gap-3.5">
+        <PersonPhoto name={person.name} photo={person.image ?? null} />
         <div className="min-w-0">
           <h3 className="break-words text-sm font-semibold text-card-foreground">
             {person.name}
           </h3>
-          <Affiliation person={person} />
+          <div className="text-primary">
+            <Affiliation person={person} />
+          </div>
         </div>
       </div>
 
-      {/* Middle section: Roles */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:justify-center">
-        {roles.map((role) => (
-          <Badge
-            className="rounded-md border-border/60 bg-muted/30 px-2 py-0.5 text-xs font-normal text-muted-foreground"
-            data-testid="role"
-            key={role}
-            variant="outline"
-          >
-            {role}
-          </Badge>
-        ))}
+      <div
+        className={cn(
+          'flex flex-wrap items-center gap-1.5 md:order-last md:col-span-2 xl:order-none xl:col-span-1',
+          // Without tags, no empty line; from `xl`, an empty column
+          tags(person).length === 0 && 'hidden xl:flex',
+        )}
+        data-section="tags"
+      >
+        <ContributorTags person={person} />
       </div>
 
-      {/* Right section: Links & Badges */}
-      <div className="flex items-center justify-between gap-3 border-t border-border/40 pt-3 sm:border-0 sm:pt-0">
-        <ContactLinks person={person} />
-        <Markers person={person} />
+      <div className="flex flex-wrap items-center gap-2 border-t pt-3 md:border-0 md:pt-0">
+        <ContributorButtons person={person} />
       </div>
     </div>
   );
@@ -474,192 +441,6 @@ function Stat({ value, label }: { value: number; label: string }) {
       <div className="mt-1 text-[12px] text-muted-foreground sm:text-xs">
         {label}
       </div>
-    </div>
-  );
-}
-
-function ContributorCard({
-  person,
-  highlighted = false,
-}: {
-  person: Contributor;
-  highlighted?: boolean;
-}) {
-  const roles = rolesOf(person);
-
-  return (
-    <Card
-      className={cn(
-        'group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border p-6',
-        'border-border bg-card shadow-sm',
-        'transition-all duration-500 hover:-translate-y-2 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/20',
-        highlighted && [
-          'border-primary ring-2 ring-primary/60 shadow-[0_0_40px_rgba(42,171,191,0.35)] bg-primary/[0.08]',
-        ],
-      )}
-      role="article"
-    >
-      {/* Top accent line & ambient glow */}
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-primary/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/20 blur-3xl transition-all duration-700 opacity-0 group-hover:opacity-100" />
-
-      <div className="relative z-10 space-y-5">
-        {/* Header: Avatar, Name and Affiliation */}
-        <div className="flex items-center gap-4">
-          <div className="relative shrink-0">
-            <div className="h-16 w-16 overflow-hidden rounded-2xl border-2 border-primary/20 bg-muted shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:border-primary/50">
-              {person.image ? (
-                <Image
-                  alt={person.name}
-                  className="h-full w-full object-cover"
-                  height={64}
-                  src={person.image}
-                  width={64}
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-primary/15 text-base font-bold text-foreground">
-                  {initials(person.name)}
-                </div>
-              )}
-            </div>
-            <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-background bg-success shadow-sm" />
-          </div>
-
-          {/* Names wrap rather than being cut off */}
-          <div className="min-w-0">
-            <h3 className="break-words text-lg font-bold leading-snug tracking-tight text-foreground decoration-brand-teal decoration-2 underline-offset-4 transition-colors group-hover:text-link group-hover:underline">
-              {person.name}
-            </h3>
-            <div className="mt-0.5">
-              <Affiliation person={person} />
-            </div>
-          </div>
-        </div>
-
-        {/* Roles; affiliations are in the subtitle */}
-        {roles.length > 0 && (
-          <div className="space-y-2 pt-2">
-            <span className="text-[12px] font-semibold tracking-wider text-muted-foreground uppercase">
-              Roles
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {roles.map((role) => (
-                <Badge
-                  className="rounded-lg border-border bg-muted px-2.5 py-1 text-xs font-normal text-muted-foreground transition-colors group-hover:border-primary/20"
-                  data-testid="role"
-                  key={role}
-                  variant="outline"
-                >
-                  {role}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Footer: Links and Badges */}
-      <div className="relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-        <ContactLinks person={person} />
-        <Markers person={person} />
-      </div>
-    </Card>
-  );
-}
-
-// The ELIXIR Node, the ELIXIR Hub or EMBL-EBI (with its flag), or else
-// "OSS contributor" or "External contributor", on one line
-function Affiliation({ person }: { person: Contributor }) {
-  const { label, flag } = affiliation(person);
-  return (
-    <p className="flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-muted-foreground">
-      {flag && (
-        <Image
-          alt={`Flag of ${label}`}
-          className="h-3 w-[18px] shrink-0 rounded-[2px] object-cover ring-1 ring-border"
-          height={12}
-          src={`/flags/${flag}.svg`}
-          width={18}
-        />
-      )}
-      <span data-testid="affiliation">{label}</span>
-    </p>
-  );
-}
-
-// The GSoC and Lead badges
-function Markers({ person }: { person: Contributor }) {
-  const markers = [
-    ...(isGSoC(person) ? [{ label: 'GSoC', Icon: Sparkles }] : []),
-    ...(isLead(person) ? [{ label: 'Lead', Icon: Star }] : []),
-  ];
-  if (!markers.length) {
-    return null;
-  }
-  return (
-    <div className="flex shrink-0 items-center gap-1.5">
-      {markers.map(({ label, Icon }) => (
-        <Badge
-          className="flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-gradient-to-r from-primary/20 to-brand-orange/20 px-3 py-1 text-xs font-bold text-foreground shadow-sm"
-          key={label}
-          variant="secondary"
-        >
-          <Icon aria-hidden="true" className="h-3 w-3" />
-          {label}
-        </Badge>
-      ))}
-    </div>
-  );
-}
-
-const linkClass =
-  'flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:bg-primary/10 hover:text-foreground hover:border-primary/30 transition-all';
-
-function ContactLinks({ person }: { person: Contributor }) {
-  return (
-    <div className="flex items-center gap-2">
-      {person.github && (
-        <a
-          aria-label="GitHub profile"
-          className={linkClass}
-          href={person.github}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <FaGithub className="h-4 w-4" />
-        </a>
-      )}
-      {person.linkedin && (
-        <a
-          aria-label="LinkedIn profile"
-          className={linkClass}
-          href={person.linkedin}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <FaLinkedin className="h-4 w-4" />
-        </a>
-      )}
-      {person.website && (
-        <a
-          aria-label="Website"
-          className={linkClass}
-          href={person.website}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <Globe className="h-4 w-4" />
-        </a>
-      )}
-      {person.email && (
-        <a
-          aria-label="Send email"
-          className={linkClass}
-          href={`mailto:${emailAddress(person.email)}`}
-        >
-          <Mail className="h-4 w-4" />
-        </a>
-      )}
     </div>
   );
 }

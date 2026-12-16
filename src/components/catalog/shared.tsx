@@ -2,8 +2,13 @@ import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // The buttons in the bottom bar of the cards
-export const linkButton =
-  'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted';
+const outlinedButton =
+  'inline-flex items-center rounded-lg border bg-background transition-colors hover:bg-muted';
+
+export const linkButton = `${outlinedButton} h-9 gap-1.5 px-3 text-sm font-medium`;
+
+// With a logomark only, a touch target of 44 px
+export const logoButton = `${outlinedButton} h-11 w-11 justify-center`;
 
 export const primaryButton =
   'inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90';
