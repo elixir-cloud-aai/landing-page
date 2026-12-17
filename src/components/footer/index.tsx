@@ -11,7 +11,9 @@ import {
   DOCS_HUB_URL,
   FEEDBACK_URL,
   SLACK_URL,
+  WEBSITE_RELEASE_URL,
   WEBSITE_REPO_URL,
+  WEBSITE_VERSION,
 } from '@/lib/site';
 
 const columns = [
@@ -143,7 +145,17 @@ const Footer: FC = () => {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-5 text-xs sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <span>© {new Date().getFullYear()} ELIXIR On-Cloud · Apache-2.0</span>
+          <span>
+            © {new Date().getFullYear()} ELIXIR On-Cloud · Apache-2.0 ·{' '}
+            <a
+              className={linkClass}
+              href={WEBSITE_RELEASE_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              v{WEBSITE_VERSION}
+            </a>
+          </span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link className={linkClass} href="/privacy">
               Privacy policy

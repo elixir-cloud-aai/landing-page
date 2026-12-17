@@ -8,6 +8,9 @@ export const DOCS_POLICIES_URL =
   'https://docs.elixir-on.cloud/en/latest/operators/policies/';
 export const WEBSITE_REPO_URL =
   'https://github.com/elixir-cloud-aai/landing-page';
+/** Version of this build, from package.json (set in next.config.js) */
+export const WEBSITE_VERSION = process.env.SITE_VERSION;
+export const WEBSITE_RELEASE_URL = `${WEBSITE_REPO_URL}/releases/tag/v${WEBSITE_VERSION}`;
 export const FEEDBACK_URL =
   'https://github.com/elixir-cloud-aai/landing-page/issues/new/choose';
 export const DISCUSSIONS_URL =
