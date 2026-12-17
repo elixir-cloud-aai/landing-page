@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
+import { version } from './package.json';
 
 // Unit and component tests. `npm test` runs them once; `npm run
 // test:coverage` also writes coverage/lcov.info for Codecov.
@@ -12,6 +13,8 @@ export default defineConfig({
   oxc: { jsx: { runtime: 'automatic' } },
   test: {
     environment: 'jsdom',
+    // Set by next.config.js in the build
+    env: { SITE_VERSION: version },
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
     coverage: {

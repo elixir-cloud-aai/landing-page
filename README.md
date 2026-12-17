@@ -559,7 +559,7 @@ skipped or used twice, also if a release failed.
    adds the release notes, and merge it once CI passed:
 
    - `npm version --no-git-tag-version 2026.12.0` updates `package.json` and
-     `package-lock.json`.
+     `package-lock.json`. The footer of the site shows this version.
    - `docs/releases/2026.12.0.md` holds the curated notes. One sentence that
      says what is new is enough, as GitHub's list of the merged pull requests
      is added below it. Sections are optional; their format is that of the

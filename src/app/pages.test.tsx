@@ -9,6 +9,8 @@ import TestbedPage from './testbed/page';
 import ToolkitPage from './toolkit/page';
 import TrustPage from './trust/page';
 import ProjectsPage from './projects/page';
+import nextConfig from '../../next.config.js';
+import { version } from '../../package.json';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/testbed' }));
 
@@ -196,6 +198,24 @@ describe('Footer', () => {
     expect(
       screen.getByRole('button', { name: 'Cookie settings' }),
     ).toBeInTheDocument();
+  });
+});
+
+describe('Footer version', () => {
+  it('shows the version of package.json and links its release', () => {
+    render(<Footer />);
+    const link = screen.getByRole('link', { name: `v${version}` });
+    expect(link).toHaveAttribute(
+      'href',
+      `https://github.com/elixir-cloud-aai/landing-page/releases/tag/v${version}`,
+    );
+    expect(link.parentElement).toHaveTextContent(
+      `© ${new Date().getFullYear()} ELIXIR On-Cloud · Apache-2.0 · v${version}`,
+    );
+  });
+
+  it('gets the version from package.json in the build', () => {
+    expect(nextConfig.env?.SITE_VERSION).toBe(version);
   });
 });
 

@@ -1,5 +1,7 @@
 // @ts-check
 
+const { version } = require('./package.json');
+
 // Cache policy (see "Caching" in the README). Next.js itself gives the hashed
 // files under /_next/static/ `public, max-age=31536000, immutable`, which
 // can't be overridden, and optimized images (/_next/image) the larger of
@@ -54,6 +56,8 @@ const nextConfig = {
   output: 'standalone',
   outputFileTracingRoot: __dirname,
   reactStrictMode: true,
+  // The version in the footer, written into the pages by the build
+  env: { SITE_VERSION: version },
   images: {
     remotePatterns: [
       {
