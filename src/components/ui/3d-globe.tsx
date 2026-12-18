@@ -48,6 +48,9 @@ export interface Globe3DConfig {
   bumpScale?: number;
   /** Auto rotate speed (0 = disabled) */
   autoRotateSpeed?: number;
+  /** Turn the globe with the mouse or by touch. When false, the globe ignores
+   * the pointer, so the page under it stays clickable and scrollable. */
+  enableRotate?: boolean;
   /** Enable zoom */
   enableZoom?: boolean;
   /** Enable pan */
@@ -497,6 +500,7 @@ function Scene({ markers, config, onMarkerClick, onMarkerHover }: SceneProps) {
         dampingFactor={0.1}
         enableDamping
         enablePan={config.enablePan}
+        enableRotate={config.enableRotate}
         enableZoom={config.enableZoom}
         makeDefault
         maxDistance={config.maxDistance}
@@ -538,6 +542,7 @@ const defaultConfig: Required<Globe3DConfig> = {
   atmosphereBlur: 2,
   bumpScale: 1,
   autoRotateSpeed: 0.3,
+  enableRotate: true,
   enableZoom: false,
   enablePan: false,
   minDistance: 5,
@@ -613,8 +618,13 @@ export function Globe3D({
             alpha: true,
             powerPreference: 'high-performance',
           }}
+          // Size the canvas from the layout, not the screen: an entrance
+          // animation that scales the globe up (ZoomIn on the home page)
+          // would otherwise leave it drawn at its starting size.
+          resize={{ offsetSize: true }}
           style={{
             background: mergedConfig.backgroundColor || 'transparent',
+            ...(!mergedConfig.enableRotate && { pointerEvents: 'none' }),
           }}
         >
           <Suspense fallback={<LoadingFallback />}>

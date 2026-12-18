@@ -6,7 +6,6 @@ import { AnimatedGridPattern } from '../ui/animated-grid-pattern';
 import { cn } from '@/lib/utils';
 import { MorphingText } from '../ui/morphing-text';
 import Globe3D from '../ui/globe-lazy';
-import { contributorMarkers } from '@/lib/contributor-markers';
 import { DOCS_HUB_URL, GA4GH_DRIVER_PROJECT_URL } from '@/lib/site';
 import {
   AgentIcon,
@@ -58,11 +57,13 @@ const texts = [
 ];
 
 // Defined once so the globe doesn't get a new config object on every render.
+// Only turning by itself: the Contributors page has the interactive globe.
 const globeConfig = {
   atmosphereColor: '#2AABBF',
   atmosphereIntensity: 20,
   bumpScale: 5,
   autoRotateSpeed: 0.3,
+  enableRotate: false,
 };
 
 const secondaryCta =
@@ -152,7 +153,7 @@ const Home: FC = () => {
                     All over the world
                   </h2>
                   {/* Above the globe, whose canvas overlaps the text from sm
-                      up and would otherwise take the clicks */}
+                      up */}
                   <p className="relative z-10 max-w-lg text-balance text-muted-foreground">
                     Meet the{' '}
                     <Link
@@ -166,7 +167,6 @@ const Home: FC = () => {
                   <Globe3D
                     className="absolute -bottom-96 -left-0 h-[700px]"
                     config={globeConfig}
-                    markers={contributorMarkers}
                   />
                 </div>
               </div>
