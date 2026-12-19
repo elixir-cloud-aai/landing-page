@@ -63,7 +63,7 @@ const globeConfig = {
   atmosphereIntensity: 20,
   bumpScale: 5,
   autoRotateSpeed: 0.3,
-  enableRotate: false,
+  interactive: false,
 };
 
 const secondaryCta =

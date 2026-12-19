@@ -177,8 +177,8 @@ describe('Home page', () => {
     expect(globeProps.length).toBeGreaterThan(0);
     const props = globeProps.at(-1)!;
     // The photos are on the Contributors page
-    expect(props.markers ?? []).toEqual([]);
-    expect(props.config).toMatchObject({ enableRotate: false });
+    expect(props.markers).toBeUndefined();
+    expect(props.config).toMatchObject({ interactive: false });
     expect(
       (props.config as { autoRotateSpeed: number }).autoRotateSpeed,
     ).toBeGreaterThan(0);
