@@ -4,8 +4,14 @@ import { GA4GH_DRIVER_PROJECT_URL } from '@/lib/site';
 import { metadata } from '@/app/page';
 import Home from '.';
 
-// The globe needs WebGL, which jsdom lacks
-vi.mock('../ui/globe-lazy', () => ({ default: () => null }));
+// The globe needs WebGL, which jsdom lacks: keep the props it gets instead
+const globeProps = vi.hoisted(() => [] as Record<string, unknown>[]);
+vi.mock('../ui/globe-lazy', () => ({
+  default: (props: Record<string, unknown>) => {
+    globeProps.push(props);
+    return null;
+  },
+}));
 // MorphingText shows one of its texts at a time: render them all
 vi.mock('../ui/morphing-text', () => ({
   MorphingText: ({ texts }: { texts: React.ReactNode[] }) => <div>{texts}</div>,
@@ -163,5 +169,18 @@ describe('Home page', () => {
     });
     // The old value propositions are gone
     expect(screen.queryByText('Standards first and cloud native.')).toBeNull();
+  });
+
+  it('shows the globe turning by itself, without photos or interaction', () => {
+    globeProps.length = 0;
+    render(<Home />);
+    expect(globeProps.length).toBeGreaterThan(0);
+    const props = globeProps.at(-1)!;
+    // The photos are on the Contributors page
+    expect(props.markers).toBeUndefined();
+    expect(props.config).toMatchObject({ interactive: false });
+    expect(
+      (props.config as { autoRotateSpeed: number }).autoRotateSpeed,
+    ).toBeGreaterThan(0);
   });
 });
