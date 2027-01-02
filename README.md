@@ -665,6 +665,16 @@ The site used to be a PWA. `public/sw.js` is written by hand and only removes
 the old service worker from the browsers of past visitors. Keep it until at
 least November 2027.
 
+### Slack invitation
+
+<https://elixir-on.cloud/slack> redirects to the current invitation to our
+Slack workspace. Always link to this address, here and in other repositories,
+never to an invitation: invitations expire (by default
+[after 30 days or 400 people][slack-invite-links]) and then have to be
+replaced. To replace the invitation, change `SLACK_INVITATION_URL` in
+[`next.config.js`](next.config.js), the only place that holds it, and bring
+the change live as described above.
+
 ### Caching
 
 The site sets its own `Cache-Control` headers, in the `headers` of
@@ -742,5 +752,6 @@ CI checks the title (job `PR title`) and rechecks it when you edit it.
 [orcid-display]: https://info.orcid.org/documentation/integration-guide/orcid-id-display-guidelines/
 [orcid-library]: https://orcid.filecamp.com/s/o/LdPTOOrMoSrjElD5/OJjCdaqbG7Jdu0ga
 [publish-release]: https://github.com/elixir-cloud-aai/.github/blob/main/actions/publish-release/README.md
+[slack-invite-links]: https://slack.com/help/articles/201330256-Invite-new-members-to-your-workspace
 [tailwind-browsers]: https://tailwindcss.com/docs/upgrade-guide#browser-requirements
 [website]: https://elixir-on.cloud/

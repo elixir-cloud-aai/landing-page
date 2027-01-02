@@ -20,6 +20,16 @@ const sourceFiles = (dir: string): string[] =>
       : [];
   });
 
+describe('Slack link', () => {
+  // The invitation is in next.config.js only; everything else uses /slack
+  it('is never a hard-coded invitation', () => {
+    const offenders = sourceFiles('src').filter((file) =>
+      readFileSync(file, 'utf8').includes('join.slack.com'),
+    );
+    expect(offenders).toEqual([]);
+  });
+});
+
 describe('docs links', () => {
   it('point to the ELIXIR On-Cloud docs', () => {
     expect(DOCS_HUB_URL).toBe('https://docs.elixir-on.cloud/');

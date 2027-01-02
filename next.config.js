@@ -2,6 +2,13 @@
 
 const { version } = require('./package.json');
 
+// The current invitation to our Slack workspace, and the only place that
+// holds it: everything else, in this and in other repositories, links to
+// https://elixir-on.cloud/slack, which redirects here (see "Slack
+// invitation" in the README).
+const SLACK_INVITATION_URL =
+  'https://join.slack.com/t/elixir-cloud/shared_invite/zt-4f6zdhi84-X4YBkJHxhYmVIHJkRfY2JQ';
+
 // Cache policy (see "Caching" in the README). Next.js itself gives the hashed
 // files under /_next/static/ `public, max-age=31536000, immutable`, which
 // can't be overridden, and optimized images (/_next/image) the larger of
@@ -79,13 +86,15 @@ const nextConfig = {
     ];
   },
   // Pages that moved; old links and bookmarks keep working (permanent, so
-  // search engines move to the new address)
+  // search engines move to the new address). The Slack redirect is temporary
+  // (307), as its target changes: browsers must not remember it.
   async redirects() {
     return [
       { source: '/demo', destination: '/testbed', permanent: true },
       { source: '/products', destination: '/toolkit', permanent: true },
       { source: '/services', destination: '/testbed', permanent: true },
       { source: '/nodes', destination: '/testbed', permanent: true },
+      { source: '/slack', destination: SLACK_INVITATION_URL, permanent: false },
     ];
   },
 };

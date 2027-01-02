@@ -24,8 +24,8 @@ export const GA4GH_DRIVER_PROJECT_URL =
 export const BRAND_RELEASES_URL =
   'https://github.com/elixir-cloud-aai/brand/releases';
 export const CONTACT_EMAIL = 'cloud-service@elixir-europe.org';
-export const SLACK_URL =
-  'https://join.slack.com/t/elixir-cloud/shared_invite/zt-1uvebyx1e-NcC0Hof2guT9df~haBdQaw';
+/** Redirects to the current invitation, which is in next.config.js only */
+export const SLACK_URL = '/slack';
 
 // The core services of the Testbed page, from services.json, in this order:
 // the portal on the left, the registry on the right. The registry lists all
