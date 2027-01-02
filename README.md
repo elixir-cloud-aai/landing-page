@@ -675,6 +675,9 @@ replaced. To replace the invitation, change `SLACK_INVITATION_URL` in
 [`next.config.js`](next.config.js), the only place that holds it, and bring
 the change live as described above.
 
+The weekly link check doesn't cover the invitation, because Slack rejects
+automated requests: open the address in a browser to check it.
+
 ### Caching
 
 The site sets its own `Cache-Control` headers, in the `headers` of

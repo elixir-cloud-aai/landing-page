@@ -42,7 +42,7 @@ const IGNORE = [
 ];
 
 // Sites that block automated requests; listed as "skip" for a manual check.
-const UNVERIFIABLE = [/linkedin\.com/, /join\.slack\.com/, /athenarc\.gr/];
+const UNVERIFIABLE = [/linkedin\.com/, /athenarc\.gr/];
 
 // Test files hold fixture URLs that are not meant to resolve.
 const TEST_FILE = /\.(test|spec)\.(json|[jt]sx?)$/;
